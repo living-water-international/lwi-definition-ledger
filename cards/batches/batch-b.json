@@ -1,0 +1,86 @@
+{
+ "cards": [
+  {
+   "id": "FLD-002",
+   "type": "field",
+   "title": "Retire six zero-record objects",
+   "status": "open",
+   "invitedTeams": ["Grants", "Programs", "Donor Services"],
+   "summary": "Six objects hold zero records in production (beyond Trip_Fundingd__c and Report_Commitment__c, carded separately). Each is either a stalled build or a fossil; none can be load-bearing. One grouped ruling with per-object outcomes.",
+   "evidence": [
+    { "claim": "Zero records live (2026-08-26): Constituent_Solicitor__c, Form_Submission__c, Frequent_Flyer_Number__c, Grant_Output__c, Hotel_Confirmation_Number__c, Survey_Response__c", "src": "evidence/org-usage.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Retire each unless its owning team names a planned use with a date. Grant_Output__c needs a Grants ruling specifically — it may be part of the in-flight grant migration design.", "ref": "n/a" }
+   ],
+   "proposal": "Retire, with Grant_Output__c and Survey_Response__c held for their teams' explicit confirmation first. Per-object dependency check in a sandbox before any deletion. FACILITATOR FLAG: Frequent_Flyer_Number__c and Hotel_Confirmation_Number__c (trip logistics) have no owner among the six teams.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-003",
+   "type": "field",
+   "title": "TaroWorks facility-survey picklist family — deliberate variants, not defects",
+   "status": "open",
+   "invitedTeams": ["Programs"],
+   "summary": "95 near-duplicate picklist pairs exist, dominated by per-facility-type survey variants (HCF vs religious institution vs orphanage latrine/water-source fields) with byte-identical value sets. These look like modeling defects but are TaroWorks form-mapping targets whose API names must stay stable. The ruling is to classify, not consolidate.",
+   "evidence": [
+    { "claim": "95 picklist pairs at Jaccard >= 0.6; top pairs identical (1.0): Account.HCF_latrines__c ~ Account.Religious_institution_latrines__c, Account.Institution_water_source__c ~ Account.Orphanage_water_source__c, and similar", "src": "evidence/collisions.json (nearDupPicklists)" },
+    { "claim": "551+ fields carry the help text 'Populated from TaroWorks mobile form'; TaroWorks field mappings resolve by API name, so renames break live data collection", "src": "salesforce-production-main CLAUDE.md (TaroWorks section) + evidence/fields.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Classify the family as 'deliberate per-facility variants; consolidation blocked by TaroWorks mapping stability'. Revisit only as part of the mWater migration, where remapping happens anyway.", "ref": "Implement mWater & Sunset TaroWorks (Asana)" }
+   ],
+   "proposal": "Ratify the classification. This card exists so the 95-pair list stops being rediscovered as a defect — and so the mWater migration inherits it as a consolidation opportunity.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-004",
+   "type": "field",
+   "title": "Opportunity carries five Campaign lookups — a flattened taxonomy",
+   "status": "open",
+   "invitedTeams": ["Marketing", "Finance", "Philanthropy"],
+   "summary": "Every gift points at up to five campaigns at once: Appeal, Fund, Package, Subfund, plus the standard Campaign. That is a four-level campaign taxonomy flattened onto the fact record, with no written definition of what each level means or which is required when.",
+   "evidence": [
+    { "claim": "Opportunity fields: Appeal_Campaign__c, Fund_Campaign__c, Package_Campaign__c, Subfund_Campaign__c + standard CampaignId — all Lookup(Campaign)", "src": "evidence/edges.json (from=Opportunity, to=Campaign)" },
+    { "claim": "Campaign is the #3 most-referenced object in the model (40 inbound references)", "src": "evidence/entities.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Define the four levels as a hierarchy (Appeal > Package > Fund > Subfund or the true order), state which levels are required for which record types, and document how the standard CampaignId relates.", "ref": "n/a" }
+   ],
+   "proposal": "Marketing and Finance jointly ratify the level definitions and required-ness. No schema change proposed — this is a definition card; the flattening itself works and is common practice.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-005",
+   "type": "field",
+   "title": "The 'RE Field' family — 110 fields documented only by their origin",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Finance"],
+   "summary": "110 fields carry the help text 'RE Field' (plus 9 more saying 'From RE') — meaning 'imported from Raiser's Edge' and nothing else. Six-plus years after migration, provenance is not documentation. This card ratifies a triage rule rather than 110 individual rulings.",
+   "evidence": [
+    { "claim": "110 fields have inlineHelpText exactly 'RE Field'; 9 more say 'From RE'", "src": "evidence/fields.json (help-text frequency)" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Triage rule: any 'RE Field' with live population keeps its data and gets a real one-line definition from its using team; any with ~0% population joins the retirement review list. Population figures to be generated per field via extract/org-usage.js as the follow-on.", "ref": "n/a" }
+   ],
+   "proposal": "Ratify the triage rule and commission the population scan. The scan output becomes the round-two card list for this family.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-006",
+   "type": "field",
+   "title": "Account reporting hierarchy levels (Account_level5/6/7)",
+   "status": "open",
+   "invitedTeams": ["Finance"],
+   "summary": "The most-referenced fields across all four executive dashboards are Account_level5, Account_level6 and Account_level7 — hierarchy columns whose business meaning (what IS level 5 of an account?) exists nowhere in writing. Usage-based selection put this card here: whatever these mean, every dashboard depends on it.",
+   "evidence": [
+    { "claim": "Top visual field references across dashboards: Account.Account_level6 (2 dashboards, 12 refs), Account.Account_level5 (11 refs), Account.Account_level7 (8 refs)", "src": "evidence/pbi-usage.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Finance writes the one-line definition of each level (likely GL/BS account hierarchy tiers from the finance dataflow), which lands in the TMDL description property of each column.", "ref": "n/a" }
+   ],
+   "proposal": "Finance defines the levels; definitions land in TMDL descriptions so they travel with the models. Ten-minute ruling for whoever built the hierarchy — invisible to everyone else until written down.",
+   "rulings": []
+  }
+ ]
+}

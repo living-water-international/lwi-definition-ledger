@@ -1,0 +1,160 @@
+{
+ "cards": [
+  {
+   "id": "CON-002",
+   "type": "concept",
+   "title": "Engagement — six incompatible meanings",
+   "status": "open",
+   "invitedTeams": ["Marketing", "Programs", "Philanthropy", "Donor Services"],
+   "summary": "'Engagement' currently means a church partnership level, WASH participation, a task-cadence plan, a marketing interest list, a post-trip follow-up — and, in the reporting layer, revenue. No single definition can survive this; the proposal is to stop using the bare word entirely.",
+   "evidence": [
+    { "claim": "47 fields across 5 objects carry 'engagement' in their name or label", "src": "evidence/collisions.json (terms.engagement)" },
+    { "claim": "The Power BI staging dataflow named stgEngagement contains Opportunity GIFT data — 'engagement' means revenue in the reporting layer", "src": "pbi-dashboards-production: dataflows/dataflow_stgEngagement.txt" },
+    { "claim": "Live population: Church_Engagement_Level__c 0.2%, Engagement_in_WASH__c 0.8% of 175,868 Accounts (2026-08-26)", "src": "evidence/org-usage.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Namespace every sense: ChurchPartnershipLevel, ProgramParticipation, OutreachPlan, CommunicationInterests, PostTripFollowUp — and rename stgEngagement to stgRevenue or stgGifts.", "ref": "n/a" }
+   ],
+   "proposal": "REJECT 'engagement' as a single defined term. Each team ratifies the namespaced name for its own sense. The stgEngagement dataflow rename is the one concrete system change proposed.",
+   "rulings": []
+  },
+  {
+   "id": "CON-003",
+   "type": "concept",
+   "title": "Donor — the word usually means the fundraiser",
+   "status": "open",
+   "invitedTeams": ["Philanthropy", "Donor Services", "Finance", "Marketing"],
+   "summary": "78 fields carry 'donor', and many of the most-used ones (Donor_Rep__c, Donor_Territory__c) refer to LWI staff who manage donors, not to givers. Meanwhile the sector standard (AFP FEP) gives precise, adoptable definitions for donor counting, retention, and lapse.",
+   "evidence": [
+    { "claim": "78 fields across 2 objects carry 'donor'; a large share name the assigned fundraiser or territory rather than the constituent", "src": "evidence/collisions.json (terms.donor)" },
+    { "claim": "AFP Fundraising Effectiveness Project publishes field-standard formulas: retention = donors who gave prior year AND this year / total prior-year donors; named segments for new-retained and recaptured", "src": "afpglobal.org/fepresources" }
+   ],
+   "candidates": [
+    { "source": "FEP", "definition": "Donor: a constituent with at least one completed gift in the period. Retained / lapsed / recaptured per FEP formulas, donor-count and dollar retention tracked separately.", "ref": "https://afpglobal.org/fepresources" },
+    { "source": "internal", "definition": "Fundraiser-facing fields (Donor_Rep__c etc.) keep their API names but are documented as 'relationship owner' concepts, distinct from Donor.", "ref": "n/a" }
+   ],
+   "proposal": "Adopt the FEP definitions verbatim for donor counting and retention. Separately document the Donor_Rep* family as relationship-owner fields. Ratifying an external standard is a shorter argument than authoring one.",
+   "rulings": []
+  },
+  {
+   "id": "CON-004",
+   "type": "concept",
+   "title": "Water System — two live objects, one unresolved grain",
+   "status": "open",
+   "invitedTeams": ["Programs"],
+   "summary": "Water_System__c (labeled 'Kell Water System') and NEW_Water_System__c both hold live data — the migration crossed over but never finished. The underlying question is grain: is a record a physical water point or a piped scheme? The WPDx sector standard already answers this.",
+   "evidence": [
+    { "claim": "Live counts 2026-08-26: Water_System__c 7,255 records vs NEW_Water_System__c 10,914 — both actively populated", "src": "evidence/org-usage.json" },
+    { "claim": "Legacy object is labeled 'Kell Water System' — explicit vendor-migration provenance", "src": "evidence/entities.json" },
+    { "claim": "WPDx distinguishes #activity_id (a discrete water point) from #scheme_id (a piped scheme) — exactly this grain question, settled by the sector", "src": "waterpointdata.org WPDx Data Standard" }
+   ],
+   "candidates": [
+    { "source": "WPDx", "definition": "One record = one water point (#activity_id); piped schemes are a separate, linked concept (#scheme_id). Adopt WPDx field names for publication.", "ref": "https://www.waterpointdata.org/" }
+   ],
+   "proposal": "Programs ratifies the WPDx grain. Then and only then can the two-object consolidation be planned (as follow-on work, not this ruling). WPDx is a publication vocabulary — this implies no mWater integration.",
+   "rulings": []
+  },
+  {
+   "id": "CON-005",
+   "type": "concept",
+   "title": "Geographic Area — the fork with 47 dependencies",
+   "status": "open",
+   "invitedTeams": ["Programs", "Finance"],
+   "summary": "Two geography hierarchies run in parallel: the legacy 'Kell Geographic Area' (more records, more references) and its intended replacement. 47 relationship fields split almost evenly between them, so every geographic rollup depends on which side a given object points at.",
+   "evidence": [
+    { "claim": "Geographic_Area__c: 16,070 records, 24 inbound references, labeled 'Kell Geographic Area'. New_Geographic_Area__c: 5,740 records, 23 inbound references, labeled 'Geographic Area'", "src": "evidence/org-usage.json + evidence/entities.json" },
+    { "claim": "A scoping ticket for this migration exists (SFHD-264: legacy to New_Geographic_Area__c, 9 objects still point only at legacy)", "src": "Jira SFHD-264" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "New_Geographic_Area__c is canonical; legacy is read-only historical. Every new relationship field targets the canonical object.", "ref": "n/a" }
+   ],
+   "proposal": "Ratify New_Geographic_Area__c as canonical-going-forward. This ruling sets direction only; SFHD-264 owns the migration mechanics.",
+   "rulings": []
+  },
+  {
+   "id": "CON-006",
+   "type": "concept",
+   "title": "Community vs Community Served",
+   "status": "open",
+   "invitedTeams": ["Programs"],
+   "summary": "Community__c and Community_Served__c coexist, and the newer concept has 3.5x the records of the original. Are these one concept modeled twice, or genuinely two (a place vs. a service relationship)? Only Programs can say.",
+   "evidence": [
+    { "claim": "Live counts 2026-08-26: Community__c 13,959 vs Community_Served__c 48,859", "src": "evidence/org-usage.json" },
+    { "claim": "Community__c has 7 inbound references; Community_Served__c has 0", "src": "evidence/entities.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Option A: one concept, consolidate. Option B: two concepts — Community (a place) and Community Served (a program-delivery relationship to that place at a point in time) — in which case both get definitions and the names stay.", "ref": "n/a" }
+   ],
+   "proposal": "No recommendation — this card genuinely needs Programs' answer. The record-count asymmetry suggests Option B (a relationship accumulates faster than places do), but that is inference, not knowledge.",
+   "rulings": []
+  },
+  {
+   "id": "CON-007",
+   "type": "concept",
+   "title": "Recurring giving — one concept, four-plus models",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Finance", "Philanthropy"],
+   "summary": "A recurring gift can live in Commitment__c, LWI_Recurring__c, LWI_Recurring_Transaction__c, NPSP's Recurring Donation — and Report_Commitment__c, which holds zero records. Salesforce's own Nonprofit Cloud vocabulary (Gift Commitment / Gift Commitment Schedule) offers ready-made names for the consolidation target.",
+   "evidence": [
+    { "claim": "LWI_Recurring__c carries 15 inbound references; Commitment__c carries 14 — both are load-bearing", "src": "evidence/entities.json" },
+    { "claim": "Report_Commitment__c holds 0 records (live, 2026-08-26)", "src": "evidence/org-usage.json" }
+   ],
+   "candidates": [
+    { "source": "NPC", "definition": "Gift Commitment (the promise) + Gift Commitment Schedule (the cadence) + Gift Transaction (each occurrence) — adopted as vocabulary/mapping target, NOT as a platform migration.", "ref": "Salesforce Nonprofit Cloud fundraising data model" }
+   ],
+   "proposal": "Ratify the NPC three-part vocabulary as the canonical names, map each existing object onto it, and retire Report_Commitment__c (zero records). Physical consolidation is follow-on work.",
+   "rulings": []
+  },
+  {
+   "id": "CON-008",
+   "type": "concept",
+   "title": "Transaction — LWI model vs NPSP model",
+   "status": "open",
+   "invitedTeams": ["Finance", "Donor Services"],
+   "summary": "Money movement is modeled twice: the LWI_Transactions__c family and NPSP's Opportunity + Payment. The NPSP Payment object (npe01__OppPayment__c) is not even mirrored in version control, so half of the org's financial data model is invisible to review.",
+   "evidence": [
+    { "claim": "LWI_Transactions__c: 14 inbound references. Parallel NPSP path: Opportunity (452,492 records) + npe01__OppPayment__c", "src": "evidence/entities.json + evidence/org-usage.json" },
+    { "claim": "npe01__OppPayment__c is absent from the 119 mirrored object folders — confirmed gap", "src": "salesforce-production-main: force-app/main/default/objects/ (absence)" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Declare which path is the system of record for each money type (donation, event fee, trip payment, earned revenue), and mirror npe01__OppPayment__c into version control as a prerequisite.", "ref": "n/a" }
+   ],
+   "proposal": "First concrete action: retrieve npe01__OppPayment__c into the salesforce-production-main mirror (safe, read-only). Then Finance rules on system-of-record per money type.",
+   "rulings": []
+  },
+  {
+   "id": "CON-009",
+   "type": "concept",
+   "title": "Activity — one word, five namespaces",
+   "status": "open",
+   "invitedTeams": ["Programs", "Grants"],
+   "summary": "'Activity' collides across every vocabulary we touch: a Salesforce Task/Event (where the donor lifecycle actually lives), IATI's whole-programme unit, WPDx's physical water point id — plus three internal objects. Every future document must qualify the word or it will mislead someone.",
+   "evidence": [
+    { "claim": "Internal objects: Activity_Engagement__c, Program_Activity__c (60,590 records live), Project_Activity_Association__c", "src": "evidence/entities.json + evidence/org-usage.json" },
+    { "claim": "External: Salesforce Activity = Task/Event; IATI iati-activity = a programme; WPDx #activity_id = a water point", "src": "iatistandard.org / waterpointdata.org / Salesforce platform docs" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Reserve bare 'Activity' for the Salesforce Task/Event sense only (it is the platform's word). All other senses are always qualified: 'IATI activity', 'program activity', 'WPDx water point'.", "ref": "n/a" }
+   ],
+   "proposal": "Ratify the reservation rule. This is a writing convention, not a system change — zero migration cost, immediate ambiguity reduction.",
+   "rulings": []
+  },
+  {
+   "id": "CON-010",
+   "type": "concept",
+   "title": "Gift amount — which number is the gift?",
+   "status": "open",
+   "invitedTeams": ["Finance", "Donor Services", "Philanthropy"],
+   "summary": "190 fields carry 'gift' in their name or label, and an Opportunity's value can be read from many candidate currency fields (amount, receipt amount, commitment totals, rollups). Which field answers 'how much was this gift' depends on who you ask — which is how receipt-amount defects stay invisible.",
+   "evidence": [
+    { "claim": "190 fields across the model carry 'gift'", "src": "evidence/collisions.json (terms.gift)" },
+    { "claim": "Known live defect class: Receipt Amount vs Payment Amount discrepancies are already ticketed at High priority (SFHD-442: 396 payments over-stated)", "src": "Jira SFHD-441/442/444/445/446" }
+   ],
+   "candidates": [
+    { "source": "NPC", "definition": "Gift Transaction amount as the canonical 'what was given'; receipt/deductible amounts are derived, never hand-edited (the Non_Deductible_Amount__c inversion already designed in SFHD-445).", "ref": "Salesforce NPC fundraising model + SFHD-445" }
+   ],
+   "proposal": "Ratify the vocabulary now (gift amount vs receipt amount vs deductible amount as three distinct terms with three homes); implementation stays with the SFHD-44x ticket family. This card is the definition layer those tickets currently lack.",
+   "rulings": []
+  }
+ ]
+}

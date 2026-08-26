@@ -1,0 +1,730 @@
+{
+ "schema": {
+  "version": "0.1",
+  "cardTypes": [
+   "concept",
+   "field",
+   "metric"
+  ],
+  "statuses": [
+   "open",
+   "closed-unified",
+   "closed-split",
+   "seeded-accepted"
+  ],
+  "rulingVerbs": [
+   "Accept",
+   "Amend",
+   "Reject",
+   "Escalate"
+  ],
+  "teams": [
+   "Grants",
+   "Programs",
+   "Donor Services",
+   "Philanthropy",
+   "Marketing",
+   "Finance"
+  ],
+  "note": "Rationale required on Reject and Amend. Cards close unified or context-split; splits are legitimate outcomes. Rulings live in decisions/, keyed by card id."
+ },
+ "cards": [
+  {
+   "id": "CON-000",
+   "type": "concept",
+   "title": "Donor Lifecycle",
+   "status": "seeded-accepted",
+   "invitedTeams": [
+    "Philanthropy",
+    "Donor Services"
+   ],
+   "summary": "The organization already operates a six-stage donor lifecycle. This card records that standing decision so the ledger opens with settled ground, not a blank page.",
+   "evidence": [
+    {
+     "claim": "Restricted global value set Donor_Lifecycle defines six stages: Identification, Qualification, Cultivation, Solicitation, Stewardship, Disqualified",
+     "src": "salesforce-production-main: force-app/main/default/globalValueSets/Donor_Lifecycle.globalValueSet-meta.xml"
+    },
+    {
+     "claim": "Surfaced on Account as Latest_Donor_Lifecycle__c, rolled up from the latest Task/Activity",
+     "src": "salesforce-production-main: force-app/main/default/objects/Account/fields/Latest_Donor_Lifecycle__c.field-meta.xml"
+    },
+    {
+     "claim": "ADOPTION GAP: only 0.7% of 175,868 Accounts have the field populated (live aggregate, 2026-08-26)",
+     "src": "evidence/org-usage.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "The six stages as deployed. No external framework replaces them; NPSP moves-management vocabulary is compatible.",
+     "ref": "Donor_Lifecycle global value set"
+    }
+   ],
+   "proposal": "Accepted as-is: the stage definitions stand. The 0.7% population is recorded as a separate adoption problem, not a definition problem — it must not reopen this card.",
+   "rulings": []
+  },
+  {
+   "id": "CON-001",
+   "type": "concept",
+   "title": "Prospect",
+   "status": "open",
+   "invitedTeams": [
+    "Philanthropy",
+    "Marketing",
+    "Donor Services"
+   ],
+   "summary": "The word 'Prospect' has no working definition anywhere in our systems: the only fields carrying it are empty migration scaffolding, and the lifecycle we actually use has no Prospect stage. A prior attempt to define it stalled because one definition was forced across teams that legitimately mean different things.",
+   "evidence": [
+    {
+     "claim": "Prospect_Status__c and Prospect_Classification__c exist on BOTH Account and Contact; each holds a single placeholder value ('Default Status' / 'Default Classification') and is described 'Added for the RE Standard Map'",
+     "src": "salesforce-production-main: force-app/main/default/objects/{Account,Contact}/fields/Prospect_*.field-meta.xml"
+    },
+    {
+     "claim": "All four fields are 0.0% populated — 175,868 Accounts, 186,790 Contacts (live aggregate, 2026-08-26)",
+     "src": "evidence/org-usage.json"
+    },
+    {
+     "claim": "'Prospect' is not one of the six Donor_Lifecycle stages",
+     "src": "Donor_Lifecycle global value set (see CON-000)"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "NPSP",
+     "definition": "Salesforce NPSP deliberately leaves 'prospect' org-defined — no vendor definition exists to adopt.",
+     "ref": "Trailhead: Moves Management with NPSP"
+    },
+    {
+     "source": "internal",
+     "definition": "Philanthropy context: a constituent in stages Identification through Solicitation with an assigned relationship owner.",
+     "ref": "derived from CON-000"
+    },
+    {
+     "source": "internal",
+     "definition": "Marketing context: an unconverted inbound Lead.",
+     "ref": "Salesforce Lead object"
+    }
+   ],
+   "proposal": "CONTEXT-SPLIT expected: adopt the per-context definitions above (each team ratifies its own), and retire the four empty Prospect_* placeholder fields. No team's definition wins over another's; the ledger maps between them.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-001",
+   "type": "field",
+   "title": "Retire Trip_Fundingd__c (typo'd duplicate object)",
+   "status": "open",
+   "invitedTeams": [
+    "Finance",
+    "Programs"
+   ],
+   "summary": "A misspelled duplicate of Trip_Fundings__c survives in production with record types defined and zero data. Cheapest possible cleanup ruling; also a worked example of the 'retire' verb.",
+   "evidence": [
+    {
+     "claim": "Trip_Fundingd__c is labeled 'Trip Funding - OLD' and holds 0 records (live, 2026-08-26); Trip_Fundings__c holds 6,315",
+     "src": "evidence/org-usage.json"
+    },
+    {
+     "claim": "Zero inbound relationships reference Trip_Fundingd__c",
+     "src": "evidence/edges.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Retire: delete the object after a final dependency check (reports, flows, permission sets) in a sandbox first.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Retire. NOTE FOR REVIEW: trip funding has no obvious owner among the six teams — invited teams are a guess. Flagging team-coverage gaps is part of what round one should surface.",
+   "rulings": []
+  },
+  {
+   "id": "MET-001",
+   "type": "metric",
+   "title": "Actual YTD — one name, two currency behaviors",
+   "status": "open",
+   "invitedTeams": [
+    "Finance"
+   ],
+   "summary": "The measure 'Actual YTD' is defined differently in two executive dashboards: the Country dashboard pins it to USD; the Headquarters dashboard leaves currency to filter context. Same label on two screens can show different numbers for the same period.",
+   "evidence": [
+    {
+     "claim": "Country: CALCULATE([Total YTD IS], REMOVEFILTERS(Scenario), Scenario_level2 = 'Actual', Currency = 'USD')",
+     "src": "pbi-dashboards-production: dashboard_Country.SemanticModel/definition/tables/Variance.tmdl"
+    },
+    {
+     "claim": "Headquarters: identical except NO currency pin",
+     "src": "pbi-dashboards-production: dashboard_Headquarters.SemanticModel/definition/tables/Variance.tmdl"
+    },
+    {
+     "claim": "96 measure names are duplicated across dashboards; 3 have divergent logic (this one, 'Department Filter', 'Color Class')",
+     "src": "evidence/collisions.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Single shared definition with currency handled explicitly (either always USD-normalized and labeled so, or currency-context-sensitive everywhere), maintained in one place and copied verbatim.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Finance rules on which currency behavior is the intended one; the other dashboard's copy is amended to match, and the ruling records why. The 93 byte-identical duplicates are a separate maintenance card (shared source), not this ruling.",
+   "rulings": []
+  },
+  {
+   "id": "CON-002",
+   "type": "concept",
+   "title": "Engagement — six incompatible meanings",
+   "status": "open",
+   "invitedTeams": [
+    "Marketing",
+    "Programs",
+    "Philanthropy",
+    "Donor Services"
+   ],
+   "summary": "'Engagement' currently means a church partnership level, WASH participation, a task-cadence plan, a marketing interest list, a post-trip follow-up — and, in the reporting layer, revenue. No single definition can survive this; the proposal is to stop using the bare word entirely.",
+   "evidence": [
+    {
+     "claim": "47 fields across 5 objects carry 'engagement' in their name or label",
+     "src": "evidence/collisions.json (terms.engagement)"
+    },
+    {
+     "claim": "The Power BI staging dataflow named stgEngagement contains Opportunity GIFT data — 'engagement' means revenue in the reporting layer",
+     "src": "pbi-dashboards-production: dataflows/dataflow_stgEngagement.txt"
+    },
+    {
+     "claim": "Live population: Church_Engagement_Level__c 0.2%, Engagement_in_WASH__c 0.8% of 175,868 Accounts (2026-08-26)",
+     "src": "evidence/org-usage.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Namespace every sense: ChurchPartnershipLevel, ProgramParticipation, OutreachPlan, CommunicationInterests, PostTripFollowUp — and rename stgEngagement to stgRevenue or stgGifts.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "REJECT 'engagement' as a single defined term. Each team ratifies the namespaced name for its own sense. The stgEngagement dataflow rename is the one concrete system change proposed.",
+   "rulings": []
+  },
+  {
+   "id": "CON-003",
+   "type": "concept",
+   "title": "Donor — the word usually means the fundraiser",
+   "status": "open",
+   "invitedTeams": [
+    "Philanthropy",
+    "Donor Services",
+    "Finance",
+    "Marketing"
+   ],
+   "summary": "78 fields carry 'donor', and many of the most-used ones (Donor_Rep__c, Donor_Territory__c) refer to LWI staff who manage donors, not to givers. Meanwhile the sector standard (AFP FEP) gives precise, adoptable definitions for donor counting, retention, and lapse.",
+   "evidence": [
+    {
+     "claim": "78 fields across 2 objects carry 'donor'; a large share name the assigned fundraiser or territory rather than the constituent",
+     "src": "evidence/collisions.json (terms.donor)"
+    },
+    {
+     "claim": "AFP Fundraising Effectiveness Project publishes field-standard formulas: retention = donors who gave prior year AND this year / total prior-year donors; named segments for new-retained and recaptured",
+     "src": "afpglobal.org/fepresources"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "FEP",
+     "definition": "Donor: a constituent with at least one completed gift in the period. Retained / lapsed / recaptured per FEP formulas, donor-count and dollar retention tracked separately.",
+     "ref": "https://afpglobal.org/fepresources"
+    },
+    {
+     "source": "internal",
+     "definition": "Fundraiser-facing fields (Donor_Rep__c etc.) keep their API names but are documented as 'relationship owner' concepts, distinct from Donor.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Adopt the FEP definitions verbatim for donor counting and retention. Separately document the Donor_Rep* family as relationship-owner fields. Ratifying an external standard is a shorter argument than authoring one.",
+   "rulings": []
+  },
+  {
+   "id": "CON-004",
+   "type": "concept",
+   "title": "Water System — two live objects, one unresolved grain",
+   "status": "open",
+   "invitedTeams": [
+    "Programs"
+   ],
+   "summary": "Water_System__c (labeled 'Kell Water System') and NEW_Water_System__c both hold live data — the migration crossed over but never finished. The underlying question is grain: is a record a physical water point or a piped scheme? The WPDx sector standard already answers this.",
+   "evidence": [
+    {
+     "claim": "Live counts 2026-08-26: Water_System__c 7,255 records vs NEW_Water_System__c 10,914 — both actively populated",
+     "src": "evidence/org-usage.json"
+    },
+    {
+     "claim": "Legacy object is labeled 'Kell Water System' — explicit vendor-migration provenance",
+     "src": "evidence/entities.json"
+    },
+    {
+     "claim": "WPDx distinguishes #activity_id (a discrete water point) from #scheme_id (a piped scheme) — exactly this grain question, settled by the sector",
+     "src": "waterpointdata.org WPDx Data Standard"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "WPDx",
+     "definition": "One record = one water point (#activity_id); piped schemes are a separate, linked concept (#scheme_id). Adopt WPDx field names for publication.",
+     "ref": "https://www.waterpointdata.org/"
+    }
+   ],
+   "proposal": "Programs ratifies the WPDx grain. Then and only then can the two-object consolidation be planned (as follow-on work, not this ruling). WPDx is a publication vocabulary — this implies no mWater integration.",
+   "rulings": []
+  },
+  {
+   "id": "CON-005",
+   "type": "concept",
+   "title": "Geographic Area — the fork with 47 dependencies",
+   "status": "open",
+   "invitedTeams": [
+    "Programs",
+    "Finance"
+   ],
+   "summary": "Two geography hierarchies run in parallel: the legacy 'Kell Geographic Area' (more records, more references) and its intended replacement. 47 relationship fields split almost evenly between them, so every geographic rollup depends on which side a given object points at.",
+   "evidence": [
+    {
+     "claim": "Geographic_Area__c: 16,070 records, 24 inbound references, labeled 'Kell Geographic Area'. New_Geographic_Area__c: 5,740 records, 23 inbound references, labeled 'Geographic Area'",
+     "src": "evidence/org-usage.json + evidence/entities.json"
+    },
+    {
+     "claim": "A scoping ticket for this migration exists (SFHD-264: legacy to New_Geographic_Area__c, 9 objects still point only at legacy)",
+     "src": "Jira SFHD-264"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "New_Geographic_Area__c is canonical; legacy is read-only historical. Every new relationship field targets the canonical object.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Ratify New_Geographic_Area__c as canonical-going-forward. This ruling sets direction only; SFHD-264 owns the migration mechanics.",
+   "rulings": []
+  },
+  {
+   "id": "CON-006",
+   "type": "concept",
+   "title": "Community vs Community Served",
+   "status": "open",
+   "invitedTeams": [
+    "Programs"
+   ],
+   "summary": "Community__c and Community_Served__c coexist, and the newer concept has 3.5x the records of the original. Are these one concept modeled twice, or genuinely two (a place vs. a service relationship)? Only Programs can say.",
+   "evidence": [
+    {
+     "claim": "Live counts 2026-08-26: Community__c 13,959 vs Community_Served__c 48,859",
+     "src": "evidence/org-usage.json"
+    },
+    {
+     "claim": "Community__c has 7 inbound references; Community_Served__c has 0",
+     "src": "evidence/entities.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Option A: one concept, consolidate. Option B: two concepts — Community (a place) and Community Served (a program-delivery relationship to that place at a point in time) — in which case both get definitions and the names stay.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "No recommendation — this card genuinely needs Programs' answer. The record-count asymmetry suggests Option B (a relationship accumulates faster than places do), but that is inference, not knowledge.",
+   "rulings": []
+  },
+  {
+   "id": "CON-007",
+   "type": "concept",
+   "title": "Recurring giving — one concept, four-plus models",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Finance",
+    "Philanthropy"
+   ],
+   "summary": "A recurring gift can live in Commitment__c, LWI_Recurring__c, LWI_Recurring_Transaction__c, NPSP's Recurring Donation — and Report_Commitment__c, which holds zero records. Salesforce's own Nonprofit Cloud vocabulary (Gift Commitment / Gift Commitment Schedule) offers ready-made names for the consolidation target.",
+   "evidence": [
+    {
+     "claim": "LWI_Recurring__c carries 15 inbound references; Commitment__c carries 14 — both are load-bearing",
+     "src": "evidence/entities.json"
+    },
+    {
+     "claim": "Report_Commitment__c holds 0 records (live, 2026-08-26)",
+     "src": "evidence/org-usage.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "NPC",
+     "definition": "Gift Commitment (the promise) + Gift Commitment Schedule (the cadence) + Gift Transaction (each occurrence) — adopted as vocabulary/mapping target, NOT as a platform migration.",
+     "ref": "Salesforce Nonprofit Cloud fundraising data model"
+    }
+   ],
+   "proposal": "Ratify the NPC three-part vocabulary as the canonical names, map each existing object onto it, and retire Report_Commitment__c (zero records). Physical consolidation is follow-on work.",
+   "rulings": []
+  },
+  {
+   "id": "CON-008",
+   "type": "concept",
+   "title": "Transaction — LWI model vs NPSP model",
+   "status": "open",
+   "invitedTeams": [
+    "Finance",
+    "Donor Services"
+   ],
+   "summary": "Money movement is modeled twice: the LWI_Transactions__c family and NPSP's Opportunity + Payment. The NPSP Payment object (npe01__OppPayment__c) is not even mirrored in version control, so half of the org's financial data model is invisible to review.",
+   "evidence": [
+    {
+     "claim": "LWI_Transactions__c: 14 inbound references. Parallel NPSP path: Opportunity (452,492 records) + npe01__OppPayment__c",
+     "src": "evidence/entities.json + evidence/org-usage.json"
+    },
+    {
+     "claim": "npe01__OppPayment__c is absent from the 119 mirrored object folders — confirmed gap",
+     "src": "salesforce-production-main: force-app/main/default/objects/ (absence)"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Declare which path is the system of record for each money type (donation, event fee, trip payment, earned revenue), and mirror npe01__OppPayment__c into version control as a prerequisite.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "First concrete action: retrieve npe01__OppPayment__c into the salesforce-production-main mirror (safe, read-only). Then Finance rules on system-of-record per money type.",
+   "rulings": []
+  },
+  {
+   "id": "CON-009",
+   "type": "concept",
+   "title": "Activity — one word, five namespaces",
+   "status": "open",
+   "invitedTeams": [
+    "Programs",
+    "Grants"
+   ],
+   "summary": "'Activity' collides across every vocabulary we touch: a Salesforce Task/Event (where the donor lifecycle actually lives), IATI's whole-programme unit, WPDx's physical water point id — plus three internal objects. Every future document must qualify the word or it will mislead someone.",
+   "evidence": [
+    {
+     "claim": "Internal objects: Activity_Engagement__c, Program_Activity__c (60,590 records live), Project_Activity_Association__c",
+     "src": "evidence/entities.json + evidence/org-usage.json"
+    },
+    {
+     "claim": "External: Salesforce Activity = Task/Event; IATI iati-activity = a programme; WPDx #activity_id = a water point",
+     "src": "iatistandard.org / waterpointdata.org / Salesforce platform docs"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Reserve bare 'Activity' for the Salesforce Task/Event sense only (it is the platform's word). All other senses are always qualified: 'IATI activity', 'program activity', 'WPDx water point'.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Ratify the reservation rule. This is a writing convention, not a system change — zero migration cost, immediate ambiguity reduction.",
+   "rulings": []
+  },
+  {
+   "id": "CON-010",
+   "type": "concept",
+   "title": "Gift amount — which number is the gift?",
+   "status": "open",
+   "invitedTeams": [
+    "Finance",
+    "Donor Services",
+    "Philanthropy"
+   ],
+   "summary": "190 fields carry 'gift' in their name or label, and an Opportunity's value can be read from many candidate currency fields (amount, receipt amount, commitment totals, rollups). Which field answers 'how much was this gift' depends on who you ask — which is how receipt-amount defects stay invisible.",
+   "evidence": [
+    {
+     "claim": "190 fields across the model carry 'gift'",
+     "src": "evidence/collisions.json (terms.gift)"
+    },
+    {
+     "claim": "Known live defect class: Receipt Amount vs Payment Amount discrepancies are already ticketed at High priority (SFHD-442: 396 payments over-stated)",
+     "src": "Jira SFHD-441/442/444/445/446"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "NPC",
+     "definition": "Gift Transaction amount as the canonical 'what was given'; receipt/deductible amounts are derived, never hand-edited (the Non_Deductible_Amount__c inversion already designed in SFHD-445).",
+     "ref": "Salesforce NPC fundraising model + SFHD-445"
+    }
+   ],
+   "proposal": "Ratify the vocabulary now (gift amount vs receipt amount vs deductible amount as three distinct terms with three homes); implementation stays with the SFHD-44x ticket family. This card is the definition layer those tickets currently lack.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-002",
+   "type": "field",
+   "title": "Retire six zero-record objects",
+   "status": "open",
+   "invitedTeams": [
+    "Grants",
+    "Programs",
+    "Donor Services"
+   ],
+   "summary": "Six objects hold zero records in production (beyond Trip_Fundingd__c and Report_Commitment__c, carded separately). Each is either a stalled build or a fossil; none can be load-bearing. One grouped ruling with per-object outcomes.",
+   "evidence": [
+    {
+     "claim": "Zero records live (2026-08-26): Constituent_Solicitor__c, Form_Submission__c, Frequent_Flyer_Number__c, Grant_Output__c, Hotel_Confirmation_Number__c, Survey_Response__c",
+     "src": "evidence/org-usage.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Retire each unless its owning team names a planned use with a date. Grant_Output__c needs a Grants ruling specifically — it may be part of the in-flight grant migration design.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Retire, with Grant_Output__c and Survey_Response__c held for their teams' explicit confirmation first. Per-object dependency check in a sandbox before any deletion. FACILITATOR FLAG: Frequent_Flyer_Number__c and Hotel_Confirmation_Number__c (trip logistics) have no owner among the six teams.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-003",
+   "type": "field",
+   "title": "TaroWorks facility-survey picklist family — deliberate variants, not defects",
+   "status": "open",
+   "invitedTeams": [
+    "Programs"
+   ],
+   "summary": "95 near-duplicate picklist pairs exist, dominated by per-facility-type survey variants (HCF vs religious institution vs orphanage latrine/water-source fields) with byte-identical value sets. These look like modeling defects but are TaroWorks form-mapping targets whose API names must stay stable. The ruling is to classify, not consolidate.",
+   "evidence": [
+    {
+     "claim": "95 picklist pairs at Jaccard >= 0.6; top pairs identical (1.0): Account.HCF_latrines__c ~ Account.Religious_institution_latrines__c, Account.Institution_water_source__c ~ Account.Orphanage_water_source__c, and similar",
+     "src": "evidence/collisions.json (nearDupPicklists)"
+    },
+    {
+     "claim": "551+ fields carry the help text 'Populated from TaroWorks mobile form'; TaroWorks field mappings resolve by API name, so renames break live data collection",
+     "src": "salesforce-production-main CLAUDE.md (TaroWorks section) + evidence/fields.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Classify the family as 'deliberate per-facility variants; consolidation blocked by TaroWorks mapping stability'. Revisit only as part of the mWater migration, where remapping happens anyway.",
+     "ref": "Implement mWater & Sunset TaroWorks (Asana)"
+    }
+   ],
+   "proposal": "Ratify the classification. This card exists so the 95-pair list stops being rediscovered as a defect — and so the mWater migration inherits it as a consolidation opportunity.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-004",
+   "type": "field",
+   "title": "Opportunity carries five Campaign lookups — a flattened taxonomy",
+   "status": "open",
+   "invitedTeams": [
+    "Marketing",
+    "Finance",
+    "Philanthropy"
+   ],
+   "summary": "Every gift points at up to five campaigns at once: Appeal, Fund, Package, Subfund, plus the standard Campaign. That is a four-level campaign taxonomy flattened onto the fact record, with no written definition of what each level means or which is required when.",
+   "evidence": [
+    {
+     "claim": "Opportunity fields: Appeal_Campaign__c, Fund_Campaign__c, Package_Campaign__c, Subfund_Campaign__c + standard CampaignId — all Lookup(Campaign)",
+     "src": "evidence/edges.json (from=Opportunity, to=Campaign)"
+    },
+    {
+     "claim": "Campaign is the #3 most-referenced object in the model (40 inbound references)",
+     "src": "evidence/entities.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Define the four levels as a hierarchy (Appeal > Package > Fund > Subfund or the true order), state which levels are required for which record types, and document how the standard CampaignId relates.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Marketing and Finance jointly ratify the level definitions and required-ness. No schema change proposed — this is a definition card; the flattening itself works and is common practice.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-005",
+   "type": "field",
+   "title": "The 'RE Field' family — 110 fields documented only by their origin",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Finance"
+   ],
+   "summary": "110 fields carry the help text 'RE Field' (plus 9 more saying 'From RE') — meaning 'imported from Raiser's Edge' and nothing else. Six-plus years after migration, provenance is not documentation. This card ratifies a triage rule rather than 110 individual rulings.",
+   "evidence": [
+    {
+     "claim": "110 fields have inlineHelpText exactly 'RE Field'; 9 more say 'From RE'",
+     "src": "evidence/fields.json (help-text frequency)"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Triage rule: any 'RE Field' with live population keeps its data and gets a real one-line definition from its using team; any with ~0% population joins the retirement review list. Population figures to be generated per field via extract/org-usage.js as the follow-on.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Ratify the triage rule and commission the population scan. The scan output becomes the round-two card list for this family.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-006",
+   "type": "field",
+   "title": "Account reporting hierarchy levels (Account_level5/6/7)",
+   "status": "open",
+   "invitedTeams": [
+    "Finance"
+   ],
+   "summary": "The most-referenced fields across all four executive dashboards are Account_level5, Account_level6 and Account_level7 — hierarchy columns whose business meaning (what IS level 5 of an account?) exists nowhere in writing. Usage-based selection put this card here: whatever these mean, every dashboard depends on it.",
+   "evidence": [
+    {
+     "claim": "Top visual field references across dashboards: Account.Account_level6 (2 dashboards, 12 refs), Account.Account_level5 (11 refs), Account.Account_level7 (8 refs)",
+     "src": "evidence/pbi-usage.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Finance writes the one-line definition of each level (likely GL/BS account hierarchy tiers from the finance dataflow), which lands in the TMDL description property of each column.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Finance defines the levels; definitions land in TMDL descriptions so they travel with the models. Ten-minute ruling for whoever built the hierarchy — invisible to everyone else until written down.",
+   "rulings": []
+  },
+  {
+   "id": "MET-002",
+   "type": "metric",
+   "title": "What counts as revenue — the rules the dashboards already run",
+   "status": "open",
+   "invitedTeams": [
+    "Finance",
+    "Philanthropy",
+    "Donor Services"
+   ],
+   "summary": "The Revenue dashboard's staging dataflow encodes the org's de facto gift-counting rules: closed-won only, last 10 fiscal years, Earned Revenue and Non-Donation excluded, and a three-step donor attribution precedence. These rules decide every revenue number leadership sees, and they have never been ratified — or even written down outside the dataflow.",
+   "evidence": [
+    {
+     "claim": "Rules encoded in stgEngagement: IsWon = true; CloseDate >= currentFY-10; RecordType excludes 'Earned Revenue' and 'Non-Donation'; attribution precedence: account soft credit, then OCR contact-household, then hard-credit account",
+     "src": "pbi-dashboards-production: dataflows/dataflow_stgEngagement.txt"
+    },
+    {
+     "claim": "OpportunityContactRole is the largest object in the org (529,100 rows vs 452,492 Opportunities) — the fan-out the attribution rules defend against is real and quantified",
+     "src": "evidence/org-usage.json"
+    },
+    {
+     "claim": "The dataflow README already logs known defects (FY25 hardcode, soft-credit role over-inclusion) — a defects register exists in prose",
+     "src": "pbi-dashboards-production: dataflows/README.md"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Ratify the running rules as the canonical revenue definition, with the known defects recorded as amendments-pending rather than silent behavior.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Finance ratifies (or amends) each rule explicitly. This is the single highest-leverage metric card: it converts the org's revenue definition from 'whatever the dataflow does' to a stated, owned decision.",
+   "rulings": []
+  },
+  {
+   "id": "MET-003",
+   "type": "metric",
+   "title": "Duplicated measures: 93 identical copies, no shared source",
+   "status": "open",
+   "invitedTeams": [
+    "Finance"
+   ],
+   "summary": "96 measure names exist in more than one dashboard. 93 are byte-identical copy-paste — not divergent yet, but nothing keeps them aligned; the three that HAVE diverged (Actual YTD, Department Filter, Color Class) show where copy-paste maintenance ends up.",
+   "evidence": [
+    {
+     "claim": "96 duplicated measure names across the four dashboards; 3 with divergent DAX",
+     "src": "evidence/collisions.json (dupMeasureNames)"
+    },
+    {
+     "claim": "Divergence example: Actual YTD pins Currency=USD in Country but not Headquarters (carded as MET-001)",
+     "src": "evidence/measures.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Designate one semantic model (Revenue) as the source of truth for shared measures; other dashboards copy verbatim, and the extract pipeline's duplicate-DAX check runs on every sync to catch drift.",
+     "ref": "extract/collisions.js"
+    }
+   ],
+   "proposal": "Ratify the source-of-truth designation and adopt the drift check as a standing gate. A true shared semantic model is the eventual fix; this ruling is the cheap interim that stops new divergence today.",
+   "rulings": []
+  },
+  {
+   "id": "MET-004",
+   "type": "metric",
+   "title": "Donor retention — adopt the FEP formula and verify our implementation",
+   "status": "open",
+   "invitedTeams": [
+    "Philanthropy",
+    "Donor Services",
+    "Finance"
+   ],
+   "summary": "The sector's standard retention math exists (AFP FEP) and fundraisers recognize it on sight. What nobody has verified is whether our dashboards' retention numbers actually compute it. This card ratifies the formula and commissions the verification — deliberately in that order.",
+   "evidence": [
+    {
+     "claim": "FEP: Overall Donor Retention Rate = donors who gave prior year AND gave again this year / total donors prior year; donor-count and dollar retention tracked separately; named segments for new-retained and recaptured",
+     "src": "afpglobal.org/fepresources"
+    },
+    {
+     "claim": "Whether current Power BI retention measures match FEP is UNVERIFIED — mapping marked 'proposed, unverified against current reporting'",
+     "src": "research finding, 2026-08-25"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "FEP",
+     "definition": "Adopt FEP formulas verbatim as the definition of retained / lapsed / recaptured donors.",
+     "ref": "https://afpglobal.org/fepresources"
+    }
+   ],
+   "proposal": "Ratify FEP as the definition now; the DAX verification against it is the follow-on task. If the implementation disagrees with FEP, the implementation amends — not the definition.",
+   "rulings": []
+  },
+  {
+   "id": "CON-011",
+   "type": "concept",
+   "title": "Program outcome vocabulary — borrow, don't invent",
+   "status": "open",
+   "invitedTeams": [
+    "Programs",
+    "Grants"
+   ],
+   "summary": "The program/impact side (indicators, results, outcomes, theories of change) has no canonical vocabulary at LWI — and it is the one domain where excellent open prior art exists. Microsoft's CDM for Nonprofits (MIT-licensed) and IATI's results structure both ship battle-tested shapes; institutional funders may already expect IATI.",
+   "evidence": [
+    {
+     "claim": "Program_Activity__c holds 60,590 live records with no written definition distinguishing it from Project__c (120 fields, 12 inbound refs) or Form_Response__c (58,643 records)",
+     "src": "evidence/org-usage.json + evidence/entities.json"
+    },
+    {
+     "claim": "MS CDM for Nonprofits (77 entities, MIT) ships indicator / indicatorvalue / theoryofchange / deliveryframework / benefitrecipient; IATI ships result > indicator > baseline > period with target/actual",
+     "src": "github.com/microsoft/Nonprofits + iatistandard.org"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "MS-CDM",
+     "definition": "Adopt the CDM nonprofit entity names as the vocabulary for outcome measurement concepts (mapping target, not a platform change).",
+     "ref": "https://microsoft.github.io/Nonprofits/"
+    },
+    {
+     "source": "IATI",
+     "definition": "Adopt IATI's result/indicator/period structure for anything reported to institutional funders.",
+     "ref": "https://iatistandard.org/"
+    }
+   ],
+   "proposal": "Programs and Grants ratify the borrowed vocabulary and map Program_Activity__c / Project__c / Form_Response__c onto it. This is also the definition layer the mWater migration will need — better to settle it before that migration designs its schema.",
+   "rulings": []
+  }
+ ]
+}

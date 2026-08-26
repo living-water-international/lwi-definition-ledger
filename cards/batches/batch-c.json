@@ -1,0 +1,74 @@
+{
+ "cards": [
+  {
+   "id": "MET-002",
+   "type": "metric",
+   "title": "What counts as revenue — the rules the dashboards already run",
+   "status": "open",
+   "invitedTeams": ["Finance", "Philanthropy", "Donor Services"],
+   "summary": "The Revenue dashboard's staging dataflow encodes the org's de facto gift-counting rules: closed-won only, last 10 fiscal years, Earned Revenue and Non-Donation excluded, and a three-step donor attribution precedence. These rules decide every revenue number leadership sees, and they have never been ratified — or even written down outside the dataflow.",
+   "evidence": [
+    { "claim": "Rules encoded in stgEngagement: IsWon = true; CloseDate >= currentFY-10; RecordType excludes 'Earned Revenue' and 'Non-Donation'; attribution precedence: account soft credit, then OCR contact-household, then hard-credit account", "src": "pbi-dashboards-production: dataflows/dataflow_stgEngagement.txt" },
+    { "claim": "OpportunityContactRole is the largest object in the org (529,100 rows vs 452,492 Opportunities) — the fan-out the attribution rules defend against is real and quantified", "src": "evidence/org-usage.json" },
+    { "claim": "The dataflow README already logs known defects (FY25 hardcode, soft-credit role over-inclusion) — a defects register exists in prose", "src": "pbi-dashboards-production: dataflows/README.md" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Ratify the running rules as the canonical revenue definition, with the known defects recorded as amendments-pending rather than silent behavior.", "ref": "n/a" }
+   ],
+   "proposal": "Finance ratifies (or amends) each rule explicitly. This is the single highest-leverage metric card: it converts the org's revenue definition from 'whatever the dataflow does' to a stated, owned decision.",
+   "rulings": []
+  },
+  {
+   "id": "MET-003",
+   "type": "metric",
+   "title": "Duplicated measures: 93 identical copies, no shared source",
+   "status": "open",
+   "invitedTeams": ["Finance"],
+   "summary": "96 measure names exist in more than one dashboard. 93 are byte-identical copy-paste — not divergent yet, but nothing keeps them aligned; the three that HAVE diverged (Actual YTD, Department Filter, Color Class) show where copy-paste maintenance ends up.",
+   "evidence": [
+    { "claim": "96 duplicated measure names across the four dashboards; 3 with divergent DAX", "src": "evidence/collisions.json (dupMeasureNames)" },
+    { "claim": "Divergence example: Actual YTD pins Currency=USD in Country but not Headquarters (carded as MET-001)", "src": "evidence/measures.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Designate one semantic model (Revenue) as the source of truth for shared measures; other dashboards copy verbatim, and the extract pipeline's duplicate-DAX check runs on every sync to catch drift.", "ref": "extract/collisions.js" }
+   ],
+   "proposal": "Ratify the source-of-truth designation and adopt the drift check as a standing gate. A true shared semantic model is the eventual fix; this ruling is the cheap interim that stops new divergence today.",
+   "rulings": []
+  },
+  {
+   "id": "MET-004",
+   "type": "metric",
+   "title": "Donor retention — adopt the FEP formula and verify our implementation",
+   "status": "open",
+   "invitedTeams": ["Philanthropy", "Donor Services", "Finance"],
+   "summary": "The sector's standard retention math exists (AFP FEP) and fundraisers recognize it on sight. What nobody has verified is whether our dashboards' retention numbers actually compute it. This card ratifies the formula and commissions the verification — deliberately in that order.",
+   "evidence": [
+    { "claim": "FEP: Overall Donor Retention Rate = donors who gave prior year AND gave again this year / total donors prior year; donor-count and dollar retention tracked separately; named segments for new-retained and recaptured", "src": "afpglobal.org/fepresources" },
+    { "claim": "Whether current Power BI retention measures match FEP is UNVERIFIED — mapping marked 'proposed, unverified against current reporting'", "src": "research finding, 2026-08-25" }
+   ],
+   "candidates": [
+    { "source": "FEP", "definition": "Adopt FEP formulas verbatim as the definition of retained / lapsed / recaptured donors.", "ref": "https://afpglobal.org/fepresources" }
+   ],
+   "proposal": "Ratify FEP as the definition now; the DAX verification against it is the follow-on task. If the implementation disagrees with FEP, the implementation amends — not the definition.",
+   "rulings": []
+  },
+  {
+   "id": "CON-011",
+   "type": "concept",
+   "title": "Program outcome vocabulary — borrow, don't invent",
+   "status": "open",
+   "invitedTeams": ["Programs", "Grants"],
+   "summary": "The program/impact side (indicators, results, outcomes, theories of change) has no canonical vocabulary at LWI — and it is the one domain where excellent open prior art exists. Microsoft's CDM for Nonprofits (MIT-licensed) and IATI's results structure both ship battle-tested shapes; institutional funders may already expect IATI.",
+   "evidence": [
+    { "claim": "Program_Activity__c holds 60,590 live records with no written definition distinguishing it from Project__c (120 fields, 12 inbound refs) or Form_Response__c (58,643 records)", "src": "evidence/org-usage.json + evidence/entities.json" },
+    { "claim": "MS CDM for Nonprofits (77 entities, MIT) ships indicator / indicatorvalue / theoryofchange / deliveryframework / benefitrecipient; IATI ships result > indicator > baseline > period with target/actual", "src": "github.com/microsoft/Nonprofits + iatistandard.org" }
+   ],
+   "candidates": [
+    { "source": "MS-CDM", "definition": "Adopt the CDM nonprofit entity names as the vocabulary for outcome measurement concepts (mapping target, not a platform change).", "ref": "https://microsoft.github.io/Nonprofits/" },
+    { "source": "IATI", "definition": "Adopt IATI's result/indicator/period structure for anything reported to institutional funders.", "ref": "https://iatistandard.org/" }
+   ],
+   "proposal": "Programs and Grants ratify the borrowed vocabulary and map Program_Activity__c / Project__c / Form_Response__c onto it. This is also the definition layer the mWater migration will need — better to settle it before that migration designs its schema.",
+   "rulings": []
+  }
+ ]
+}
