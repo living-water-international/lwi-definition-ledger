@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "generated": "2026-08-26T14:39:15.082Z",
+  "generated": "2026-08-26T20:33:52.430Z",
   "derivedFrom": [
    {
     "repo": "living-water-international/salesforce-production-main",
@@ -14,6 +14,505 @@
   "tool": "extract/collisions.js"
  },
  "terms": [
+  {
+   "term": "trip",
+   "objectCount": 10,
+   "objects": [
+    "Trip_Fundingd__c",
+    "Trip_Fundings__c",
+    "Trip_Member_Documents__c",
+    "Trip_Project_Sponsorship__c",
+    "Trip_Survey__c",
+    "Trip_Team_Members__c",
+    "Trip_Team_Settings__c",
+    "Trip_Team__c",
+    "Trip__c",
+    "Trips_Booking_Request__c"
+   ],
+   "fieldCount": 198,
+   "fields": [
+    {
+     "object": "Account",
+     "apiName": "Assigned_Trip_Team_Members_Count__c",
+     "label": "Assigned Trip Team Members Count",
+     "srcPath": "force-app/main/default/objects/Account/fields/Assigned_Trip_Team_Members_Count__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Current_Year_Total_HC_SC_with_Trips__c",
+     "label": "Current Year Total (HC +SC) with Trips",
+     "srcPath": "force-app/main/default/objects/Account/fields/Current_Year_Total_HC_SC_with_Trips__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Current_Yr_Last_Yr_HC_SC_with_Trips__c",
+     "label": "Three Year Total",
+     "srcPath": "force-app/main/default/objects/Account/fields/Current_Yr_Last_Yr_HC_SC_with_Trips__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "HC_SC_Trips_Five_Years_Ago__c",
+     "label": "(HC+SC+Trips) Five Years Ago",
+     "srcPath": "force-app/main/default/objects/Account/fields/HC_SC_Trips_Five_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "HC_SC_Trips_Four_Years_Ago__c",
+     "label": "(HC+SC+Trips) Four Years Ago",
+     "srcPath": "force-app/main/default/objects/Account/fields/HC_SC_Trips_Four_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "HC_SC_Trips_Three_Years_Ago__c",
+     "label": "(HC+SC+Trips) Three Years Ago",
+     "srcPath": "force-app/main/default/objects/Account/fields/HC_SC_Trips_Three_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "HC_SC_Trips_Two_Years_Ago__c",
+     "label": "(HC+SC+Trips) Two Years Ago",
+     "srcPath": "force-app/main/default/objects/Account/fields/HC_SC_Trips_Two_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Last_Year_Total_HC_SC_with_Trips__c",
+     "label": "Last Year Total (HC +SC) with Trips",
+     "srcPath": "force-app/main/default/objects/Account/fields/Last_Year_Total_HC_SC_with_Trips__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Lifetime_Giving_with_Trip_Fees__c",
+     "label": "Lifetime Giving with Trip Fees",
+     "srcPath": "force-app/main/default/objects/Account/fields/Lifetime_Giving_with_Trip_Fees__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Lifetime_Trip_Fees__c",
+     "label": "Lifetime Trip Fees",
+     "srcPath": "force-app/main/default/objects/Account/fields/Lifetime_Trip_Fees__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Direct_Trip_Fundings__c",
+     "label": "Total Paid Direct Trip Fundings",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Direct_Trip_Fundings__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Direct_Trip_Team_Funding_Committed__c",
+     "label": "Total Direct Trip Team Funding Committed",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Direct_Trip_Team_Funding_Committed__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Direct_Trip_Team_Funding_Received__c",
+     "label": "Total Direct Trip Team Funding Received",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Direct_Trip_Team_Funding_Received__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Gifts_Last_Year_HC_Trips__c",
+     "label": "Total Gifts Last Year (HC+Trips)",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Gifts_Last_Year_HC_Trips__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Paid_Indirect_Trip_Fundings__c",
+     "label": "Total Paid Indirect Trip Fundings",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Paid_Indirect_Trip_Fundings__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Trip_Fees_Last_Year__c",
+     "label": "Trip Fees Last Year",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Trip_Fees_Last_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Trip_Fees_This_Year__c",
+     "label": "Total Trip Fees This Year",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Trip_Fees_This_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Trip_Team_Members_Count__c",
+     "label": "Total Trip Team Members Count",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Trip_Team_Members_Count__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Coordinator_Email_formula__c",
+     "label": "Trip Coordinator Email (formula)",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Coordinator_Email_formula__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Coordinator_Name_formula__c",
+     "label": "Trip Coordinator Name (formula)",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Coordinator_Name_formula__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Country_Name_formula__c",
+     "label": "Trip Country Name (formula)",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Country_Name_formula__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Dates_Description_formula__c",
+     "label": "Trip Dates Description (formula)",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Dates_Description_formula__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Fees_Five_Years_Ago__c",
+     "label": "Trip Fees Five Years Ago",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Fees_Five_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Fees_Four_Years_Ago__c",
+     "label": "Trip Fees Four Years Ago",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Fees_Four_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Fees_Three_Years_Ago__c",
+     "label": "Trip Fees Three Years Ago",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Fees_Three_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Fees_Two_Years_Ago__c",
+     "label": "Trip Fees Two Years Ago",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Fees_Two_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Team_General_Registration_URL__c",
+     "label": "Trip Team (General) Registration URL",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Team_General_Registration_URL__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Team_Number__c",
+     "label": "Trip Team Number",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Team_Number__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Team_Sponsor_Contact__c",
+     "label": "Trip Team Sponsor (Contact)",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Team_Sponsor_Contact__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip_Team_Sponsor_Organization__c",
+     "label": "Trip Team Sponsor (Organization)",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip_Team_Sponsor_Organization__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Trip__c",
+     "label": "Trip",
+     "srcPath": "force-app/main/default/objects/Account/fields/Trip__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Unassigned_Trip_Team_Members_Count__c",
+     "label": "Unassigned Trip Team Members Count",
+     "srcPath": "force-app/main/default/objects/Account/fields/Unassigned_Trip_Team_Members_Count__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Short_Term_Trip__c",
+     "label": "Living Water Trip",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Short_Term_Trip__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Living_Water_Trip__c",
+     "label": "Living Water Trip",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Living_Water_Trip__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Converted_from_Tripper_to_Donor__c",
+     "label": "Tripper -&gt; Donor Status",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Converted_from_Tripper_to_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "First_Trip_Fee_Date__c",
+     "label": "First Trip Fee Date",
+     "srcPath": "force-app/main/default/objects/Contact/fields/First_Trip_Fee_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Last_Trip_Fee_Date__c",
+     "label": "Last Trip Fee Date",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Last_Trip_Fee_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "LWI_Trips__c",
+     "label": "LWI Trips",
+     "srcPath": "force-app/main/default/objects/Contact/fields/LWI_Trips__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Number_of_Trip_Fee_Donations_Last_Year__c",
+     "label": "Number of Trip Fee Donations Last Year",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Number_of_Trip_Fee_Donations_Last_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Number_of_Trip_Fee_Gifts_This_Year__c",
+     "label": "Number of Trip Fee Gifts This Year",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Number_of_Trip_Fee_Gifts_This_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Number_of_Trip_Fee_Gifts_Two_Years_Ago__c",
+     "label": "Number of Trip Fee Gifts Two Years Ago",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Number_of_Trip_Fee_Gifts_Two_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Recent_Active_Trip_Team_Affiliations__c",
+     "label": "Recent Active Trip Team Affiliations",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Recent_Active_Trip_Team_Affiliations__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Giving_Donations_Trip_Fees__c",
+     "label": "Total Giving (Donations + Trip Fees)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Giving_Donations_Trip_Fees__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Giving_Last_Year_Donation_Trip__c",
+     "label": "Total Giving Last Year (Donation + Trip)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Giving_Last_Year_Donation_Trip__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Giving_This_Year_Donation_Trip__c",
+     "label": "Total Giving This Year (Donation + Trip)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Giving_This_Year_Donation_Trip__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Number_of_Trip_Fee_Gifts__c",
+     "label": "Total Number of Trip Fee Gifts",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Number_of_Trip_Fee_Gifts__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Trip_Fee_Gifts_Last_Year__c",
+     "label": "Total Trip Fee Gifts Last Year",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Trip_Fee_Gifts_Last_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Trip_Fee_Gifts_This_Year__c",
+     "label": "Total Trip Fee Gifts This Year",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Trip_Fee_Gifts_This_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Trip_Fee_Gifts_Two_Years_Ago__c",
+     "label": "Total Trip Fee Gifts Two Years Ago",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Trip_Fee_Gifts_Two_Years_Ago__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Trip_Fee_Gifts__c",
+     "label": "Total Trip Fee Gifts",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Trip_Fee_Gifts__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Tripper_Donor_Conversion_Days__c",
+     "label": "Tripper -&gt; Donor Conversion (Days)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Tripper_Donor_Conversion_Days__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Trip_Donor_Status__c",
+     "label": "Trip Donor Status",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Trip_Donor_Status__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Trip_Payments__c",
+     "label": "Trip Payments",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Trip_Payments__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Trip_Sponsorships__c",
+     "label": "Trip Sponsorships",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Trip_Sponsorships__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Expected_Trip_Payer__c",
+     "label": "Expected Trip Payer",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Expected_Trip_Payer__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "On_Trip_Staff_Rep__c",
+     "label": "On-Trip Staff Rep",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/On_Trip_Staff_Rep__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Pre_Trip_Coordination__c",
+     "label": "Pre-Trip Coordination",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Pre_Trip_Coordination__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Respondents_Trip_Team_Affiliation__c",
+     "label": "Respondent&apos;s Trip Team Affiliation",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Respondents_Trip_Team_Affiliation__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Respondents_Trip_Team__c",
+     "label": "Respondent&apos;s Trip Team",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Respondents_Trip_Team__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Trip_Colloquial_Name_formula__c",
+     "label": "Trip Colloquial Name (formula)",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Trip_Colloquial_Name_formula__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Trip_Country_Text__c",
+     "label": "Trip Country (Text)",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Trip_Country_Text__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Trip_Country__c",
+     "label": "Trip Country",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Trip_Country__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Trip_Payments_Expected__c",
+     "label": "Trip Payment(s) Expected",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Trip_Payments_Expected__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Trip_Start_Date_Actual__c",
+     "label": "Trip Start Date (Actual)",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Trip_Start_Date_Actual__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Trip_Start_Date_stated__c",
+     "label": "Trip Start Date (Stated)",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Trip_Start_Date_stated__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Trip__c",
+     "label": "Trip",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Trip__c.field-meta.xml"
+    },
+    {
+     "object": "Geographic_Area__c",
+     "apiName": "Future_Trips_Scheduled__c",
+     "label": "Future Trips Scheduled",
+     "srcPath": "force-app/main/default/objects/Geographic_Area__c/fields/Future_Trips_Scheduled__c.field-meta.xml"
+    },
+    {
+     "object": "Geographic_Area__c",
+     "apiName": "Trips_Thank_You_Video__c",
+     "label": "Trips Thank You Video",
+     "srcPath": "force-app/main/default/objects/Geographic_Area__c/fields/Trips_Thank_You_Video__c.field-meta.xml"
+    },
+    {
+     "object": "Geographic_Area__c",
+     "apiName": "Trips_Welcome_Video__c",
+     "label": "Trips Welcome Video",
+     "srcPath": "force-app/main/default/objects/Geographic_Area__c/fields/Trips_Welcome_Video__c.field-meta.xml"
+    },
+    {
+     "object": "Hotel_Confirmation_Number__c",
+     "apiName": "Trip__c",
+     "label": "Trip",
+     "srcPath": "force-app/main/default/objects/Hotel_Confirmation_Number__c/fields/Trip__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Trip_Backer_Message__c",
+     "label": "Trip Backer Message",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Trip_Backer_Message__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Trip_Backer_Name__c",
+     "label": "Trip Backer Name",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Trip_Backer_Name__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Trip_Project_Sponsorship__c",
+     "label": "Trip Project Sponsorship",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Trip_Project_Sponsorship__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Trip_Team_Members__c",
+     "label": "Trip Team Members",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Trip_Team_Members__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transaction_Allocation__c",
+     "apiName": "Trip_Fundings__c",
+     "label": "Trip Fundings",
+     "srcPath": "force-app/main/default/objects/LWI_Transaction_Allocation__c/fields/Trip_Fundings__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transaction_Allocation__c",
+     "apiName": "Trip_Team_Members__c",
+     "label": "Trip Team Members",
+     "srcPath": "force-app/main/default/objects/LWI_Transaction_Allocation__c/fields/Trip_Team_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Legacy_Recordtype_for_Trip_Fundings__c",
+     "label": "Legacy Recordtype (for Trip Fundings)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Legacy_Recordtype_for_Trip_Fundings__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Quantity_of_Trip_Fundings__c",
+     "label": "Quantity of Trip Fundings",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Quantity_of_Trip_Fundings__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Total_Trip_Funding__c",
+     "label": "Total Trip Funding",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Total_Trip_Funding__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Trip_Backer_Message__c",
+     "label": "Trip Backer Message",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Trip_Backer_Message__c.field-meta.xml"
+    }
+   ]
+  },
   {
    "term": "gift",
    "objectCount": 1,
@@ -506,13 +1005,12 @@
   },
   {
    "term": "water",
-   "objectCount": 3,
+   "objectCount": 2,
    "objects": [
     "NEW_Water_System__c",
-    "Water_System__c",
-    "myWater_User__c"
+    "Water_System__c"
    ],
-   "fieldCount": 163,
+   "fieldCount": 146,
    "fields": [
     {
      "object": "Account",
@@ -567,12 +1065,6 @@
      "apiName": "Location_orphanage_water_source__c",
      "label": "Location orphanage water source",
      "srcPath": "force-app/main/default/objects/Account/fields/Location_orphanage_water_source__c.field-meta.xml"
-    },
-    {
-     "object": "Account",
-     "apiName": "Number_of_myWater_Users__c",
-     "label": "Number of myWater Users",
-     "srcPath": "force-app/main/default/objects/Account/fields/Number_of_myWater_Users__c.field-meta.xml"
     },
     {
      "object": "Account",
@@ -711,18 +1203,6 @@
      "apiName": "Living_Water_Engagement_Interests__c",
      "label": "Living Water Engagement Interests",
      "srcPath": "force-app/main/default/objects/Contact/fields/Living_Water_Engagement_Interests__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "myWater_User_Photo__c",
-     "label": "myWater User Photo",
-     "srcPath": "force-app/main/default/objects/Contact/fields/myWater_User_Photo__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "myWater_User__c",
-     "label": "myWater User",
-     "srcPath": "force-app/main/default/objects/Contact/fields/myWater_User__c.field-meta.xml"
     },
     {
      "object": "Contact",
@@ -993,20 +1473,529 @@
      "apiName": "Water_supply__c",
      "label": "Water supply",
      "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_supply__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_system_component__c",
+     "label": "Water system component",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_system_component__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_test_reason__c",
+     "label": "Water test reason",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_test_reason__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_tight_covering__c",
+     "label": "Water tight covering",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_tight_covering__c.field-meta.xml"
+    }
+   ]
+  },
+  {
+   "term": "project",
+   "objectCount": 3,
+   "objects": [
+    "Project_Activity_Association__c",
+    "Project__c",
+    "Trip_Project_Sponsorship__c"
+   ],
+   "fieldCount": 113,
+   "fields": [
+    {
+     "object": "Associated_Institutions__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/Associated_Institutions__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog_Connector__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/Catalog_Connector__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Collective_Impact_Project__c",
+     "label": "Collective Impact Project",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Collective_Impact_Project__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "LWIS_Project_Complexity__c",
+     "label": "LWIS Project  Complexity",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/LWIS_Project_Complexity__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Approved_Date__c",
+     "label": "Project Approved Date",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Approved_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Budget_Impact__c",
+     "label": "Project Budget Impact",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Budget_Impact__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Country__c",
+     "label": "Project: Country",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Country__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Fiscal_Year__c",
+     "label": "Project Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Implementer__c",
+     "label": "Project: Implementer",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Implementer__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Lifecycle__c",
+     "label": "Project: Lifecycle",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Lifecycle__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Planned_Completion_Date__c",
+     "label": "Project: Planned Completion Date",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Planned_Completion_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Planned_Start_Date__c",
+     "label": "Project: Planned Start Date",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Planned_Start_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Program_Name__c",
+     "label": "Project Program Name",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Program_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Size__c",
+     "label": "Project: Size",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Size__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Status__c",
+     "label": "Project: Status",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Status__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Type__c",
+     "label": "Project: Type",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Type__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Water_System__c",
+     "label": "Project: Water System",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Water_System__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "SYS_Project_Catalog_Field_is_Empty__c",
+     "label": "SYS Project Catalog Field is Empty",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/SYS_Project_Catalog_Field_is_Empty__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Project_Budget_Impact__c",
+     "label": "Project Budget Impact",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Project_Budget_Impact__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Project_Implementer__c",
+     "label": "Project Implementer",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Project_Implementer__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "Community__c",
+     "apiName": "Last_Approved_Water_Project_Date__c",
+     "label": "Last Approved Water Project Date",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Last_Approved_Water_Project_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Community__c",
+     "apiName": "Number_of_Active_Water_Projects__c",
+     "label": "Number of Active Water Projects",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Number_of_Active_Water_Projects__c.field-meta.xml"
+    },
+    {
+     "object": "Community__c",
+     "apiName": "Number_of_Approved_Water_Projects__c",
+     "label": "Number of Approved Water Projects",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Number_of_Approved_Water_Projects__c.field-meta.xml"
+    },
+    {
+     "object": "Community__c",
+     "apiName": "Number_of_Not_Started_Water_Projects__c",
+     "label": "Number of Not Started Water Projects",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Number_of_Not_Started_Water_Projects__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Water_Projects_Large__c",
+     "label": "Water Projects - Large",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Water_Projects_Large__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Water_Projects_Small__c",
+     "label": "Water Projects - Small",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Water_Projects_Small__c.field-meta.xml"
+    },
+    {
+     "object": "Donor_Report__c",
+     "apiName": "Project_Approved_Date__c",
+     "label": "Project Approved Date",
+     "srcPath": "force-app/main/default/objects/Donor_Report__c/fields/Project_Approved_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Donor_Report__c",
+     "apiName": "Project_Name__c",
+     "label": "Project Name",
+     "srcPath": "force-app/main/default/objects/Donor_Report__c/fields/Project_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Donor_Report__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/Donor_Report__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Future_Planned_Projects__c",
+     "label": "Future Planned Projects",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Future_Planned_Projects__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Handwashing_project_work__c",
+     "label": "Handwashing project work",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Handwashing_project_work__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Other_projects_planned_for_community__c",
+     "label": "Other projects planned for community",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Other_projects_planned_for_community__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Photo_Completed_Project_Display__c",
+     "label": "Photo Completed Project Display",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Photo_Completed_Project_Display__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Photo_Completed_Project__c",
+     "label": "Photo Completed Project",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Photo_Completed_Project__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Project_Comments__c",
+     "label": "Project Comments",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Project_Comments__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Project_Completion_Date__c",
+     "label": "Project Completion Date",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Project_Completion_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Project_Record_18_Digit_ID__c",
+     "label": "Project Record 18-Digit ID",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Project_Record_18_Digit_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Project_Start_Date__c",
+     "label": "Project Start Date",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Project_Start_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Project_work__c",
+     "label": "Project work",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Project_work__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Sanitation_project_work__c",
+     "label": "Sanitation project work",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Sanitation_project_work__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Successful_project__c",
+     "label": "Successful project",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Successful_project__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_project_work__c",
+     "label": "Water project work",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_project_work__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Fund_Drilling_Project__c",
+     "label": "Fund Drilling Project?",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Fund_Drilling_Project__c.field-meta.xml"
+    },
+    {
+     "object": "Grant_Output__c",
+     "apiName": "Project_Output_Size__c",
+     "label": "Project Output Size",
+     "srcPath": "force-app/main/default/objects/Grant_Output__c/fields/Project_Output_Size__c.field-meta.xml"
+    },
+    {
+     "object": "Grant__c",
+     "apiName": "Project_Description__c",
+     "label": "Project Description",
+     "srcPath": "force-app/main/default/objects/Grant__c/fields/Project_Description__c.field-meta.xml"
+    },
+    {
+     "object": "Grant__c",
+     "apiName": "Project_Risk_Assessment__c",
+     "label": "Project Risk Assessment",
+     "srcPath": "force-app/main/default/objects/Grant__c/fields/Project_Risk_Assessment__c.field-meta.xml"
+    },
+    {
+     "object": "Grant__c",
+     "apiName": "Proposed_Cost_per_WASH_Project__c",
+     "label": "Proposed Cost per WASH Project",
+     "srcPath": "force-app/main/default/objects/Grant__c/fields/Proposed_Cost_per_WASH_Project__c.field-meta.xml"
+    },
+    {
+     "object": "IDW_Revenue_Goal__c",
+     "apiName": "Pipeline_Projection__c",
+     "label": "Pipeline Projection",
+     "srcPath": "force-app/main/default/objects/IDW_Revenue_Goal__c/fields/Pipeline_Projection__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Follower__c",
+     "apiName": "Project_Case_Safe_Id__c",
+     "label": "Project Case Safe Id",
+     "srcPath": "force-app/main/default/objects/LWI_Follower__c/fields/Project_Case_Safe_Id__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Follower__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/LWI_Follower__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Media__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/LWI_Media__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Moments__c",
+     "apiName": "Project_Case_Safe_Id__c",
+     "label": "Project Case Safe Id",
+     "srcPath": "force-app/main/default/objects/LWI_Moments__c/fields/Project_Case_Safe_Id__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Moments__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/LWI_Moments__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Notification__c",
+     "apiName": "Project_SF_Id__c",
+     "label": "Project SF Id",
+     "srcPath": "force-app/main/default/objects/LWI_Notification__c/fields/Project_SF_Id__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Trip_Project_Sponsorship__c",
+     "label": "Trip Project Sponsorship",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Trip_Project_Sponsorship__c.field-meta.xml"
+    },
+    {
+     "object": "myWater_User__c",
+     "apiName": "Active_Followed_Projects__c",
+     "label": "Active Followed Projects",
+     "srcPath": "force-app/main/default/objects/myWater_User__c/fields/Active_Followed_Projects__c.field-meta.xml"
+    },
+    {
+     "object": "myWater_User__c",
+     "apiName": "Project_Email_Notifications__c",
+     "label": "Project Email Notifications",
+     "srcPath": "force-app/main/default/objects/myWater_User__c/fields/Project_Email_Notifications__c.field-meta.xml"
+    },
+    {
+     "object": "myWater_User__c",
+     "apiName": "Project_SMS_Notifications__c",
+     "label": "Project SMS Notifications",
+     "srcPath": "force-app/main/default/objects/myWater_User__c/fields/Project_SMS_Notifications__c.field-meta.xml"
+    },
+    {
+     "object": "NEW_Water_System__c",
+     "apiName": "Number_of_Projects_SYS__c",
+     "label": "Number of Projects - SYS",
+     "srcPath": "force-app/main/default/objects/NEW_Water_System__c/fields/Number_of_Projects_SYS__c.field-meta.xml"
+    },
+    {
+     "object": "NEW_Water_System__c",
+     "apiName": "Project_Size_Users_SYS__c",
+     "label": "Project Size - Water Users (SYS)",
+     "srcPath": "force-app/main/default/objects/NEW_Water_System__c/fields/Project_Size_Users_SYS__c.field-meta.xml"
+    },
+    {
+     "object": "Operations_Maintenance__c",
+     "apiName": "Maintenance_Project_Completion_Date__c",
+     "label": "Maintenance Project Completion Date",
+     "srcPath": "force-app/main/default/objects/Operations_Maintenance__c/fields/Maintenance_Project_Completion_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Operations_Maintenance__c",
+     "apiName": "Maintenance_Project_Description__c",
+     "label": "Maintenance Project Description",
+     "srcPath": "force-app/main/default/objects/Operations_Maintenance__c/fields/Maintenance_Project_Description__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Asana_Project__c",
+     "label": "Asana Project",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Asana_Project__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Project_Description__c",
+     "label": "Project Description",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Project_Description__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Project_Name_Comments__c",
+     "label": "Project Name Comments",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Project_Name_Comments__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Project_Name__c",
+     "label": "Project Name",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Project_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Project_Risk_Assessment__c",
+     "label": "Project Risk Assessment",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Project_Risk_Assessment__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Proposed_Cost_per_WASH_Project__c",
+     "label": "Proposed Cost per WASH Project",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Proposed_Cost_per_WASH_Project__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Trip_Project_Sponsorship__c",
+     "label": "Trip Project Sponsorship",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Trip_Project_Sponsorship__c.field-meta.xml"
+    },
+    {
+     "object": "Plan_Item__c",
+     "apiName": "Project_Complexity__c",
+     "label": "Project Complexity",
+     "srcPath": "force-app/main/default/objects/Plan_Item__c/fields/Project_Complexity__c.field-meta.xml"
+    },
+    {
+     "object": "Plan_Item__c",
+     "apiName": "Project_Construction__c",
+     "label": "Project Construction",
+     "srcPath": "force-app/main/default/objects/Plan_Item__c/fields/Project_Construction__c.field-meta.xml"
+    },
+    {
+     "object": "Plan_Item__c",
+     "apiName": "Project_Lifecycle__c",
+     "label": "Project Lifecycle",
+     "srcPath": "force-app/main/default/objects/Plan_Item__c/fields/Project_Lifecycle__c.field-meta.xml"
+    },
+    {
+     "object": "Program_Activity__c",
+     "apiName": "Primary_Project__c",
+     "label": "Primary Project",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/Primary_Project__c.field-meta.xml"
+    },
+    {
+     "object": "Project_Activity_Association__c",
+     "apiName": "Project__c",
+     "label": "Project",
+     "srcPath": "force-app/main/default/objects/Project_Activity_Association__c/fields/Project__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Approved_Date_Project__c",
+     "label": "Approved Date - Project",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Approved_Date_Project__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Approved_Month_Project__c",
+     "label": "Approved Month - Project",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Approved_Month_Project__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Collective_Impact_Project__c",
+     "label": "Collective Impact Project",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Collective_Impact_Project__c.field-meta.xml"
     }
    ]
   },
   {
    "term": "fund",
-   "objectCount": 5,
+   "objectCount": 4,
    "objects": [
-    "Fundraising_Package__c",
     "Grant_Funder__c",
     "LWI_Giving_Intent_Fundings__c",
     "Trip_Fundingd__c",
     "Trip_Fundings__c"
    ],
-   "fieldCount": 118,
+   "fieldCount": 77,
    "fields": [
     {
      "object": "Account",
@@ -1031,12 +2020,6 @@
      "apiName": "Orphanage_funding__c",
      "label": "Orphanage funding",
      "srcPath": "force-app/main/default/objects/Account/fields/Orphanage_funding__c.field-meta.xml"
-    },
-    {
-     "object": "Account",
-     "apiName": "Peer_2_Peer_Fundraiser__c",
-     "label": "Peer 2 Peer Fundraiser",
-     "srcPath": "force-app/main/default/objects/Account/fields/Peer_2_Peer_Fundraiser__c.field-meta.xml"
     },
     {
      "object": "Account",
@@ -1088,39 +2071,9 @@
     },
     {
      "object": "Campaign",
-     "apiName": "stayclassy__Classy_Fundraising_Team__c",
-     "label": "Fundraising Team (GFM Pro)",
-     "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__Classy_Fundraising_Team__c.field-meta.xml"
-    },
-    {
-     "object": "Campaign",
      "apiName": "stayclassy__Classy_Team_ID__c",
      "label": "ClaGoFundMe Prossy Team ID",
      "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__Classy_Team_ID__c.field-meta.xml"
-    },
-    {
-     "object": "Campaign",
-     "apiName": "stayclassy__Commitment__c",
-     "label": "Fundraising Commitment",
-     "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__Commitment__c.field-meta.xml"
-    },
-    {
-     "object": "Campaign",
-     "apiName": "stayclassy__Fundraiser_Alias__c",
-     "label": "Fundraiser Alias",
-     "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__Fundraiser_Alias__c.field-meta.xml"
-    },
-    {
-     "object": "Campaign",
-     "apiName": "stayclassy__Fundraising_Page_Title__c",
-     "label": "Fundraising Page Title",
-     "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__Fundraising_Page_Title__c.field-meta.xml"
-    },
-    {
-     "object": "Campaign",
-     "apiName": "stayclassy__Fundraising_Team_Name__c",
-     "label": "Fundraising Team Name",
-     "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__Fundraising_Team_Name__c.field-meta.xml"
     },
     {
      "object": "Campaign",
@@ -1141,52 +2094,10 @@
      "srcPath": "force-app/main/default/objects/Catalog_Bundle__c/fields/Expected_Bundle_Funding_Completion__c.field-meta.xml"
     },
     {
-     "object": "Catalog__c",
-     "apiName": "Legacy_FundraisingItemId__c",
-     "label": "Legacy FundraisingItemId",
-     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Legacy_FundraisingItemId__c.field-meta.xml"
-    },
-    {
-     "object": "Commitment_Detail__c",
-     "apiName": "Fundraising_Package__c",
-     "label": "Fundraising Package",
-     "srcPath": "force-app/main/default/objects/Commitment_Detail__c/fields/Fundraising_Package__c.field-meta.xml"
-    },
-    {
-     "object": "Commitment_Detail__c",
-     "apiName": "LWIS_Fundraising_Item_Lookup_Literal_ID__c",
-     "label": "LWIS Fundraising Item Lookup Literal ID",
-     "srcPath": "force-app/main/default/objects/Commitment_Detail__c/fields/LWIS_Fundraising_Item_Lookup_Literal_ID__c.field-meta.xml"
-    },
-    {
      "object": "Commitment__c",
      "apiName": "Opportunity_Fund_Name__c",
      "label": "Opportunity Fund Name",
      "srcPath": "force-app/main/default/objects/Commitment__c/fields/Opportunity_Fund_Name__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Peer_2_Peer_Fundraiser__c",
-     "label": "Peer 2 Peer Fundraiser",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Peer_2_Peer_Fundraiser__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "stayclassy__Classy_Fundraising_Page_Total__c",
-     "label": "Number of Active Fundraising Pages",
-     "srcPath": "force-app/main/default/objects/Contact/fields/stayclassy__Classy_Fundraising_Page_Total__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "stayclassy__sc_total_fundraising__c",
-     "label": "Total Fundraised",
-     "srcPath": "force-app/main/default/objects/Contact/fields/stayclassy__sc_total_fundraising__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Team_Living_Water_Fundraiser_Event_Team__c",
-     "label": "Team Living Water Fundraiser Event|Team",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Team_Living_Water_Fundraiser_Event_Team__c.field-meta.xml"
     },
     {
      "object": "Event_Registration__c",
@@ -1211,12 +2122,6 @@
      "apiName": "Intended_Funding_Level__c",
      "label": "Intended Funding Level",
      "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Intended_Funding_Level__c.field-meta.xml"
-    },
-    {
-     "object": "Fundraising_Package__c",
-     "apiName": "LWIS_Fundraising_Item_ID__c",
-     "label": "LWIS Fundraising Item ID",
-     "srcPath": "force-app/main/default/objects/Fundraising_Package__c/fields/LWIS_Fundraising_Item_ID__c.field-meta.xml"
     },
     {
      "object": "Geographic_Area__c",
@@ -1364,45 +2269,9 @@
     },
     {
      "object": "Opportunity",
-     "apiName": "Crowdrise_Fundraising_Source_Comments__c",
-     "label": "Crowdrise Fundraising Source Comments",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/Crowdrise_Fundraising_Source_Comments__c.field-meta.xml"
-    },
-    {
-     "object": "Opportunity",
-     "apiName": "Crowdrise_Fundraising_Source__c",
-     "label": "Crowdrise Fundraising Source",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/Crowdrise_Fundraising_Source__c.field-meta.xml"
-    },
-    {
-     "object": "Opportunity",
-     "apiName": "Facebook_Fundraising_Source_Comments__c",
-     "label": "Facebook Fundraising Source Comments",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/Facebook_Fundraising_Source_Comments__c.field-meta.xml"
-    },
-    {
-     "object": "Opportunity",
-     "apiName": "Facebook_Fundraising_Source__c",
-     "label": "Facebook Fundraising Source",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/Facebook_Fundraising_Source__c.field-meta.xml"
-    },
-    {
-     "object": "Opportunity",
      "apiName": "Funding_Priority__c",
      "label": "Funding Priority",
      "srcPath": "force-app/main/default/objects/Opportunity/fields/Funding_Priority__c.field-meta.xml"
-    },
-    {
-     "object": "Opportunity",
-     "apiName": "Fundraising_Events_Activities_Comments__c",
-     "label": "Fundraising Events Activities Comments",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/Fundraising_Events_Activities_Comments__c.field-meta.xml"
-    },
-    {
-     "object": "Opportunity",
-     "apiName": "Fundraising_Events_Activities__c",
-     "label": "Fundraising Events Activities",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/Fundraising_Events_Activities__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
@@ -1442,530 +2311,527 @@
     },
     {
      "object": "Opportunity",
-     "apiName": "Refunded_Amount__c",
-     "label": "Refunded Amount",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/Refunded_Amount__c.field-meta.xml"
+     "apiName": "Subfund_Campaign__c",
+     "label": "Subfund (Gift Code) Campaign",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Subfund_Campaign__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__Channel_Fundraising_Page_ID__c",
-     "label": "Channel Fundraising Page ID",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Channel_Fundraising_Page_ID__c.field-meta.xml"
+     "apiName": "Total_Trip_Funding__c",
+     "label": "Total Trip Funding",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Total_Trip_Funding__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__Classy_Fundraising_Page_ID__c",
-     "label": "Fundraising Page ID (GFM Pro)",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Fundraising_Page_ID__c.field-meta.xml"
+     "apiName": "Trip_Funding_Allocated__c",
+     "label": "Trip Funding Allocated",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Trip_Funding_Allocated__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__Classy_Fundraising_Team_ID__c",
-     "label": "Fundraising Team ID (GFM Pro)",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Fundraising_Team_ID__c.field-meta.xml"
+     "apiName": "Trip_Funding_Type__c",
+     "label": "Trip Funding Type",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Trip_Funding_Type__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__Fundraising_Page__c",
-     "label": "Fundraising Page",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Fundraising_Page__c.field-meta.xml"
+     "apiName": "Trip_Member_Fundings__c",
+     "label": "Trip Member Fundings",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Trip_Member_Fundings__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__Fundraising_Team__c",
-     "label": "Fundraising Team",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Fundraising_Team__c.field-meta.xml"
+     "apiName": "Trip_Sponsorship_Fundings__c",
+     "label": "Trip Sponsorship Fundings",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Trip_Sponsorship_Fundings__c.field-meta.xml"
     },
     {
-     "object": "Opportunity",
-     "apiName": "stayclassy__GFM_Fundraiser_URL__c",
-     "label": "Fundraiser URL (GFM Pro)",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__GFM_Fundraiser_URL__c.field-meta.xml"
+     "object": "Program_Activity__c",
+     "apiName": "New_handwashing_without_LWI_funding__c",
+     "label": "New handwashing without LWI funding",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/New_handwashing_without_LWI_funding__c.field-meta.xml"
     },
     {
-     "object": "Opportunity",
-     "apiName": "stayclassy__Partial_Refund_Amount__c",
-     "label": "Partial Refund Amount",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Partial_Refund_Amount__c.field-meta.xml"
+     "object": "Program_Activity__c",
+     "apiName": "New_latrines_without_LWI_funding__c",
+     "label": "New latrines without LWI funding",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/New_latrines_without_LWI_funding__c.field-meta.xml"
+    },
+    {
+     "object": "Program_Activity__c",
+     "apiName": "Types_of_HW_without_LWI_funding__c",
+     "label": "Types of HW without LWI funding",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/Types_of_HW_without_LWI_funding__c.field-meta.xml"
+    },
+    {
+     "object": "Program_Activity__c",
+     "apiName": "Type_of_latrines_without_LWI_funding__c",
+     "label": "Type of latrines without LWI funding",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/Type_of_latrines_without_LWI_funding__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Funding_Proposal__c",
+     "label": "Funding Proposal",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Funding_Proposal__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Funding_Type__c",
+     "label": "Funding Type",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Funding_Type__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Trip_Team_Directly_Funded__c",
+     "label": "Trip Team (Directly Funded)",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Trip_Team_Directly_Funded__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Trip_Team_Indirectly_Funded__c",
+     "label": "Trip Team (Indirectly Funded)",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Trip_Team_Indirectly_Funded__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Project_Sponsorship__c",
+     "apiName": "Fund_Campaign_Id__c",
+     "label": "Fund Campaign Id",
+     "srcPath": "force-app/main/default/objects/Trip_Project_Sponsorship__c/fields/Fund_Campaign_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Project_Sponsorship__c",
+     "apiName": "Fund_Campaign__c",
+     "label": "Fund Campaign",
+     "srcPath": "force-app/main/default/objects/Trip_Project_Sponsorship__c/fields/Fund_Campaign__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Project_Sponsorship__c",
+     "apiName": "Subfund_Campaign_Id__c",
+     "label": "Subfund Campaign Id",
+     "srcPath": "force-app/main/default/objects/Trip_Project_Sponsorship__c/fields/Subfund_Campaign_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Project_Sponsorship__c",
+     "apiName": "Subfund_Campaign__c",
+     "label": "Subfund Campaign",
+     "srcPath": "force-app/main/default/objects/Trip_Project_Sponsorship__c/fields/Subfund_Campaign__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Fund_Campaign_Id__c",
+     "label": "Fund Campaign Id",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Fund_Campaign_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Subfund_Campaign_Id__c",
+     "label": "Subfund Campaign Id",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Subfund_Campaign_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team__c",
+     "apiName": "Fund_Campaign_Id__c",
+     "label": "Fund Campaign Id",
+     "srcPath": "force-app/main/default/objects/Trip_Team__c/fields/Fund_Campaign_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team__c",
+     "apiName": "Subfund_Campaign_Id__c",
+     "label": "Subfund Campaign Id",
+     "srcPath": "force-app/main/default/objects/Trip_Team__c/fields/Subfund_Campaign_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Trip__c",
+     "apiName": "Fund_Campaign__c",
+     "label": "Fund Campaign",
+     "srcPath": "force-app/main/default/objects/Trip__c/fields/Fund_Campaign__c.field-meta.xml"
+    },
+    {
+     "object": "Trip__c",
+     "apiName": "Subfund_Campaign__c",
+     "label": "Subfund (Gift Code) Campaign",
+     "srcPath": "force-app/main/default/objects/Trip__c/fields/Subfund_Campaign__c.field-meta.xml"
+    },
+    {
+     "object": "Work_Item__c",
+     "apiName": "Funding_Goal__c",
+     "label": "Funding Goal",
+     "srcPath": "force-app/main/default/objects/Work_Item__c/fields/Funding_Goal__c.field-meta.xml"
     }
    ]
   },
   {
-   "term": "donor",
-   "objectCount": 2,
+   "term": "source",
+   "objectCount": 8,
    "objects": [
-    "Donor_Report_Receipient__c",
-    "Donor_Report__c"
+    "Account",
+    "CampaignMember",
+    "Community__c",
+    "Contact",
+    "Form_Response__c",
+    "Lead",
+    "Opportunity",
+    "Project__c"
    ],
-   "fieldCount": 78,
+   "fieldCount": 61,
    "fields": [
     {
      "object": "Account",
-     "apiName": "Account_Owner_LWIS_Donor_Rep_ID__c",
-     "label": "Account Owner LWIS Donor Rep ID",
-     "srcPath": "force-app/main/default/objects/Account/fields/Account_Owner_LWIS_Donor_Rep_ID__c.field-meta.xml"
+     "apiName": "AccountSource",
+     "srcPath": "force-app/main/default/objects/Account/fields/AccountSource.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "Account_Owner_LWIS_Donor_Rep_Status__c",
-     "label": "Account Owner LWIS Donor Rep Status",
-     "srcPath": "force-app/main/default/objects/Account/fields/Account_Owner_LWIS_Donor_Rep_Status__c.field-meta.xml"
+     "apiName": "Constituent_Source__c",
+     "label": "Constituent Source",
+     "srcPath": "force-app/main/default/objects/Account/fields/Constituent_Source__c.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "Donor_Territory_Text__c",
-     "label": "Donor Territory Text",
-     "srcPath": "force-app/main/default/objects/Account/fields/Donor_Territory_Text__c.field-meta.xml"
+     "apiName": "HCF_water_source__c",
+     "label": "HCF water source",
+     "srcPath": "force-app/main/default/objects/Account/fields/HCF_water_source__c.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "Donor_Territory__c",
-     "label": "Donor Territory",
-     "srcPath": "force-app/main/default/objects/Account/fields/Donor_Territory__c.field-meta.xml"
+     "apiName": "Institution_water_source__c",
+     "label": "Institution water source",
+     "srcPath": "force-app/main/default/objects/Account/fields/Institution_water_source__c.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "Latest_Donor_Lifecycle__c",
-     "label": "Latest Donor Lifecycle Activity",
-     "srcPath": "force-app/main/default/objects/Account/fields/Latest_Donor_Lifecycle__c.field-meta.xml"
+     "apiName": "Location_institution_water_source__c",
+     "label": "Location institution water source",
+     "srcPath": "force-app/main/default/objects/Account/fields/Location_institution_water_source__c.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "Legacy_AssignedDonorRepId__c",
-     "label": "Legacy AssignedDonorRepId",
-     "srcPath": "force-app/main/default/objects/Account/fields/Legacy_AssignedDonorRepId__c.field-meta.xml"
+     "apiName": "Location_orphanage_water_source__c",
+     "label": "Location orphanage water source",
+     "srcPath": "force-app/main/default/objects/Account/fields/Location_orphanage_water_source__c.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "Legacy_DonorTypeId__c",
-     "label": "Legacy DonorTypeId",
-     "srcPath": "force-app/main/default/objects/Account/fields/Legacy_DonorTypeId__c.field-meta.xml"
+     "apiName": "Orphanage_water_source__c",
+     "label": "Orphanage water source",
+     "srcPath": "force-app/main/default/objects/Account/fields/Orphanage_water_source__c.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "Legacy_Donor_Name__c",
-     "label": "Legacy Donor Name",
-     "srcPath": "force-app/main/default/objects/Account/fields/Legacy_Donor_Name__c.field-meta.xml"
+     "apiName": "Religious_institution_water_source__c",
+     "label": "Religious institution water source",
+     "srcPath": "force-app/main/default/objects/Account/fields/Religious_institution_water_source__c.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "LWIS_Donor_ID__c",
-     "label": "LWIS Donor ID",
-     "srcPath": "force-app/main/default/objects/Account/fields/LWIS_Donor_ID__c.field-meta.xml"
+     "apiName": "School_water_source__c",
+     "label": "School water source",
+     "srcPath": "force-app/main/default/objects/Account/fields/School_water_source__c.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "LWIS_Donor_Rep_ID_formula__c",
-     "label": "LWIS Donor Rep ID",
-     "srcPath": "force-app/main/default/objects/Account/fields/LWIS_Donor_Rep_ID_formula__c.field-meta.xml"
+     "apiName": "SourceSystemIdentifier",
+     "srcPath": "force-app/main/default/objects/Account/fields/SourceSystemIdentifier.field-meta.xml"
     },
     {
      "object": "Account",
-     "apiName": "LWIS_Donor_Rep_Status_formula__c",
-     "label": "LWIS Donor Rep Status",
-     "srcPath": "force-app/main/default/objects/Account/fields/LWIS_Donor_Rep_Status_formula__c.field-meta.xml"
-    },
-    {
-     "object": "Account",
-     "apiName": "LWIS_Sync_Timestamp_Donor__c",
-     "label": "LWIS Sync Timestamp: Donor",
-     "srcPath": "force-app/main/default/objects/Account/fields/LWIS_Sync_Timestamp_Donor__c.field-meta.xml"
-    },
-    {
-     "object": "Account",
-     "apiName": "Top_Donor__c",
-     "label": "Top Donor (DEPRECATED)",
-     "srcPath": "force-app/main/default/objects/Account/fields/Top_Donor__c.field-meta.xml"
-    },
-    {
-     "object": "Account",
-     "apiName": "wf_political_donor__c",
-     "label": "Political Donor",
-     "srcPath": "force-app/main/default/objects/Account/fields/wf_political_donor__c.field-meta.xml"
-    },
-    {
-     "object": "Account",
-     "apiName": "wf_top_political_donor__c",
-     "label": "Top Political Donor",
-     "srcPath": "force-app/main/default/objects/Account/fields/wf_top_political_donor__c.field-meta.xml"
-    },
-    {
-     "object": "Campaign",
-     "apiName": "stayclassy__dcf_enabled__c",
-     "label": "Donor Covered Fees Active",
-     "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__dcf_enabled__c.field-meta.xml"
+     "apiName": "Source_available_year_round__c",
+     "label": "Source available year-round",
+     "srcPath": "force-app/main/default/objects/Account/fields/Source_available_year_round__c.field-meta.xml"
     },
     {
      "object": "CampaignMember",
-     "apiName": "Current_Donor_Level__c",
-     "label": "Current Donor Level",
-     "srcPath": "force-app/main/default/objects/CampaignMember/fields/Current_Donor_Level__c.field-meta.xml"
+     "apiName": "Event_Referral_Source__c",
+     "label": "How did you hear about this event?",
+     "srcPath": "force-app/main/default/objects/CampaignMember/fields/Event_Referral_Source__c.field-meta.xml"
     },
     {
-     "object": "Commitment_Detail__c",
-     "apiName": "Donor_Report_URL__c",
-     "label": "Donor Report URL",
-     "srcPath": "force-app/main/default/objects/Commitment_Detail__c/fields/Donor_Report_URL__c.field-meta.xml"
+     "object": "CampaignMember",
+     "apiName": "LeadSource",
+     "srcPath": "force-app/main/default/objects/CampaignMember/fields/LeadSource.field-meta.xml"
     },
     {
-     "object": "Commitment__c",
-     "apiName": "Donor_Rep__c",
-     "label": "Donor Rep",
-     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Donor_Rep__c.field-meta.xml"
+     "object": "Case",
+     "apiName": "SourceId",
+     "srcPath": "force-app/main/default/objects/Case/fields/SourceId.field-meta.xml"
     },
     {
-     "object": "Commitment__c",
-     "apiName": "Legacy_DonorID__c",
-     "label": "Legacy DonorID",
-     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Legacy_DonorID__c.field-meta.xml"
+     "object": "Community__c",
+     "apiName": "Existing_Water_Sources__c",
+     "label": "Existing Water Sources",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Existing_Water_Sources__c.field-meta.xml"
     },
     {
-     "object": "Commitment__c",
-     "apiName": "Legacy_DonorReportUrl__c",
-     "label": "Legacy DonorReportUrl",
-     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Legacy_DonorReportUrl__c.field-meta.xml"
+     "object": "Community__c",
+     "apiName": "Original_Water_Source_Details__c",
+     "label": "Original Water Source Details",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Original_Water_Source_Details__c.field-meta.xml"
     },
     {
-     "object": "Commitment__c",
-     "apiName": "Legacy_DonorRepUserID__c",
-     "label": "Legacy DonorRepUserID",
-     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Legacy_DonorRepUserID__c.field-meta.xml"
+     "object": "Community__c",
+     "apiName": "Population_source__c",
+     "label": "Population source",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Population_source__c.field-meta.xml"
     },
     {
-     "object": "Commitment__c",
-     "apiName": "Legacy_Donor_Name__c",
-     "label": "Legacy Donor Name",
-     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Legacy_Donor_Name__c.field-meta.xml"
+     "object": "Community__c",
+     "apiName": "Rehab_or_upgrade_sources__c",
+     "label": "Rehab or upgrade sources",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Rehab_or_upgrade_sources__c.field-meta.xml"
     },
     {
-     "object": "Commitment__c",
-     "apiName": "Unmatched_Donor_Rep_Name__c",
-     "label": "Unmatched Donor Rep Name",
-     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Unmatched_Donor_Rep_Name__c.field-meta.xml"
-    },
-    {
-     "object": "Constituent_Solicitor__c",
-     "apiName": "Donor_Rep1__c",
-     "label": "Donor Rep",
-     "srcPath": "force-app/main/default/objects/Constituent_Solicitor__c/fields/Donor_Rep1__c.field-meta.xml"
-    },
-    {
-     "object": "Constituent_Solicitor__c",
-     "apiName": "Donor_Rep_ID__c",
-     "label": "Donor Rep ID",
-     "srcPath": "force-app/main/default/objects/Constituent_Solicitor__c/fields/Donor_Rep_ID__c.field-meta.xml"
-    },
-    {
-     "object": "Constituent_Solicitor__c",
-     "apiName": "Donor_Rep__c",
-     "label": "Donor Rep",
-     "srcPath": "force-app/main/default/objects/Constituent_Solicitor__c/fields/Donor_Rep__c.field-meta.xml"
+     "object": "Community__c",
+     "apiName": "Surface_water_source__c",
+     "label": "Surface water source",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/Surface_water_source__c.field-meta.xml"
     },
     {
      "object": "Contact",
-     "apiName": "Account_Owner_LWIS_Donor_Rep_ID__c",
-     "label": "Account Owner LWIS Donor Rep ID",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Account_Owner_LWIS_Donor_Rep_ID__c.field-meta.xml"
+     "apiName": "ContactSource",
+     "srcPath": "force-app/main/default/objects/Contact/fields/ContactSource.field-meta.xml"
     },
     {
      "object": "Contact",
-     "apiName": "Account_Owner_LWIS_Donor_Rep_Status__c",
-     "label": "Account Owner LWIS Donor Rep Status",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Account_Owner_LWIS_Donor_Rep_Status__c.field-meta.xml"
+     "apiName": "LeadSource",
+     "srcPath": "force-app/main/default/objects/Contact/fields/LeadSource.field-meta.xml"
     },
     {
      "object": "Contact",
-     "apiName": "Converted_from_Tripper_to_Donor__c",
-     "label": "Tripper -&gt; Donor Status",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Converted_from_Tripper_to_Donor__c.field-meta.xml"
+     "apiName": "LWI_Lead_Source__c",
+     "label": "LWI Lead Source",
+     "srcPath": "force-app/main/default/objects/Contact/fields/LWI_Lead_Source__c.field-meta.xml"
     },
     {
      "object": "Contact",
-     "apiName": "Current_Donor_Level__c",
-     "label": "Current Donor Level",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Current_Donor_Level__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Display_Major_Donor_Details__c",
-     "label": "Display Major Donor Details?",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Display_Major_Donor_Details__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Donor_Representative_Phone_Calls__c",
-     "label": "Donor Representative Phone Calls",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Donor_Representative_Phone_Calls__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Legacy_AssignedDonorRepId__c",
-     "label": "Legacy AssignedDonorRepId",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Legacy_AssignedDonorRepId__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Legacy_DonorTypeId__c",
-     "label": "Legacy DonorTypeId",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Legacy_DonorTypeId__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Legacy_Donor_Name__c",
-     "label": "Legacy Donor Name",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Legacy_Donor_Name__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "LWIS_Donor_ID__c",
-     "label": "LWIS Donor ID",
-     "srcPath": "force-app/main/default/objects/Contact/fields/LWIS_Donor_ID__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "LWIS_Donor_Rep_ID_formula__c",
-     "label": "LWIS Donor Rep ID",
-     "srcPath": "force-app/main/default/objects/Contact/fields/LWIS_Donor_Rep_ID_formula__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "LWIS_Donor_Rep_Status_formula__c",
-     "label": "LWIS Donor Rep Status",
-     "srcPath": "force-app/main/default/objects/Contact/fields/LWIS_Donor_Rep_Status_formula__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "LWIS_Sync_Timestamp_DonorRep__c",
-     "label": "LWIS Sync Timestamp: DonorRep",
-     "srcPath": "force-app/main/default/objects/Contact/fields/LWIS_Sync_Timestamp_DonorRep__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "LWIS_Sync_Timestamp_Donor__c",
-     "label": "LWIS Sync Timestamp: Donor",
-     "srcPath": "force-app/main/default/objects/Contact/fields/LWIS_Sync_Timestamp_Donor__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Most_Recent_Major_Donor_Year__c",
-     "label": "Most Recent Major Donor Year",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Most_Recent_Major_Donor_Year__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Override_Major_Donor_Details_Suppression__c",
-     "label": "Override Major Donor Details Suppression",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Override_Major_Donor_Details_Suppression__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Previous_Donor_Level__c",
-     "label": "Previous Donor Level",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Previous_Donor_Level__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Tripper_Donor_Conversion_Days__c",
-     "label": "Tripper -&gt; Donor Conversion (Days)",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Tripper_Donor_Conversion_Days__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "Trip_Donor_Status__c",
-     "label": "Trip Donor Status",
-     "srcPath": "force-app/main/default/objects/Contact/fields/Trip_Donor_Status__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "wf_political_donor__c",
-     "label": "Political Donor",
-     "srcPath": "force-app/main/default/objects/Contact/fields/wf_political_donor__c.field-meta.xml"
-    },
-    {
-     "object": "Contact",
-     "apiName": "wf_top_political_donor__c",
-     "label": "Top Political Donor",
-     "srcPath": "force-app/main/default/objects/Contact/fields/wf_top_political_donor__c.field-meta.xml"
-    },
-    {
-     "object": "Donor_Report_Receipient__c",
-     "apiName": "Donor_Report__c",
-     "label": "Donor Report",
-     "srcPath": "force-app/main/default/objects/Donor_Report_Receipient__c/fields/Donor_Report__c.field-meta.xml"
-    },
-    {
-     "object": "Event_Table_Group__c",
-     "apiName": "Donor_Rep__c",
-     "label": "Donor Rep",
-     "srcPath": "force-app/main/default/objects/Event_Table_Group__c/fields/Donor_Rep__c.field-meta.xml"
+     "apiName": "pi__utm_source__c",
+     "label": "Google Analytics Source",
+     "srcPath": "force-app/main/default/objects/Contact/fields/pi__utm_source__c.field-meta.xml"
     },
     {
      "object": "Form_Response__c",
-     "apiName": "Donor_recognition_picture_display__c",
-     "label": "Donor recognition picture",
-     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Donor_recognition_picture_display__c.field-meta.xml"
+     "apiName": "Elevation_Change_Tank_to_Source__c",
+     "label": "Elevation Change Tank to Source",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Elevation_Change_Tank_to_Source__c.field-meta.xml"
     },
     {
      "object": "Form_Response__c",
-     "apiName": "Donor_recognition_picture__c",
-     "label": "Donor recognition picture",
-     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Donor_recognition_picture__c.field-meta.xml"
+     "apiName": "More_than_one_source_treated__c",
+     "label": "More than one source treated",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/More_than_one_source_treated__c.field-meta.xml"
     },
     {
-     "object": "Grant_Output__c",
-     "apiName": "Donor_Contribution_Base__c",
-     "label": "Donor Contribution Base",
-     "srcPath": "force-app/main/default/objects/Grant_Output__c/fields/Donor_Contribution_Base__c.field-meta.xml"
+     "object": "Form_Response__c",
+     "apiName": "Picture_power_source__c",
+     "label": "Picture power source",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Picture_power_source__c.field-meta.xml"
     },
     {
-     "object": "Grant_Output__c",
-     "apiName": "Donor_Contribution_Stretch__c",
-     "label": "Donor Contribution Stretch",
-     "srcPath": "force-app/main/default/objects/Grant_Output__c/fields/Donor_Contribution_Stretch__c.field-meta.xml"
+     "object": "Form_Response__c",
+     "apiName": "Pump_Locally_Sourced__c",
+     "label": "Pump Locally Sourced",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Pump_Locally_Sourced__c.field-meta.xml"
     },
     {
-     "object": "Grant__c",
-     "apiName": "Match_Required_by_Donor__c",
-     "label": "Match Required by Donor",
-     "srcPath": "force-app/main/default/objects/Grant__c/fields/Match_Required_by_Donor__c.field-meta.xml"
+     "object": "Form_Response__c",
+     "apiName": "Pump_power_source__c",
+     "label": "Pump power source",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Pump_power_source__c.field-meta.xml"
     },
     {
-     "object": "Grant__c",
-     "apiName": "Probability_of_Donor_Award__c",
-     "label": "Probability of Donor Award",
-     "srcPath": "force-app/main/default/objects/Grant__c/fields/Probability_of_Donor_Award__c.field-meta.xml"
+     "object": "Form_Response__c",
+     "apiName": "Reliable_sources__c",
+     "label": "Reliable sources",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Reliable_sources__c.field-meta.xml"
     },
     {
-     "object": "IDW_Revenue_Goal__c",
-     "apiName": "Amount_Matched_Donor__c",
-     "label": "Amount Matched Donor",
-     "srcPath": "force-app/main/default/objects/IDW_Revenue_Goal__c/fields/Amount_Matched_Donor__c.field-meta.xml"
+     "object": "Form_Response__c",
+     "apiName": "Users_primary_water_source__c",
+     "label": "Users - primary water source",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Users_primary_water_source__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_sources_near_latrines__c",
+     "label": "Water sources near latrines",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_sources_near_latrines__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_source_change__c",
+     "label": "Water source change",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_source_change__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_source_location__c",
+     "label": "Water source location",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_source_location__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_Source_Picture_Display__c",
+     "label": "Water Source Picture Display",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_Source_Picture_Display__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_source_picture__c",
+     "label": "Water source picture",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_source_picture__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_source_type__c",
+     "label": "Water source type",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_source_type__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Water_source__c",
+     "label": "Water source",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Water_source__c.field-meta.xml"
     },
     {
      "object": "Lead",
-     "apiName": "wf_political_donor__c",
-     "label": "Political Donor",
-     "srcPath": "force-app/main/default/objects/Lead/fields/wf_political_donor__c.field-meta.xml"
+     "apiName": "LeadSource",
+     "srcPath": "force-app/main/default/objects/Lead/fields/LeadSource.field-meta.xml"
     },
     {
      "object": "Lead",
-     "apiName": "wf_top_political_donor__c",
-     "label": "Top Political Donor",
-     "srcPath": "force-app/main/default/objects/Lead/fields/wf_top_political_donor__c.field-meta.xml"
+     "apiName": "pi__utm_source__c",
+     "label": "Google Analytics Source",
+     "srcPath": "force-app/main/default/objects/Lead/fields/pi__utm_source__c.field-meta.xml"
     },
     {
      "object": "LWI_Giving_Intent__c",
-     "apiName": "Donor_Reps_Name__c",
-     "label": "Donor Reps Name",
-     "srcPath": "force-app/main/default/objects/LWI_Giving_Intent__c/fields/Donor_Reps_Name__c.field-meta.xml"
-    },
-    {
-     "object": "LWI_Giving_Intent__c",
-     "apiName": "Donor_Rep_Email__c",
-     "label": "Donor Rep Email",
-     "srcPath": "force-app/main/default/objects/LWI_Giving_Intent__c/fields/Donor_Rep_Email__c.field-meta.xml"
-    },
-    {
-     "object": "LWI_Giving_Intent__c",
-     "apiName": "Show_Donor_Rep_on_my_water_cc__c",
-     "label": "Show Donor Rep on my.water.cc",
-     "srcPath": "force-app/main/default/objects/LWI_Giving_Intent__c/fields/Show_Donor_Rep_on_my_water_cc__c.field-meta.xml"
+     "apiName": "Giving_Intent_Source__c",
+     "label": "Giving Intent Source",
+     "srcPath": "force-app/main/default/objects/LWI_Giving_Intent__c/fields/Giving_Intent_Source__c.field-meta.xml"
     },
     {
      "object": "LWI_Recurring__c",
-     "apiName": "Fee_Covered_by_Donor__c",
-     "label": "Fee Covered by Donor",
-     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Fee_Covered_by_Donor__c.field-meta.xml"
+     "apiName": "Donation_Source_URL__c",
+     "label": "Donation Source URL",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Donation_Source_URL__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Statements__c",
+     "apiName": "Source__c",
+     "label": "Source",
+     "srcPath": "force-app/main/default/objects/LWI_Statements__c/fields/Source__c.field-meta.xml"
     },
     {
      "object": "LWI_Transactions__c",
-     "apiName": "Fees_covered_by_Donor__c",
-     "label": "Fees covered by Donor",
-     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Fees_covered_by_Donor__c.field-meta.xml"
+     "apiName": "Donation_Source_URL__c",
+     "label": "Donation Source URL",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Donation_Source_URL__c.field-meta.xml"
+    },
+    {
+     "object": "NEW_Water_System__c",
+     "apiName": "Water_Source_SYS__c",
+     "label": "Water Source - SYS",
+     "srcPath": "force-app/main/default/objects/NEW_Water_System__c/fields/Water_Source_SYS__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "npsp__In_Kind_Donor_Declared_Value__c",
-     "label": "In-Kind Donor Declared Value",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/npsp__In_Kind_Donor_Declared_Value__c.field-meta.xml"
+     "apiName": "Crowdrise_Fundraising_Source_Comments__c",
+     "label": "Crowdrise Fundraising Source Comments",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Crowdrise_Fundraising_Source_Comments__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__Anonymous_Donor__c",
-     "label": "Anonymous Donor",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Anonymous_Donor__c.field-meta.xml"
+     "apiName": "Crowdrise_Fundraising_Source__c",
+     "label": "Crowdrise Fundraising Source",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Crowdrise_Fundraising_Source__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__Classy_Recurring_Donor_ID__c",
-     "label": "Recurring Donor ID (GFM Pro)",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Recurring_Donor_ID__c.field-meta.xml"
+     "apiName": "Facebook_Fundraising_Source_Comments__c",
+     "label": "Facebook Fundraising Source Comments",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Facebook_Fundraising_Source_Comments__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__is_donor_covered_fee__c",
-     "label": "Donor Covered Fees",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__is_donor_covered_fee__c.field-meta.xml"
+     "apiName": "Facebook_Fundraising_Source__c",
+     "label": "Facebook Fundraising Source",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Facebook_Fundraising_Source__c.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__Payment_Fee_On_Top__c",
-     "label": "Donor Selected Classy Mode",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Payment_Fee_On_Top__c.field-meta.xml"
+     "apiName": "LeadSource",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/LeadSource.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__sf_contact_id__c",
-     "label": "Donor (GFM Pro)",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__sf_contact_id__c.field-meta.xml"
+     "apiName": "SourceId",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/SourceId.field-meta.xml"
     },
     {
      "object": "Opportunity",
-     "apiName": "stayclassy__sf_recurring_id__c",
-     "label": "Recurring Donor (GFM Pro)",
-     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__sf_recurring_id__c.field-meta.xml"
+     "apiName": "Source_Comments__c",
+     "label": "Source Comments",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Source_Comments__c.field-meta.xml"
     },
     {
-     "object": "Report_Commitment__c",
-     "apiName": "Donor_Report__c",
-     "label": "Donor Report",
-     "srcPath": "force-app/main/default/objects/Report_Commitment__c/fields/Donor_Report__c.field-meta.xml"
+     "object": "Opportunity",
+     "apiName": "Source_URL__c",
+     "label": "Source URL",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Source_URL__c.field-meta.xml"
     },
     {
-     "object": "Trip_Fundingd__c",
-     "apiName": "Donor_Individual__c",
-     "label": "Donor (Individual)",
-     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Donor_Individual__c.field-meta.xml"
+     "object": "Opportunity",
+     "apiName": "Source__c",
+     "label": "Source",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Source__c.field-meta.xml"
     },
     {
-     "object": "Trip_Fundingd__c",
-     "apiName": "Donor_Organization__c",
-     "label": "Donor (Organization)",
-     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Donor_Organization__c.field-meta.xml"
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Payment_Source__c",
+     "label": "Payment Source (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Payment_Source__c.field-meta.xml"
     },
     {
-     "object": "Trip_Team_Members__c",
-     "apiName": "Trip_to_Donor_Conversion__c",
-     "label": "Trip to Donor Conversion",
-     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Trip_to_Donor_Conversion__c.field-meta.xml"
+     "object": "Opportunity",
+     "apiName": "stayclassy__source_code_1__c",
+     "label": "Source Code 1 (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__source_code_1__c.field-meta.xml"
     },
     {
-     "object": "User",
-     "apiName": "LWIS_Donor_Rep_ID__c",
-     "label": "LWIS Donor Rep ID",
-     "srcPath": "force-app/main/default/objects/User/fields/LWIS_Donor_Rep_ID__c.field-meta.xml"
+     "object": "Opportunity",
+     "apiName": "stayclassy__source_code_2__c",
+     "label": "Source Code 2 (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__source_code_2__c.field-meta.xml"
     },
     {
-     "object": "User",
-     "apiName": "LWIS_Donor_Rep_Status__c",
-     "label": "LWIS Donor Rep Status",
-     "srcPath": "force-app/main/default/objects/User/fields/LWIS_Donor_Rep_Status__c.field-meta.xml"
+     "object": "Project__c",
+     "apiName": "Users_primary_water_source__c",
+     "label": "Users - primary water source",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Users_primary_water_source__c.field-meta.xml"
     },
     {
-     "object": "Westfall_Gold__c",
-     "apiName": "Donor_Search_Rating__c",
-     "label": "Donor Search Rating",
-     "srcPath": "force-app/main/default/objects/Westfall_Gold__c/fields/Donor_Search_Rating__c.field-meta.xml"
+     "object": "Project__c",
+     "apiName": "Water_Source__c",
+     "label": "Water Source",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Water_Source__c.field-meta.xml"
+    },
+    {
+     "object": "Third_Party_Data__c",
+     "apiName": "Data_Source__c",
+     "label": "Data Source",
+     "srcPath": "force-app/main/default/objects/Third_Party_Data__c/fields/Data_Source__c.field-meta.xml"
+    },
+    {
+     "object": "Trips_Booking_Request__c",
+     "apiName": "Other_Source__c",
+     "label": "Other Source",
+     "srcPath": "force-app/main/default/objects/Trips_Booking_Request__c/fields/Other_Source__c.field-meta.xml"
+    },
+    {
+     "object": "Trips_Booking_Request__c",
+     "apiName": "Referral_Source__c",
+     "label": "Referral Source",
+     "srcPath": "force-app/main/default/objects/Trips_Booking_Request__c/fields/Referral_Source__c.field-meta.xml"
     }
    ]
   },
@@ -2336,6 +3202,1029 @@
      "apiName": "Target_Community__c",
      "label": "Target Community",
      "srcPath": "force-app/main/default/objects/Work_Item__c/fields/Target_Community__c.field-meta.xml"
+    }
+   ]
+  },
+  {
+   "term": "member",
+   "objectCount": 3,
+   "objects": [
+    "CampaignMember",
+    "Trip_Member_Documents__c",
+    "Trip_Team_Members__c"
+   ],
+   "fieldCount": 56,
+   "fields": [
+    {
+     "object": "Account",
+     "apiName": "Assigned_Trip_Team_Members_Count__c",
+     "label": "Assigned Trip Team Members Count",
+     "srcPath": "force-app/main/default/objects/Account/fields/Assigned_Trip_Team_Members_Count__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "npsp__All_Members_Deceased__c",
+     "label": "All Household Members Deceased",
+     "srcPath": "force-app/main/default/objects/Account/fields/npsp__All_Members_Deceased__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "npsp__Number_of_Household_Members__c",
+     "label": "Number of Household Members",
+     "srcPath": "force-app/main/default/objects/Account/fields/npsp__Number_of_Household_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Household_Member_Soft_Credits__c",
+     "label": "Total Household Member Soft Credits",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Household_Member_Soft_Credits__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Total_Trip_Team_Members_Count__c",
+     "label": "Total Trip Team Members Count",
+     "srcPath": "force-app/main/default/objects/Account/fields/Total_Trip_Team_Members_Count__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Unassigned_Trip_Team_Members_Count__c",
+     "label": "Unassigned Trip Team Members Count",
+     "srcPath": "force-app/main/default/objects/Account/fields/Unassigned_Trip_Team_Members_Count__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "wf_nonprofit_board_member__c",
+     "label": "Nonprofit Board Member",
+     "srcPath": "force-app/main/default/objects/Account/fields/wf_nonprofit_board_member__c.field-meta.xml"
+    },
+    {
+     "object": "Board_Giving__c",
+     "apiName": "Board_Member__c",
+     "label": "Board Member",
+     "srcPath": "force-app/main/default/objects/Board_Giving__c/fields/Board_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Board_Term__c",
+     "apiName": "Board_Member__c",
+     "label": "Board Member",
+     "srcPath": "force-app/main/default/objects/Board_Term__c/fields/Board_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Campaign",
+     "apiName": "CampaignMemberRecordTypeId",
+     "srcPath": "force-app/main/default/objects/Campaign/fields/CampaignMemberRecordTypeId.field-meta.xml"
+    },
+    {
+     "object": "Campaign",
+     "apiName": "stayclassy__Classy_Member_ID__c",
+     "label": "Member ID (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__Classy_Member_ID__c.field-meta.xml"
+    },
+    {
+     "object": "CampaignMember",
+     "apiName": "Event_Table_Group_as_Member__c",
+     "label": "Event/Table Group (as Member)",
+     "srcPath": "force-app/main/default/objects/CampaignMember/fields/Event_Table_Group_as_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Advisory_Board_Member__c",
+     "label": "Advisory Board Member (Depreciated)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Advisory_Board_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Current_Board_Member__c",
+     "label": "Current Board Member (Depreciated)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Current_Board_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "stayclassy__Classy_Related_Member_Id__c",
+     "label": "Related Member Id (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/stayclassy__Classy_Related_Member_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "stayclassy__sc_member_id__c",
+     "label": "Member ID (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/stayclassy__sc_member_id__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "wf_nonprofit_board_member__c",
+     "label": "Nonprofit Board Member",
+     "srcPath": "force-app/main/default/objects/Contact/fields/wf_nonprofit_board_member__c.field-meta.xml"
+    },
+    {
+     "object": "Event_Table_Group__c",
+     "apiName": "Table_Captain_s_Campaign_Member_ID__c",
+     "label": "Table Captain&apos;s Campaign Member ID",
+     "srcPath": "force-app/main/default/objects/Event_Table_Group__c/fields/Table_Captain_s_Campaign_Member_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Community_member_age__c",
+     "label": "Community member age",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Community_member_age__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Community_member_gender__c",
+     "label": "Community member gender",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Community_member_gender__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Community_member_name__c",
+     "label": "Community member name",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Community_member_name__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Community_member_occupation__c",
+     "label": "Community member occupation",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Community_member_occupation__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Community_member_picture_display__c",
+     "label": "Community Member Picture Display",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Community_member_picture_display__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Community_member_picture__c",
+     "label": "Community member picture",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Community_member_picture__c.field-meta.xml"
+    },
+    {
+     "object": "Grant__c",
+     "apiName": "Consortium_Members__c",
+     "label": "Consortium Members",
+     "srcPath": "force-app/main/default/objects/Grant__c/fields/Consortium_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Guest_List_Entry__c",
+     "apiName": "Matched_Campaign_Member_ID__c",
+     "label": "Matched Campaign Member ID",
+     "srcPath": "force-app/main/default/objects/Guest_List_Entry__c/fields/Matched_Campaign_Member_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Guest_List_Entry__c",
+     "apiName": "Table_Captain_s_Campaign_Member_ID__c",
+     "label": "Table Captain&apos;s Campaign Member ID",
+     "srcPath": "force-app/main/default/objects/Guest_List_Entry__c/fields/Table_Captain_s_Campaign_Member_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Lead",
+     "apiName": "wf_nonprofit_board_member__c",
+     "label": "Nonprofit Board Member",
+     "srcPath": "force-app/main/default/objects/Lead/fields/wf_nonprofit_board_member__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Trip_Team_Members__c",
+     "label": "Trip Team Members",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Trip_Team_Members__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transaction_Allocation__c",
+     "apiName": "Trip_Team_Members__c",
+     "label": "Trip Team Members",
+     "srcPath": "force-app/main/default/objects/LWI_Transaction_Allocation__c/fields/Trip_Team_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Operations_Maintenance__c",
+     "apiName": "Community_member_contact_details__c",
+     "label": "Community member contact details",
+     "srcPath": "force-app/main/default/objects/Operations_Maintenance__c/fields/Community_member_contact_details__c.field-meta.xml"
+    },
+    {
+     "object": "Operations_Maintenance__c",
+     "apiName": "Community_member_name__c",
+     "label": "Community member name",
+     "srcPath": "force-app/main/default/objects/Operations_Maintenance__c/fields/Community_member_name__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Consortium_Members__c",
+     "label": "Consortium Members",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Consortium_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "npe01__Member_Level__c",
+     "label": "Member Level",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/npe01__Member_Level__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "npsp__Primary_Contact_Campaign_Member_Status__c",
+     "label": "Primary Contact Campaign Member Status",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/npsp__Primary_Contact_Campaign_Member_Status__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Member_Email__c",
+     "label": "Member Email (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Member_Email__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Member_ID__c",
+     "label": "Member ID (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Member_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Member_Name2__c",
+     "label": "Member Name (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Member_Name2__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Member_Phone__c",
+     "label": "Member Phone (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Member_Phone__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Trip_Member_Fundings__c",
+     "label": "Trip Member Fundings",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Trip_Member_Fundings__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Trip_Team_Members__c",
+     "label": "Trip Team Members",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Trip_Team_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Trips_Booking_Request__c",
+     "apiName": "Trip_Team_Member__c",
+     "label": "Trip Team Member",
+     "srcPath": "force-app/main/default/objects/Trips_Booking_Request__c/fields/Trip_Team_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Recipient_Trip_Team_Member__c",
+     "label": "Recipient Trip Team Member",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Recipient_Trip_Team_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Trip_Team_Member__c",
+     "label": "Trip Team Member",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Trip_Team_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundings__c",
+     "apiName": "Trip_Member_Name__c",
+     "label": "Trip Member Name",
+     "srcPath": "force-app/main/default/objects/Trip_Fundings__c/fields/Trip_Member_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundings__c",
+     "apiName": "Trip_Team_Members__c",
+     "label": "Trip Team Members",
+     "srcPath": "force-app/main/default/objects/Trip_Fundings__c/fields/Trip_Team_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Member_Documents__c",
+     "apiName": "Trip_Team_Member__c",
+     "label": "Trip Team Member",
+     "srcPath": "force-app/main/default/objects/Trip_Member_Documents__c/fields/Trip_Team_Member__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Survey__c",
+     "apiName": "Trip_Team_Members__c",
+     "label": "Trip Team Members",
+     "srcPath": "force-app/main/default/objects/Trip_Survey__c/fields/Trip_Team_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Member_Page_URL__c",
+     "label": "Member Page URL",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Member_Page_URL__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Member_Unique_Id__c",
+     "label": "Member Unique Id",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Member_Unique_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Trip_Member_Code__c",
+     "label": "Trip Member Code",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Trip_Member_Code__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Trip_Member_Id__c",
+     "label": "Trip Member SF Id",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Trip_Member_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Trip_Member_Picture__c",
+     "label": "Trip Member Picture",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Trip_Member_Picture__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team__c",
+     "apiName": "Registered_Team_Members__c",
+     "label": "Registered Team Members",
+     "srcPath": "force-app/main/default/objects/Trip_Team__c/fields/Registered_Team_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Trip__c",
+     "apiName": "Filled_Slots_Group_Members__c",
+     "label": "Filled Slots - Group Members",
+     "srcPath": "force-app/main/default/objects/Trip__c/fields/Filled_Slots_Group_Members__c.field-meta.xml"
+    },
+    {
+     "object": "Trip__c",
+     "apiName": "Trip_Member_Cost__c",
+     "label": "Trip Member Cost",
+     "srcPath": "force-app/main/default/objects/Trip__c/fields/Trip_Member_Cost__c.field-meta.xml"
+    }
+   ]
+  },
+  {
+   "term": "payment",
+   "objectCount": 8,
+   "objects": [
+    "Account",
+    "Commitment__c",
+    "Event_Registration__c",
+    "LWI_Giving_Intent__c",
+    "LWI_Recurring_Transaction__c",
+    "LWI_Recurring__c",
+    "Opportunity",
+    "Trip_Team_Members__c"
+   ],
+   "fieldCount": 56,
+   "fields": [
+    {
+     "object": "Account",
+     "apiName": "Largest_Payment_Previous_Calendar_Year__c",
+     "label": "Largest Payment Previous Calendar Year",
+     "srcPath": "force-app/main/default/objects/Account/fields/Largest_Payment_Previous_Calendar_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Smallest_Payment_Previou_Calenda_Year__c",
+     "label": "Smallest Payment Previous Calendar Year",
+     "srcPath": "force-app/main/default/objects/Account/fields/Smallest_Payment_Previou_Calenda_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Expected_Payment_Date__c",
+     "label": "Expected Payment Date",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Expected_Payment_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Payment_Frequency__c",
+     "label": "Payment Frequency",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Payment_Frequency__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Total_Payments_Applied__c",
+     "label": "Total Payments Applied",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Total_Payments_Applied__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Trip_Payments__c",
+     "label": "Trip Payments",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Trip_Payments__c.field-meta.xml"
+    },
+    {
+     "object": "Event_Registration__c",
+     "apiName": "Payment_By__c",
+     "label": "Payment By",
+     "srcPath": "force-app/main/default/objects/Event_Registration__c/fields/Payment_By__c.field-meta.xml"
+    },
+    {
+     "object": "Event_Registration__c",
+     "apiName": "Payment_Method__c",
+     "label": "Payment Method",
+     "srcPath": "force-app/main/default/objects/Event_Registration__c/fields/Payment_Method__c.field-meta.xml"
+    },
+    {
+     "object": "Event_Registration__c",
+     "apiName": "Payment__c",
+     "label": "Payment",
+     "srcPath": "force-app/main/default/objects/Event_Registration__c/fields/Payment__c.field-meta.xml"
+    },
+    {
+     "object": "Event_Table_Group__c",
+     "apiName": "Sponsorship_Payments__c",
+     "label": "Sponsorship Payments",
+     "srcPath": "force-app/main/default/objects/Event_Table_Group__c/fields/Sponsorship_Payments__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Submission__c",
+     "apiName": "Trip_Payments_Expected__c",
+     "label": "Trip Payment(s) Expected",
+     "srcPath": "force-app/main/default/objects/Form_Submission__c/fields/Trip_Payments_Expected__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Giving_Intent_Fundings__c",
+     "apiName": "Payment_Method__c",
+     "label": "Payment Method",
+     "srcPath": "force-app/main/default/objects/LWI_Giving_Intent_Fundings__c/fields/Payment_Method__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Giving_Intent__c",
+     "apiName": "Expected_Payment_Frequency__c",
+     "label": "Expected Payment Frequency",
+     "srcPath": "force-app/main/default/objects/LWI_Giving_Intent__c/fields/Expected_Payment_Frequency__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Giving_Intent__c",
+     "apiName": "Expected_Payment_Method__c",
+     "label": "Expected Payment Method",
+     "srcPath": "force-app/main/default/objects/LWI_Giving_Intent__c/fields/Expected_Payment_Method__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring_Transaction__c",
+     "apiName": "Payment_Intent_Id__c",
+     "label": "Payment Intent Id",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring_Transaction__c/fields/Payment_Intent_Id__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring_Transaction__c",
+     "apiName": "Stripe_Processing_Payments__c",
+     "label": "Stripe Processing Payments",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring_Transaction__c/fields/Stripe_Processing_Payments__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring_Transaction__c",
+     "apiName": "Stripe_Response__c",
+     "label": "Stripe Payment Intent Status",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring_Transaction__c/fields/Stripe_Response__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Days_since_Payment_Failed__c",
+     "label": "Days since Payment Failed",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Days_since_Payment_Failed__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Number_of_Processing_Payments__c",
+     "label": "Number of Processing Payments",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Number_of_Processing_Payments__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Payment_Error_Retry_Attempts__c",
+     "label": "Payment Error Retry Attempts",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Payment_Error_Retry_Attempts__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Payment_Error_Retry_Date__c",
+     "label": "Payment Error Retry Date",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Payment_Error_Retry_Date__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Payment_Error_Retry_Today_or_Older__c",
+     "label": "Payment Error Retry Today or Older",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Payment_Error_Retry_Today_or_Older__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Payment_Failure_Date__c",
+     "label": "Payment Failure Date",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Payment_Failure_Date__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Stripe_Payment_Method_Type__c",
+     "label": "Stripe Payment Method Type",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Stripe_Payment_Method_Type__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Stripe_Payment_Method__c",
+     "label": "Stripe Payment Method",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Stripe_Payment_Method__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Stripe_Payment_Method_Type__c",
+     "label": "Stripe Payment Method Type",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Stripe_Payment_Method_Type__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Stripe_Payment_Method__c",
+     "label": "Stripe Payment Method",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Stripe_Payment_Method__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transaction_Processing__c",
+     "apiName": "Payment_Method_Type__c",
+     "label": "Payment Method Type",
+     "srcPath": "force-app/main/default/objects/LWI_Transaction_Processing__c/fields/Payment_Method_Type__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Date_of_Most_Recent_Payment__c",
+     "label": "Date of Most Recent Payment",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Date_of_Most_Recent_Payment__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "kell01__All_Payments_Posted__c",
+     "label": "All Payments Posted",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/kell01__All_Payments_Posted__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "kell01__All_Payments_Reversed__c",
+     "label": "All Payments Reversed",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/kell01__All_Payments_Reversed__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "kell01__Number_of_Posted_Payments__c",
+     "label": "Number of Posted Payments",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/kell01__Number_of_Posted_Payments__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "kell01__Number_of_Reversed_Payments__c",
+     "label": "Number of Reversed Payments",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/kell01__Number_of_Reversed_Payments__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "npe01__Amount_Written_Off__c",
+     "label": "Payment Writeoff Amount",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/npe01__Amount_Written_Off__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "npe01__Do_Not_Automatically_Create_Payment__c",
+     "label": "Do Not Automatically Create Payment",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/npe01__Do_Not_Automatically_Create_Payment__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "npe01__Number_of_Payments__c",
+     "label": "Number of Payments",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/npe01__Number_of_Payments__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "npe01__Payments_Made__c",
+     "label": "Payment Amount Received",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/npe01__Payments_Made__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Payment_Method__c",
+     "label": "Payment Method",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Payment_Method__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Channel_Payment_ID__c",
+     "label": "Channel Payment ID",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Channel_Payment_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Payment_Method__c",
+     "label": "Payment Method",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Payment_Method__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Payment_Source__c",
+     "label": "Payment Source (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Payment_Source__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Pay_Payment_Token_ID__c",
+     "label": "Pay Payment Token ID (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Pay_Payment_Token_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__gateway_name__c",
+     "label": "Payment Gateway Name",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__gateway_name__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__PaymentID__c",
+     "label": "Payment ID",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__PaymentID__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Payment_Account_Number__c",
+     "label": "Payment Account Number",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Payment_Account_Number__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Payment_Account_Type__c",
+     "label": "Payment Account Type",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Payment_Account_Type__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Payment_End_Date__c",
+     "label": "Payment End Date",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Payment_End_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Payment_Fee_On_Top__c",
+     "label": "Donor Selected Classy Mode",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Payment_Fee_On_Top__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Payment_Institution__c",
+     "label": "Payment Institution",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Payment_Institution__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Payment_Method__c",
+     "label": "Payment Method",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Payment_Method__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Payment_is_Paid__c",
+     "label": "Payment is Paid?",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Payment_is_Paid__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Payment__c",
+     "label": "Payment",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Payment__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Survey__c",
+     "apiName": "Fundraising_payment_process__c",
+     "label": "Fundraising/payment process",
+     "srcPath": "force-app/main/default/objects/Trip_Survey__c/fields/Fundraising_payment_process__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "First_Payment_Received__c",
+     "label": "First Payment Received",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/First_Payment_Received__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Fundraising_or_Payment_Page__c",
+     "label": "Fundraising or Payment Page",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Fundraising_or_Payment_Page__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "SYS_Fundraising_or_Payment_Page_TEXT__c",
+     "label": "SYS Fundraising or Payment Page TEXT",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/SYS_Fundraising_or_Payment_Page_TEXT__c.field-meta.xml"
+    }
+   ]
+  },
+  {
+   "term": "donor",
+   "objectCount": 2,
+   "objects": [
+    "Donor_Report_Receipient__c",
+    "Donor_Report__c"
+   ],
+   "fieldCount": 52,
+   "fields": [
+    {
+     "object": "Account",
+     "apiName": "Latest_Donor_Lifecycle__c",
+     "label": "Latest Donor Lifecycle Activity",
+     "srcPath": "force-app/main/default/objects/Account/fields/Latest_Donor_Lifecycle__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Legacy_DonorTypeId__c",
+     "label": "Legacy DonorTypeId",
+     "srcPath": "force-app/main/default/objects/Account/fields/Legacy_DonorTypeId__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Legacy_Donor_Name__c",
+     "label": "Legacy Donor Name",
+     "srcPath": "force-app/main/default/objects/Account/fields/Legacy_Donor_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "LWIS_Donor_ID__c",
+     "label": "LWIS Donor ID",
+     "srcPath": "force-app/main/default/objects/Account/fields/LWIS_Donor_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "LWIS_Sync_Timestamp_Donor__c",
+     "label": "LWIS Sync Timestamp: Donor",
+     "srcPath": "force-app/main/default/objects/Account/fields/LWIS_Sync_Timestamp_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Top_Donor__c",
+     "label": "Top Donor (DEPRECATED)",
+     "srcPath": "force-app/main/default/objects/Account/fields/Top_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "wf_political_donor__c",
+     "label": "Political Donor",
+     "srcPath": "force-app/main/default/objects/Account/fields/wf_political_donor__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "wf_top_political_donor__c",
+     "label": "Top Political Donor",
+     "srcPath": "force-app/main/default/objects/Account/fields/wf_top_political_donor__c.field-meta.xml"
+    },
+    {
+     "object": "Campaign",
+     "apiName": "stayclassy__dcf_enabled__c",
+     "label": "Donor Covered Fees Active",
+     "srcPath": "force-app/main/default/objects/Campaign/fields/stayclassy__dcf_enabled__c.field-meta.xml"
+    },
+    {
+     "object": "CampaignMember",
+     "apiName": "Current_Donor_Level__c",
+     "label": "Current Donor Level",
+     "srcPath": "force-app/main/default/objects/CampaignMember/fields/Current_Donor_Level__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment_Detail__c",
+     "apiName": "Donor_Report_URL__c",
+     "label": "Donor Report URL",
+     "srcPath": "force-app/main/default/objects/Commitment_Detail__c/fields/Donor_Report_URL__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Legacy_DonorID__c",
+     "label": "Legacy DonorID",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Legacy_DonorID__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Legacy_DonorReportUrl__c",
+     "label": "Legacy DonorReportUrl",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Legacy_DonorReportUrl__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Legacy_Donor_Name__c",
+     "label": "Legacy Donor Name",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Legacy_Donor_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Converted_from_Tripper_to_Donor__c",
+     "label": "Tripper -&gt; Donor Status",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Converted_from_Tripper_to_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Current_Donor_Level__c",
+     "label": "Current Donor Level",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Current_Donor_Level__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Display_Major_Donor_Details__c",
+     "label": "Display Major Donor Details?",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Display_Major_Donor_Details__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Legacy_DonorTypeId__c",
+     "label": "Legacy DonorTypeId",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Legacy_DonorTypeId__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Legacy_Donor_Name__c",
+     "label": "Legacy Donor Name",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Legacy_Donor_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "LWIS_Donor_ID__c",
+     "label": "LWIS Donor ID",
+     "srcPath": "force-app/main/default/objects/Contact/fields/LWIS_Donor_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "LWIS_Sync_Timestamp_Donor__c",
+     "label": "LWIS Sync Timestamp: Donor",
+     "srcPath": "force-app/main/default/objects/Contact/fields/LWIS_Sync_Timestamp_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Most_Recent_Major_Donor_Year__c",
+     "label": "Most Recent Major Donor Year",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Most_Recent_Major_Donor_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Override_Major_Donor_Details_Suppression__c",
+     "label": "Override Major Donor Details Suppression",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Override_Major_Donor_Details_Suppression__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Previous_Donor_Level__c",
+     "label": "Previous Donor Level",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Previous_Donor_Level__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Tripper_Donor_Conversion_Days__c",
+     "label": "Tripper -&gt; Donor Conversion (Days)",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Tripper_Donor_Conversion_Days__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Trip_Donor_Status__c",
+     "label": "Trip Donor Status",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Trip_Donor_Status__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "wf_political_donor__c",
+     "label": "Political Donor",
+     "srcPath": "force-app/main/default/objects/Contact/fields/wf_political_donor__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "wf_top_political_donor__c",
+     "label": "Top Political Donor",
+     "srcPath": "force-app/main/default/objects/Contact/fields/wf_top_political_donor__c.field-meta.xml"
+    },
+    {
+     "object": "Donor_Report_Receipient__c",
+     "apiName": "Donor_Report__c",
+     "label": "Donor Report",
+     "srcPath": "force-app/main/default/objects/Donor_Report_Receipient__c/fields/Donor_Report__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Donor_recognition_picture_display__c",
+     "label": "Donor recognition picture",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Donor_recognition_picture_display__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Donor_recognition_picture__c",
+     "label": "Donor recognition picture",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Donor_recognition_picture__c.field-meta.xml"
+    },
+    {
+     "object": "Grant_Output__c",
+     "apiName": "Donor_Contribution_Base__c",
+     "label": "Donor Contribution Base",
+     "srcPath": "force-app/main/default/objects/Grant_Output__c/fields/Donor_Contribution_Base__c.field-meta.xml"
+    },
+    {
+     "object": "Grant_Output__c",
+     "apiName": "Donor_Contribution_Stretch__c",
+     "label": "Donor Contribution Stretch",
+     "srcPath": "force-app/main/default/objects/Grant_Output__c/fields/Donor_Contribution_Stretch__c.field-meta.xml"
+    },
+    {
+     "object": "Grant__c",
+     "apiName": "Match_Required_by_Donor__c",
+     "label": "Match Required by Donor",
+     "srcPath": "force-app/main/default/objects/Grant__c/fields/Match_Required_by_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Grant__c",
+     "apiName": "Probability_of_Donor_Award__c",
+     "label": "Probability of Donor Award",
+     "srcPath": "force-app/main/default/objects/Grant__c/fields/Probability_of_Donor_Award__c.field-meta.xml"
+    },
+    {
+     "object": "IDW_Revenue_Goal__c",
+     "apiName": "Amount_Matched_Donor__c",
+     "label": "Amount Matched Donor",
+     "srcPath": "force-app/main/default/objects/IDW_Revenue_Goal__c/fields/Amount_Matched_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Lead",
+     "apiName": "wf_political_donor__c",
+     "label": "Political Donor",
+     "srcPath": "force-app/main/default/objects/Lead/fields/wf_political_donor__c.field-meta.xml"
+    },
+    {
+     "object": "Lead",
+     "apiName": "wf_top_political_donor__c",
+     "label": "Top Political Donor",
+     "srcPath": "force-app/main/default/objects/Lead/fields/wf_top_political_donor__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Recurring__c",
+     "apiName": "Fee_Covered_by_Donor__c",
+     "label": "Fee Covered by Donor",
+     "srcPath": "force-app/main/default/objects/LWI_Recurring__c/fields/Fee_Covered_by_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Transactions__c",
+     "apiName": "Fees_covered_by_Donor__c",
+     "label": "Fees covered by Donor",
+     "srcPath": "force-app/main/default/objects/LWI_Transactions__c/fields/Fees_covered_by_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "npsp__In_Kind_Donor_Declared_Value__c",
+     "label": "In-Kind Donor Declared Value",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/npsp__In_Kind_Donor_Declared_Value__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Anonymous_Donor__c",
+     "label": "Anonymous Donor",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Anonymous_Donor__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Classy_Recurring_Donor_ID__c",
+     "label": "Recurring Donor ID (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Classy_Recurring_Donor_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__is_donor_covered_fee__c",
+     "label": "Donor Covered Fees",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__is_donor_covered_fee__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__Payment_Fee_On_Top__c",
+     "label": "Donor Selected Classy Mode",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__Payment_Fee_On_Top__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__sf_contact_id__c",
+     "label": "Donor (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__sf_contact_id__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "stayclassy__sf_recurring_id__c",
+     "label": "Recurring Donor (GFM Pro)",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/stayclassy__sf_recurring_id__c.field-meta.xml"
+    },
+    {
+     "object": "Report_Commitment__c",
+     "apiName": "Donor_Report__c",
+     "label": "Donor Report",
+     "srcPath": "force-app/main/default/objects/Report_Commitment__c/fields/Donor_Report__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Donor_Individual__c",
+     "label": "Donor (Individual)",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Donor_Individual__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Fundingd__c",
+     "apiName": "Donor_Organization__c",
+     "label": "Donor (Organization)",
+     "srcPath": "force-app/main/default/objects/Trip_Fundingd__c/fields/Donor_Organization__c.field-meta.xml"
+    },
+    {
+     "object": "Trip_Team_Members__c",
+     "apiName": "Trip_to_Donor_Conversion__c",
+     "label": "Trip to Donor Conversion",
+     "srcPath": "force-app/main/default/objects/Trip_Team_Members__c/fields/Trip_to_Donor_Conversion__c.field-meta.xml"
+    },
+    {
+     "object": "Westfall_Gold__c",
+     "apiName": "Donor_Search_Rating__c",
+     "label": "Donor Search Rating",
+     "srcPath": "force-app/main/default/objects/Westfall_Gold__c/fields/Donor_Search_Rating__c.field-meta.xml"
     }
    ]
   },
@@ -2888,6 +4777,246 @@
    ]
   },
   {
+   "term": "program",
+   "objectCount": 3,
+   "objects": [
+    "Grant_Program__c",
+    "Program_Activity__c",
+    "Program__c"
+   ],
+   "fieldCount": 38,
+   "fields": [
+    {
+     "object": "Account",
+     "apiName": "Program_Country_Case_Safe_Id__c",
+     "label": "Program Country Case Safe Id",
+     "srcPath": "force-app/main/default/objects/Account/fields/Program_Country_Case_Safe_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Program_Country_Name__c",
+     "label": "Program Country Name",
+     "srcPath": "force-app/main/default/objects/Account/fields/Program_Country_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Program_Country__c",
+     "label": "Program Country",
+     "srcPath": "force-app/main/default/objects/Account/fields/Program_Country__c.field-meta.xml"
+    },
+    {
+     "object": "Account",
+     "apiName": "Program_Region_Name__c",
+     "label": "Program Region Name",
+     "srcPath": "force-app/main/default/objects/Account/fields/Program_Region_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Activity_Engagement__c",
+     "apiName": "Program_Activity__c",
+     "label": "Program Activity",
+     "srcPath": "force-app/main/default/objects/Activity_Engagement__c/fields/Program_Activity__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog_Connector__c",
+     "apiName": "Program_Activity__c",
+     "label": "Program Activity",
+     "srcPath": "force-app/main/default/objects/Catalog_Connector__c/fields/Program_Activity__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Program_Activity__c",
+     "label": "Program Activity",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Program_Activity__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Program_Name__c",
+     "label": "Project Program Name",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Program_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Program_Activity__c",
+     "label": "Program Activity",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Program_Activity__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Program__c",
+     "label": "Program",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Program__c.field-meta.xml"
+    },
+    {
+     "object": "Community__c",
+     "apiName": "LWIS_Legacy_WASHProgramArea_Id__c",
+     "label": "LWIS Legacy WASHProgramArea Id",
+     "srcPath": "force-app/main/default/objects/Community__c/fields/LWIS_Legacy_WASHProgramArea_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Event_Registration__c",
+     "apiName": "Program_Name__c",
+     "label": "Program Name",
+     "srcPath": "force-app/main/default/objects/Event_Registration__c/fields/Program_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Event_Table_Group__c",
+     "apiName": "Program_Name__c",
+     "label": "Program Name",
+     "srcPath": "force-app/main/default/objects/Event_Table_Group__c/fields/Program_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Form_Response__c",
+     "apiName": "Program_Activity__c",
+     "label": "Program Activity",
+     "srcPath": "force-app/main/default/objects/Form_Response__c/fields/Program_Activity__c.field-meta.xml"
+    },
+    {
+     "object": "Grant_Program__c",
+     "apiName": "Program_Name__c",
+     "label": "Program Name",
+     "srcPath": "force-app/main/default/objects/Grant_Program__c/fields/Program_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Grant_Program__c",
+     "apiName": "Program_Type__c",
+     "label": "Program Type",
+     "srcPath": "force-app/main/default/objects/Grant_Program__c/fields/Program_Type__c.field-meta.xml"
+    },
+    {
+     "object": "Grant_Program__c",
+     "apiName": "Program__c",
+     "label": "Program",
+     "srcPath": "force-app/main/default/objects/Grant_Program__c/fields/Program__c.field-meta.xml"
+    },
+    {
+     "object": "Grant__c",
+     "apiName": "Programs__c",
+     "label": "Program(s)",
+     "srcPath": "force-app/main/default/objects/Grant__c/fields/Programs__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "npsp__Grant_Program_Area_s__c",
+     "label": "Program Areas",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/npsp__Grant_Program_Area_s__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Programs__c",
+     "label": "Programs",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Programs__c.field-meta.xml"
+    },
+    {
+     "object": "Program_Activity__c",
+     "apiName": "Approved_Month_Program_Activity__c",
+     "label": "Approved Month - Program Activity",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/Approved_Month_Program_Activity__c.field-meta.xml"
+    },
+    {
+     "object": "Program_Activity__c",
+     "apiName": "Part_of_holistic_WASH_program__c",
+     "label": "Part of holistic WASH program",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/Part_of_holistic_WASH_program__c.field-meta.xml"
+    },
+    {
+     "object": "Program_Activity__c",
+     "apiName": "Program_Activity_18_Digit_ID__c",
+     "label": "Program Activity 18-Digit ID",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/Program_Activity_18_Digit_ID__c.field-meta.xml"
+    },
+    {
+     "object": "Program_Activity__c",
+     "apiName": "Program__c",
+     "label": "Program",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/Program__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Level_1_Program_Budget__c",
+     "label": "Level 1 Program Budget",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Level_1_Program_Budget__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Level_2_Program_Budget__c",
+     "label": "Level 2 Program Budget",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Level_2_Program_Budget__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Level_3_Program_Budget__c",
+     "label": "Level 3 Program Budget",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Level_3_Program_Budget__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "LWIS_Legacy_WASHProgramArea_Id__c",
+     "label": "LWIS Legacy WASHProgramArea Id",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/LWIS_Legacy_WASHProgramArea_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Program_Details__c",
+     "label": "Program Details",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Program_Details__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Program_End_Date__c",
+     "label": "Program End Date",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Program_End_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Program_Start_Date__c",
+     "label": "Program Start Date",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Program_Start_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Program_Status__c",
+     "label": "Program Status",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Program_Status__c.field-meta.xml"
+    },
+    {
+     "object": "Program__c",
+     "apiName": "Program_Type__c",
+     "label": "Program Type",
+     "srcPath": "force-app/main/default/objects/Program__c/fields/Program_Type__c.field-meta.xml"
+    },
+    {
+     "object": "Project_Activity_Association__c",
+     "apiName": "Program_Activity__c",
+     "label": "Program Activity",
+     "srcPath": "force-app/main/default/objects/Project_Activity_Association__c/fields/Program_Activity__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Part_of_holistic_WASH_program__c",
+     "label": "Part of holistic WASH program",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Part_of_holistic_WASH_program__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Program_Case_Safe_Id__c",
+     "label": "Program Case Safe Id",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Program_Case_Safe_Id__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Program_Name__c",
+     "label": "Program Name",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Program_Name__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Program__c",
+     "label": "Program",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Program__c.field-meta.xml"
+    }
+   ]
+  },
+  {
    "term": "recurring",
    "objectCount": 2,
    "objects": [
@@ -3326,6 +5455,140 @@
    ]
   },
   {
+   "term": "fiscal",
+   "objectCount": 5,
+   "objects": [
+    "Country_Plan__c",
+    "Grant_Funder__c",
+    "Operations_Maintenance__c",
+    "Opportunity",
+    "Project__c"
+   ],
+   "fieldCount": 20,
+   "fields": [
+    {
+     "object": "Account",
+     "apiName": "Fiscal_Year_Start_Date__c",
+     "label": "Fiscal Year Start Date",
+     "srcPath": "force-app/main/default/objects/Account/fields/Fiscal_Year_Start_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Catalog__c",
+     "apiName": "Project_Fiscal_Year__c",
+     "label": "Project Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Catalog__c/fields/Project_Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Church_Engagement__c",
+     "apiName": "Fiscal_Year_Completed__c",
+     "label": "Fiscal Year Completed",
+     "srcPath": "force-app/main/default/objects/Church_Engagement__c/fields/Fiscal_Year_Completed__c.field-meta.xml"
+    },
+    {
+     "object": "Commitment__c",
+     "apiName": "Fiscal_Year__c",
+     "label": "Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Commitment__c/fields/Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Contact",
+     "apiName": "Total_Gifts_This_Fiscal_Year__c",
+     "label": "Total Gifts This Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Contact/fields/Total_Gifts_This_Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Country_Plan__c",
+     "apiName": "Fiscal_Year_Number_formula__c",
+     "label": "Fiscal Year (Number)",
+     "srcPath": "force-app/main/default/objects/Country_Plan__c/fields/Fiscal_Year_Number_formula__c.field-meta.xml"
+    },
+    {
+     "object": "Country_Plan__c",
+     "apiName": "Fiscal_Year__c",
+     "label": "Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Country_Plan__c/fields/Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Grant_Funder__c",
+     "apiName": "Fiscal_Year_Date__c",
+     "label": "Fiscal Year Date",
+     "srcPath": "force-app/main/default/objects/Grant_Funder__c/fields/Fiscal_Year_Date__c.field-meta.xml"
+    },
+    {
+     "object": "Grant_Funder__c",
+     "apiName": "lwi_fiscal_year__c",
+     "label": "LWI Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Grant_Funder__c/fields/lwi_fiscal_year__c.field-meta.xml"
+    },
+    {
+     "object": "Grant__c",
+     "apiName": "Fiscal_Year_Date__c",
+     "label": "Fiscal Year Date",
+     "srcPath": "force-app/main/default/objects/Grant__c/fields/Fiscal_Year_Date__c.field-meta.xml"
+    },
+    {
+     "object": "IDW_Revenue_Goal__c",
+     "apiName": "Fiscal_Year__c",
+     "label": "Fiscal Year",
+     "srcPath": "force-app/main/default/objects/IDW_Revenue_Goal__c/fields/Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "LWI_Giving_Intent__c",
+     "apiName": "Duration_in_years__c",
+     "label": "Duration (in fiscal years)",
+     "srcPath": "force-app/main/default/objects/LWI_Giving_Intent__c/fields/Duration_in_years__c.field-meta.xml"
+    },
+    {
+     "object": "Operations_Maintenance__c",
+     "apiName": "Approved_Current_Fiscal_Year__c",
+     "label": "Approved Current Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Operations_Maintenance__c/fields/Approved_Current_Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Operations_Maintenance__c",
+     "apiName": "Legacy_Fiscal_Year__c",
+     "label": "Legacy Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Operations_Maintenance__c/fields/Legacy_Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Fiscal_Quarter__c",
+     "label": "Fiscal Quarter",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Fiscal_Quarter__c.field-meta.xml"
+    },
+    {
+     "object": "Opportunity",
+     "apiName": "Fiscal_Year__c",
+     "label": "Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Opportunity/fields/Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Program_Activity__c",
+     "apiName": "Approved_Current_Fiscal_Year__c",
+     "label": "Approved Current Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Program_Activity__c/fields/Approved_Current_Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Approved_Current_Fiscal_Year__c",
+     "label": "Approved Current Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Approved_Current_Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Project__c",
+     "apiName": "Project_Fiscal_Year__c",
+     "label": "Project Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Project__c/fields/Project_Fiscal_Year__c.field-meta.xml"
+    },
+    {
+     "object": "Unprocessed_Survey_Data__c",
+     "apiName": "Fiscal_Year__c",
+     "label": "Fiscal Year",
+     "srcPath": "force-app/main/default/objects/Unprocessed_Survey_Data__c/fields/Fiscal_Year__c.field-meta.xml"
+    }
+   ]
+  },
+  {
    "term": "geographic",
    "objectCount": 2,
    "objects": [
@@ -3392,8 +5655,12 @@
   },
   {
    "term": "prospect",
-   "objectCount": 0,
-   "objects": [],
+   "objectCount": 3,
+   "objects": [
+    "Account",
+    "Constituent_Solicitor__c",
+    "Contact"
+   ],
    "fieldCount": 8,
    "fields": [
     {

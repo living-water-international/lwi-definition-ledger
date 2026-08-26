@@ -1,0 +1,991 @@
+{
+ "generated": "2026-08-26T20:33:52.939Z",
+ "cards": {
+  "CON-015": {
+   "termAnalysis": [
+    {
+     "term": "trip",
+     "clusterFields": 198,
+     "compoundFields": 4,
+     "compoundPct": 2,
+     "forms": [
+      {
+       "form": "trip",
+       "fields": 182,
+       "plainForm": true,
+       "samples": [
+        "Account.Assigned_Trip_Team_Members_Count__c",
+        "Account.Lifetime_Giving_with_Trip_Fees__c",
+        "Account.Lifetime_Trip_Fees__c"
+       ]
+      },
+      {
+       "form": "trips",
+       "fields": 12,
+       "plainForm": true,
+       "samples": [
+        "Account.Current_Year_Total_HC_SC_with_Trips__c",
+        "Account.Current_Yr_Last_Yr_HC_SC_with_Trips__c",
+        "Account.HC_SC_Trips_Five_Years_Ago__c"
+       ]
+      },
+      {
+       "form": "tripper",
+       "fields": 2,
+       "plainForm": false,
+       "samples": [
+        "Contact.Converted_from_Tripper_to_Donor__c",
+        "Contact.Tripper_Donor_Conversion_Days__c"
+       ]
+      },
+      {
+       "form": "posttrip",
+       "fields": 2,
+       "plainForm": false,
+       "samples": [
+        "Trips_Booking_Request__c.PostTrip_Engagement_Other__c",
+        "Trips_Booking_Request__c.PostTrip_Engagement__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-010": {
+   "termAnalysis": [
+    {
+     "term": "gift",
+     "clusterFields": 190,
+     "compoundFields": 0,
+     "compoundPct": 0,
+     "forms": [
+      {
+       "form": "gifts",
+       "fields": 95,
+       "plainForm": true,
+       "samples": [
+        "Account.Account_SC_Gifts_Five_Calendar_Years_Ago__c",
+        "Account.Account_SC_Gifts_Four_Calendar_Years_Ago__c",
+        "Account.Account_SC_Gifts_Last_Calendar_Year__c"
+       ]
+      },
+      {
+       "form": "gift",
+       "fields": 95,
+       "plainForm": true,
+       "samples": [
+        "Account.Account_Soft_Credit_Gift_Five_Years_Ago__c",
+        "Account.Account_Soft_Credit_Gift_Four_Years_Ago__c",
+        "Account.Account_Soft_Credit_Gift_Three_Years_Ago__c"
+       ]
+      }
+     ]
+    }
+   ],
+   "taxDeductibleFlexipages": {
+    "flexipage": 8
+   }
+  },
+  "CON-004": {
+   "termAnalysis": [
+    {
+     "term": "water",
+     "clusterFields": 146,
+     "compoundFields": 0,
+     "compoundPct": 0,
+     "forms": [
+      {
+       "form": "water",
+       "fields": 146,
+       "plainForm": true,
+       "samples": [
+        "Account.Accessible_HCF_Water__c",
+        "Account.Accessible_religious_water__c",
+        "Account.Accessible_school_water__c"
+       ]
+      }
+     ]
+    }
+   ],
+   "liveCheck": {
+    "Water_System__c": 7255,
+    "NEW_Water_System__c": 10914
+   }
+  },
+  "CON-016": {
+   "termAnalysis": [
+    {
+     "term": "project",
+     "clusterFields": 113,
+     "compoundFields": 2,
+     "compoundPct": 2,
+     "forms": [
+      {
+       "form": "project",
+       "fields": 101,
+       "plainForm": true,
+       "samples": [
+        "Associated_Institutions__c.Project__c",
+        "Catalog_Connector__c.Project__c",
+        "Catalog__c.Collective_Impact_Project__c"
+       ]
+      },
+      {
+       "form": "projects",
+       "fields": 10,
+       "plainForm": true,
+       "samples": [
+        "Community__c.Number_of_Active_Water_Projects__c",
+        "Community__c.Number_of_Approved_Water_Projects__c",
+        "Community__c.Number_of_Not_Started_Water_Projects__c"
+       ]
+      },
+      {
+       "form": "projection",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "IDW_Revenue_Goal__c.Pipeline_Projection__c"
+       ]
+      },
+      {
+       "form": "pipelineprojectedamount",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Related_Opportunity__c.PipelineProjectedAmount__c"
+       ]
+      }
+     ]
+    },
+    {
+     "term": "program",
+     "clusterFields": 38,
+     "compoundFields": 2,
+     "compoundPct": 5,
+     "forms": [
+      {
+       "form": "program",
+       "fields": 34,
+       "plainForm": true,
+       "samples": [
+        "Account.Program_Country_Case_Safe_Id__c",
+        "Account.Program_Country_Name__c",
+        "Account.Program_Country__c"
+       ]
+      },
+      {
+       "form": "washprogramarea",
+       "fields": 2,
+       "plainForm": false,
+       "samples": [
+        "Community__c.LWIS_Legacy_WASHProgramArea_Id__c",
+        "Program__c.LWIS_Legacy_WASHProgramArea_Id__c"
+       ]
+      },
+      {
+       "form": "programs",
+       "fields": 2,
+       "plainForm": true,
+       "samples": [
+        "Grant__c.Programs__c",
+        "Opportunity.Programs__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-013": {
+   "termAnalysis": [
+    {
+     "term": "fund",
+     "clusterFields": 77,
+     "compoundFields": 57,
+     "compoundPct": 74,
+     "forms": [
+      {
+       "form": "funding",
+       "fields": 29,
+       "plainForm": false,
+       "samples": [
+        "Account.Funding_Focus_Faith__c",
+        "Account.Geographic_Focus__c",
+        "Account.npsp__Funding_Focus__c"
+       ]
+      },
+      {
+       "form": "fund",
+       "fields": 20,
+       "plainForm": true,
+       "samples": [
+        "Campaign.Fund_ID__c",
+        "Campaign.kell01__Primary_Fund__c",
+        "Campaign.stayclassy__Allocated_Fund__c"
+       ]
+      },
+      {
+       "form": "subfund",
+       "fields": 14,
+       "plainForm": false,
+       "samples": [
+        "Campaign.Subfund_ID__c",
+        "Event_Registration__c.Subfund_Campaign_c__c",
+        "Grant_Funder__c.Subfund_Campaign__c"
+       ]
+      },
+      {
+       "form": "fundings",
+       "fields": 7,
+       "plainForm": false,
+       "samples": [
+        "Account.Total_Direct_Trip_Fundings__c",
+        "Account.Total_Paid_Indirect_Trip_Fundings__c",
+        "LWI_Transaction_Allocation__c.Trip_Fundings__c"
+       ]
+      },
+      {
+       "form": "funder",
+       "fields": 2,
+       "plainForm": false,
+       "samples": [
+        "Grant_Funder__c.Funder_Order__c",
+        "Opportunity.Grant_Funder__c"
+       ]
+      },
+      {
+       "form": "funders",
+       "fields": 2,
+       "plainForm": false,
+       "samples": [
+        "Grant__c.can_additional_funders_be_recognized__c",
+        "Grant__c.Number_of_Grant_Funders__c"
+       ]
+      },
+      {
+       "form": "funded",
+       "fields": 2,
+       "plainForm": false,
+       "samples": [
+        "Trip_Fundingd__c.Trip_Team_Directly_Funded__c",
+        "Trip_Fundingd__c.Trip_Team_Indirectly_Funded__c"
+       ]
+      },
+      {
+       "form": "clagofundme",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Campaign.stayclassy__Classy_Team_ID__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-018": {
+   "termAnalysis": [
+    {
+     "term": "source",
+     "clusterFields": 61,
+     "compoundFields": 10,
+     "compoundPct": 16,
+     "forms": [
+      {
+       "form": "source",
+       "fields": 47,
+       "plainForm": true,
+       "samples": [
+        "Account.Constituent_Source__c",
+        "Account.HCF_water_source__c",
+        "Account.Institution_water_source__c"
+       ]
+      },
+      {
+       "form": "leadsource",
+       "fields": 4,
+       "plainForm": false,
+       "samples": [
+        "CampaignMember.LeadSource",
+        "Contact.LeadSource",
+        "Lead.LeadSource"
+       ]
+      },
+      {
+       "form": "sources",
+       "fields": 4,
+       "plainForm": true,
+       "samples": [
+        "Community__c.Existing_Water_Sources__c",
+        "Community__c.Rehab_or_upgrade_sources__c",
+        "Form_Response__c.Reliable_sources__c"
+       ]
+      },
+      {
+       "form": "sourceid",
+       "fields": 2,
+       "plainForm": false,
+       "samples": [
+        "Case.SourceId",
+        "Opportunity.SourceId"
+       ]
+      },
+      {
+       "form": "accountsource",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Account.AccountSource"
+       ]
+      },
+      {
+       "form": "sourcesystemidentifier",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Account.SourceSystemIdentifier"
+       ]
+      },
+      {
+       "form": "contactsource",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Contact.ContactSource"
+       ]
+      },
+      {
+       "form": "sourced",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Form_Response__c.Pump_Locally_Sourced__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-006": {
+   "termAnalysis": [
+    {
+     "term": "community",
+     "clusterFields": 60,
+     "compoundFields": 1,
+     "compoundPct": 2,
+     "forms": [
+      {
+       "form": "community",
+       "fields": 59,
+       "plainForm": true,
+       "samples": [
+        "Account.Community__c",
+        "Catalog_Connector__c.Community__c",
+        "Catalog__c.Community_Name__c"
+       ]
+      },
+      {
+       "form": "communitynickname",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "User.CommunityNickname"
+       ]
+      }
+     ]
+    }
+   ],
+   "liveCheck": {
+    "Community__c": 13959,
+    "Community_Served__c": 48859
+   }
+  },
+  "CON-017": {
+   "termAnalysis": [
+    {
+     "term": "member",
+     "clusterFields": 56,
+     "compoundFields": 1,
+     "compoundPct": 2,
+     "forms": [
+      {
+       "form": "member",
+       "fields": 41,
+       "plainForm": true,
+       "samples": [
+        "Account.Total_Household_Member_Soft_Credits__c",
+        "Account.wf_nonprofit_board_member__c",
+        "Board_Giving__c.Board_Member__c"
+       ]
+      },
+      {
+       "form": "members",
+       "fields": 14,
+       "plainForm": true,
+       "samples": [
+        "Account.Assigned_Trip_Team_Members_Count__c",
+        "Account.npsp__All_Members_Deceased__c",
+        "Account.npsp__Number_of_Household_Members__c"
+       ]
+      },
+      {
+       "form": "campaignmemberrecordtypeid",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Campaign.CampaignMemberRecordTypeId"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-008": {
+   "termAnalysis": [
+    {
+     "term": "payment",
+     "clusterFields": 56,
+     "compoundFields": 1,
+     "compoundPct": 2,
+     "forms": [
+      {
+       "form": "payment",
+       "fields": 43,
+       "plainForm": true,
+       "samples": [
+        "Account.Largest_Payment_Previous_Calendar_Year__c",
+        "Account.Smallest_Payment_Previou_Calenda_Year__c",
+        "Commitment__c.Expected_Payment_Date__c"
+       ]
+      },
+      {
+       "form": "payments",
+       "fields": 12,
+       "plainForm": true,
+       "samples": [
+        "Commitment__c.Total_Payments_Applied__c",
+        "Contact.Trip_Payments__c",
+        "Event_Table_Group__c.Sponsorship_Payments__c"
+       ]
+      },
+      {
+       "form": "paymentid",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Opportunity.stayclassy__PaymentID__c"
+       ]
+      }
+     ]
+    },
+    {
+     "term": "transaction",
+     "clusterFields": 20,
+     "compoundFields": 1,
+     "compoundPct": 5,
+     "forms": [
+      {
+       "form": "transaction",
+       "fields": 18,
+       "plainForm": true,
+       "samples": [
+        "Campaign.stayclassy__Deferred_Transaction_Amount__c",
+        "LWI_Recurring__c.Last_Recurring_Transaction_Date__c",
+        "LWI_Transactions__c.Stripe_Transaction_Date_Time__c"
+       ]
+      },
+      {
+       "form": "transactions",
+       "fields": 1,
+       "plainForm": true,
+       "samples": [
+        "LWI_Transaction_Allocation__c.LWI_Transactions__c"
+       ]
+      },
+      {
+       "form": "transactionid",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Opportunity.TransactionID__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-003": {
+   "termAnalysis": [
+    {
+     "term": "donor",
+     "clusterFields": 52,
+     "compoundFields": 4,
+     "compoundPct": 8,
+     "forms": [
+      {
+       "form": "donor",
+       "fields": 48,
+       "plainForm": true,
+       "samples": [
+        "Account.Latest_Donor_Lifecycle__c",
+        "Account.Legacy_Donor_Name__c",
+        "Account.LWIS_Donor_ID__c"
+       ]
+      },
+      {
+       "form": "donortypeid",
+       "fields": 2,
+       "plainForm": false,
+       "samples": [
+        "Account.Legacy_DonorTypeId__c",
+        "Contact.Legacy_DonorTypeId__c"
+       ]
+      },
+      {
+       "form": "donorid",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Commitment__c.Legacy_DonorID__c"
+       ]
+      },
+      {
+       "form": "donorreporturl",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Commitment__c.Legacy_DonorReportUrl__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-002": {
+   "termAnalysis": [
+    {
+     "term": "engagement",
+     "clusterFields": 47,
+     "compoundFields": 0,
+     "compoundPct": 0,
+     "forms": [
+      {
+       "form": "engagement",
+       "fields": 47,
+       "plainForm": true,
+       "samples": [
+        "Account.Church_Engagement_Categories__c",
+        "Account.Church_Engagement_Level__c",
+        "Account.Engagement_in_WASH__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-009": {
+   "termAnalysis": [
+    {
+     "term": "activity",
+     "clusterFields": 40,
+     "compoundFields": 0,
+     "compoundPct": 0,
+     "forms": [
+      {
+       "form": "activity",
+       "fields": 40,
+       "plainForm": true,
+       "samples": [
+        "Account.Latest_Donor_Lifecycle__c",
+        "Activity_Engagement__c.Program_Activity__c",
+        "Catalog_Connector__c.Program_Activity__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-007": {
+   "termAnalysis": [
+    {
+     "term": "recurring",
+     "clusterFields": 24,
+     "compoundFields": 0,
+     "compoundPct": 0,
+     "forms": [
+      {
+       "form": "recurring",
+       "fields": 24,
+       "plainForm": true,
+       "samples": [
+        "Account.Active_Recurring_Donations__c",
+        "Contact.stayclassy__Amount_Recurring_Donations__c",
+        "Contact.stayclassy__Number_of_Recurring_Donations__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "CON-014": {
+   "termAnalysis": [
+    {
+     "term": "commitment",
+     "clusterFields": 23,
+     "compoundFields": 2,
+     "compoundPct": 9,
+     "forms": [
+      {
+       "form": "commitment",
+       "fields": 17,
+       "plainForm": true,
+       "samples": [
+        "Campaign.stayclassy__Commitment__c",
+        "Catalog__c.Commitment_Amount__c",
+        "Catalog__c.Minimum_Commitment__c"
+       ]
+      },
+      {
+       "form": "commitments",
+       "fields": 4,
+       "plainForm": true,
+       "samples": [
+        "Catalog__c.Allow_Additional_Commitments__c",
+        "Catalog__c.of_Commitments__c",
+        "Opportunity.Count_Unpaid_Commitments__c"
+       ]
+      },
+      {
+       "form": "commitmentdetail",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Commitment__c.Legacy_CommitmentDetail_ID__c"
+       ]
+      },
+      {
+       "form": "commitmentid",
+       "fields": 1,
+       "plainForm": false,
+       "samples": [
+        "Opportunity.npsp__CommitmentId__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "MET-005": {
+   "termAnalysis": [
+    {
+     "term": "fiscal",
+     "clusterFields": 20,
+     "compoundFields": 0,
+     "compoundPct": 0,
+     "forms": [
+      {
+       "form": "fiscal",
+       "fields": 20,
+       "plainForm": true,
+       "samples": [
+        "Account.Fiscal_Year_Start_Date__c",
+        "Catalog__c.Project_Fiscal_Year__c",
+        "Church_Engagement__c.Fiscal_Year_Completed__c"
+       ]
+      }
+     ]
+    }
+   ],
+   "fiscalLiterals": 3
+  },
+  "CON-005": {
+   "termAnalysis": [
+    {
+     "term": "geographic",
+     "clusterFields": 9,
+     "compoundFields": 0,
+     "compoundPct": 0,
+     "forms": [
+      {
+       "form": "geographic",
+       "fields": 9,
+       "plainForm": true,
+       "samples": [
+        "Account.Geographic_Focus__c",
+        "Commitment__c.Kell_Geographic_Area__c",
+        "Geographic_Area__c.Geographic_Area_Name_Full__c"
+       ]
+      }
+     ]
+    }
+   ],
+   "liveCheck": {
+    "Geographic_Area__c": 16070,
+    "New_Geographic_Area__c": 5740
+   }
+  },
+  "CON-001": {
+   "termAnalysis": [
+    {
+     "term": "prospect",
+     "clusterFields": 8,
+     "compoundFields": 0,
+     "compoundPct": 0,
+     "forms": [
+      {
+       "form": "prospect",
+       "fields": 7,
+       "plainForm": true,
+       "samples": [
+        "Account.Prospect_Classification__c",
+        "Account.Prospect_Owner__c",
+        "Account.Prospect_Status__c"
+       ]
+      },
+      {
+       "form": "prospects",
+       "fields": 1,
+       "plainForm": true,
+       "samples": [
+        "User.pi__Can_View_Not_Assigned_Prospects__c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "FLD-003": {
+   "picklistPairs": [
+    {
+     "pair": "Account.Dispose_infectious__c ~ Account.Dispose_sharps__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Account.HCF_latrines__c ~ Account.Religious_institution_latrines__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Account.HCF_water_source__c ~ Account.Religious_institution_water_source__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Account.Institution_latrines__c ~ Account.Orphanage_latrines__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Account.Institution_water_source__c ~ Account.Orphanage_water_source__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Account.Institution_water_source__c ~ Account.School_water_source__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Account.Orphanage_water_source__c ~ Account.School_water_source__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Community__c.Water_delivery_cart__c ~ Community__c.Water_deliver_tanker__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Form_Response__c.Community_contribution__c ~ Form_Response__c.Local_contributions__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Form_Response__c.Drinking_water_supply__c ~ Form_Response__c.Ground_water_supply__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Form_Response__c.Primary_sanitation_users__c ~ Form_Response__c.Primary_WASH_Users__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Form_Response__c.Water_source__c ~ NEW_Water_System__c.Water_Source_SYS__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Form_Response__c.Water_source__c ~ Project__c.Water_Source__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "NEW_Water_System__c.Distribution_System_SYS__c ~ Project__c.Distribution_System__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "NEW_Water_System__c.Extraction_Method_SYS__c ~ Project__c.Extraction_Method__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "NEW_Water_System__c.Treatment_Method_SYS__c ~ Project__c.Treatment_Method__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "NEW_Water_System__c.Water_Source_SYS__c ~ Project__c.Water_Source__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Operations_Maintenance__c.O_M_Status__c ~ Program_Activity__c.Activity_Status__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Activity_Location__c ~ Project__c.Project_Location__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Assets_Maturity__c ~ Program_Activity__c.Capabilities_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Assets_Maturity__c ~ Program_Activity__c.Care_of_Environment_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Assets_Maturity__c ~ Program_Activity__c.Emotional_Wellbeing_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Assets_Maturity__c ~ Program_Activity__c.Influence_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Assets_Maturity__c ~ Program_Activity__c.Living_Faith_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Assets_Maturity__c ~ Program_Activity__c.Personal_Relationships_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Assets_Maturity__c ~ Program_Activity__c.Physical_Health_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Assets_Maturity__c ~ Program_Activity__c.Social_Connections_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Capabilities_Maturity__c ~ Program_Activity__c.Care_of_Environment_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Capabilities_Maturity__c ~ Program_Activity__c.Emotional_Wellbeing_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Capabilities_Maturity__c ~ Program_Activity__c.Influence_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Capabilities_Maturity__c ~ Program_Activity__c.Living_Faith_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Capabilities_Maturity__c ~ Program_Activity__c.Personal_Relationships_Maturity__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Program_Activity__c.Capabilities_Maturity__c ~ Program_Activity__c.Physical_Health_Maturity__c",
+     "jaccard": 1
+    }
+   ]
+  },
+  "FLD-010": {
+   "picklistPairs": [
+    {
+     "pair": "Contact.GW_Volunteers__Volunteer_Availability__c ~ Lead.GW_Volunteers__Volunteer_Availability__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Contact.GW_Volunteers__Volunteer_Skills__c ~ Lead.GW_Volunteers__Volunteer_Skills__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Contact.npe01__PreferredPhone__c ~ Lead.npe01__Preferred_Phone__c",
+     "jaccard": 1
+    }
+   ]
+  },
+  "FLD-011": {
+   "picklistPairs": [
+    {
+     "pair": "Contact.npe01__PreferredPhone__c ~ Form_Submission__c.Respondent_Phone_Type__c",
+     "jaccard": 1
+    },
+    {
+     "pair": "Form_Submission__c.Respondent_Phone_Type__c ~ Lead.npe01__Preferred_Phone__c",
+     "jaccard": 1
+    }
+   ]
+  },
+  "FLD-012": {
+   "picklistPairs": [
+    {
+     "pair": "Grant__c.Match_Type__c ~ Opportunity.Match_Type__c",
+     "jaccard": 1
+    }
+   ]
+  },
+  "FLD-013": {
+   "picklistPairs": [
+    {
+     "pair": "LWI_Transactions__c.Tribute_Notification_Preference__c ~ Opportunity.npsp__Notification_Preference__c",
+     "jaccard": 1
+    }
+   ]
+  },
+  "FLD-001": {
+   "liveCheck": {
+    "Trip_Fundingd__c": 0,
+    "Trip_Fundings__c": 6315
+   }
+  },
+  "CON-012": {
+   "liveCheck": {
+    "Contact": 186790,
+    "Lead": 3122,
+    "myWater_User__c": 1979,
+    "Form_Response__c": 58643
+   }
+  },
+  "FLD-002": {
+   "zeroRecordObjects": [
+    "Constituent_Solicitor__c",
+    "Form_Submission__c",
+    "Frequent_Flyer_Number__c",
+    "Grant_Output__c",
+    "Hotel_Confirmation_Number__c",
+    "Report_Commitment__c",
+    "Survey_Response__c",
+    "Trip_Fundingd__c"
+   ]
+  },
+  "FLD-007": {
+   "reFields": {
+    "dead": 51,
+    "live": 69,
+    "total": 120
+   }
+  },
+  "FLD-008": {
+   "reFields": {
+    "dead": 51,
+    "live": 69,
+    "total": 120
+   }
+  },
+  "MET-002": {
+   "giftGateArtifacts": 26,
+   "receiptArtifacts": 25
+  },
+  "MET-006": {
+   "softCreditArtifacts": 37,
+   "byKind": {
+    "flow": 2,
+    "formula": 32,
+    "flexipage": 2,
+    "apex": 1
+   }
+  }
+ }
+}

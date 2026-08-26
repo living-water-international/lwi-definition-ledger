@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spike A — evolved node-graph (merged edges · fit-derived labels · edge-aware overview)</title>
+<script src="../../../site/node_modules/cytoscape/dist/cytoscape.min.js"></script>
+<script src="../../../site/node_modules/elkjs/lib/elk.bundled.js"></script>
+<style>
+  :root {
+    --ink:#1d2b32; --soft:#55686f; --faint:#8299a1; --rule:#d8e2e5;
+    --ground:#f7fafa; --surface:#ffffff; --accent:#0e6f6a; --warn:#9d4036;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--ground); color:var(--ink);
+         display:flex; flex-direction:column; height:100vh; }
+  header { display:flex; gap:.5rem; align-items:center; padding:.5rem .8rem; background:var(--surface);
+           border-bottom:1px solid var(--rule); flex-wrap:wrap; }
+  header b { margin-right:.6rem; }
+  button.v { border:1px solid var(--rule); background:var(--surface); color:var(--ink); padding:.35rem .7rem;
+             border-radius:6px; cursor:pointer; font:inherit; font-size:.85rem; }
+  button.v.active { border-color:var(--accent); color:var(--accent); font-weight:600; background:#e2f0ef; }
+  #main { flex:1; display:flex; min-height:0; }
+  #cy { flex:1; min-width:0; }
+  #side { width:330px; border-left:1px solid var(--rule); background:var(--surface); padding: .8rem 1rem;
+          overflow:auto; font-size:.85rem; }
+  #side h3 { margin:.2rem 0 .5rem; font-size:.95rem; }
+  #side .field { font-family:Consolas,ui-monospace,monospace; font-size:.78rem; display:block; padding:.15rem 0; }
+  #side .type { color:var(--faint); }
+  #side p { color:var(--soft); }
+  #hud { position:fixed; left:.8rem; bottom:.8rem; background:var(--surface); border:1px solid var(--rule);
+         border-radius:6px; padding:.3rem .6rem; font-size:.75rem; color:var(--soft); }
+  .demo-note { background:#e2f0ef; border-radius:6px; padding:.5rem .7rem; margin:0 0 .8rem; color:var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <b>Spike A</b>
+  <button class="v active" data-view="duo-merged">Giving + Trips — merged edges (proposed)</button>
+  <button class="v" data-view="duo-raw">Giving + Trips — raw fans (current behavior)</button>
+  <button class="v" data-view="ring">Overview — edge-aware ring (proposed)</button>
+</header>
+<div id="main">
+  <div id="cy"></div>
+  <aside id="side">
+    <div class="demo-note" id="note"></div>
+    <div id="detail"><p>Click a merged edge to enumerate its relationship fields.
+      Click a node with a ⟳ mark to list its self-referencing fields.</p></div>
+  </aside>
+</div>
+<div id="hud"></div>
+
+<script>
+(async function () {
+  const G = await (await fetch("../../../site/src/explorer-graph.json")).json();
+  const T = getComputedStyle(document.documentElement);
+  const tok = n => T.getPropertyValue(n).trim();
+  const C = { ink:tok("--ink"), soft:tok("--soft"), faint:tok("--faint"), rule:tok("--rule"),
+              ground:tok("--ground"), surface:tok("--surface"), accent:tok("--accent"), warn:tok("--warn") };
+
+  /* ------------------------------------------------- indexes over the data */
+  const nodeById = new Map(G.nodes.map(n => [n.id, n]));
+  const domById  = new Map(G.domains.map(d => [d.id, d]));
+  const domConflicts = new Map(G.domains.map(d => {
+    const s = new Set();
+    d.entityIds.forEach(id => nodeById.get(id).conflictIds.forEach(c => s.add(c)));
+    return [d.id, s.size];
+  }));
+
+  // RC3: merge parallel edges — one group per ordered (from,to) pair; self-loops kept apart
+  const merged = new Map();       // "from>to" -> {from,to,fields:[{field,type}],anyMD}
+  const selfFields = new Map();   // id -> [{field,type}]
+  for (const e of G.edges) {
+    if (e.from === e.to) {
+      (selfFields.get(e.from) ?? selfFields.set(e.from, []).get(e.from)).push(e);
+      continue;
+    }
+    const k = e.from + ">" + e.to;
+    const g = merged.get(k) ?? { from: e.from, to: e.to, fields: [], anyMD: false };
+    g.fields.push(e); g.anyMD = g.anyMD || e.type === "MasterDetail";
+    merged.set(k, g);
+  }
+
+  const diameter = rc => rc === null || rc === 0 ? 16 : Math.max(16, Math.min(16 + 10 * Math.log10(rc + 1), 64));
+
+  /* -------------------------------------------------------- cytoscape init */
+  const cy = cytoscape({
+    container: document.getElementById("cy"),
+    minZoom: 0.1, maxZoom: 3, boxSelectionEnabled: false,
+    style: [
+      { selector: "node", style: {
+        "background-color": C.surface, "border-width": 1.5, "border-color": C.rule, shape: "ellipse",
+        label: "data(label)",
+        color: C.ink, "font-size": 12, "text-wrap": "wrap", "text-max-width": "110",
+        "text-valign": "bottom", "text-halign": "center", "text-margin-y": 5 } },
+      { selector: "node[w]", style: { width: "data(w)", height: "data(h)" } },
+      { selector: "node.dashedb", style: { "border-style": "dashed" } },
+      { selector: "node.conflicted", style: {
+        "outline-width": 2, "outline-color": C.warn, "outline-offset": 2 } },
+      { selector: "node.super", style: {
+        shape: "round-rectangle", "font-size": 13, "font-weight": 600,
+        "text-valign": "center", "text-margin-y": 0, "text-max-width": "170" } },
+      { selector: ":parent", style: {
+        shape: "round-rectangle", "background-color": C.ground, "border-width": 1,
+        "border-color": C.rule, "font-size": 11, color: C.soft, "font-weight": 600,
+        "text-valign": "top", "text-halign": "center", "text-margin-y": -6, padding: "20px" } },
+      { selector: "node.t2.hidelab", style: { "text-opacity": 0 } },
+      { selector: "edge", style: {
+        "curve-style": "bezier", "line-color": C.faint, width: 1, opacity: 0.55,
+        "target-arrow-shape": "triangle", "target-arrow-color": C.faint, "arrow-scale": 0.8,
+        "font-size": 10, color: C.soft, "text-rotation": "autorotate",
+        "text-background-color": C.ground, "text-background-opacity": 0.9, "text-background-padding": "2px",
+        "loop-direction": "-45deg", "loop-sweep": "40deg" } },
+      { selector: "edge.merged", style: { width: "data(w)", label: "data(elabel)", opacity: 0.7 } },
+      { selector: "edge.md", style: { opacity: 1 } },
+      { selector: "edge.agg", style: { width: "data(w)", label: "data(elabel)", opacity: 0.5,
+        "target-arrow-shape": "none", "line-cap": "round" } },
+      { selector: "edge.chord", style: { width: "data(w)", "curve-style": "straight",
+        "target-arrow-shape": "none", opacity: 0.45, label: "", "line-cap": "round" } },
+      { selector: "edge.chord.show", style: { label: "data(elabel)", opacity: 0.95,
+        "line-color": C.accent, "font-size": 13, color: C.ink } },
+      { selector: "edge.tether", style: {
+        "line-style": "dashed", "line-color": C.warn, width: 2.5, "target-arrow-shape": "none",
+        label: "data(elabel)", color: C.warn, opacity: 1, "font-size": 11 } },
+      { selector: "edge.hidelab", style: { "text-opacity": 0 } },
+      { selector: "edge:selected, edge.hl", style: { "line-color": C.accent, "target-arrow-color": C.accent, opacity: 1 } },
+      { selector: "node:selected", style: { "border-color": C.accent, "border-width": 2.5 } },
+    ],
+  });
+  const elk = new ELK();
+
+  /* ----------------------------------------- RC1: fit-derived label policy */
+  // The cutoff is derived from the zoom the layout ACTUALLY fits at, so labels
+  // are always on at fit; the rendered font size is floored in screen pixels.
+  let fitZoom = 1;
+  function applyLabelPolicy() {
+    const z = cy.zoom();
+    const fs  = Math.max(12, Math.min(7.5 / z, 18));   // ≥ ~7.5 rendered px
+    const efs = Math.max(10, Math.min(6.5 / z, 13));
+    cy.style()
+      .selector("node").style({ "font-size": fs })
+      .selector("node.super").style({ "font-size": fs + 1 })
+      .selector("edge").style({ "font-size": efs })
+      .update();
+    const tier2Cut = Math.min(0.5, fitZoom * 0.85);    // tier-2 labels survive at fit
+    cy.nodes(".t2").toggleClass("hidelab", z < tier2Cut);
+    cy.edges(".agg,.merged").toggleClass("hidelab", z < fitZoom * 0.8);
+    hud();
+  }
+  cy.on("zoom", applyLabelPolicy);
+  function hud() {
+    document.getElementById("hud").textContent =
+      `zoom ${cy.zoom().toFixed(3)} · fit ${fitZoom.toFixed(3)} · labels ON at fit (cutoff derived from fit)`;
+  }
+
+  /* ------------------------------------------------------------- helpers */
+  const detail = document.getElementById("detail");
+  const note = document.getElementById("note");
+
+  function entityLabel(n, mergedMode) {
+    const marks = [];
+    if (n.conflictIds.length) marks.push("⚠" + n.conflictIds.length);
+    if (mergedMode && selfFields.has(n.id)) marks.push("⟳" + selfFields.get(n.id).length);
+    return n.label + (marks.length ? "\n" + marks.join("  ") : "");
+  }
+  function entityDef(n, parent, mergedMode) {
+    const size = diameter(n.recordCount);
+    const tier1 = (n.recordCount ?? 0) >= 10000 || n.conflictIds.length > 0;
+    return { group: "nodes",
+      classes: ["ent", tier1 ? "t1" : "t2",
+                n.conflictIds.length ? "conflicted" : "",
+                (n.recordCount === null || n.recordCount === 0) ? "dashedb" : ""].join(" "),
+      data: { id: n.id, label: entityLabel(n, mergedMode), parent, w: size, h: size } };
+  }
+  function superDef(d) {
+    const conf = domConflicts.get(d.id);
+    return { group: "nodes", classes: "super",
+      data: { id: "dom:" + d.id, label: d.label + (conf ? "\n⚠ " + conf : ""),
+              w: Math.max(130, Math.min(d.label.length * 7.4, 200)), h: 54 } };
+  }
+  const mergedWidth = c => 1.2 + 1.7 * Math.log2(c + 1);   // 1 field ≈ 2.9px … 7 fields ≈ 6.3px
+
+  /* ---------------------------------- view 1+2: giving+trips (worst state) */
+  async function renderDuo(mergedMode) {
+    const expanded = new Set(["giving", "trips"]);
+    const eles = [];
+    const elkChildren = [];
+    const elkEdges = [];
+    const members = new Set();
+
+    for (const d of G.domains) {
+      if (expanded.has(d.id)) {
+        eles.push({ group: "nodes", classes: "container",
+          data: { id: "dom:" + d.id, label: d.label.toUpperCase() } });
+        const kids = [];
+        for (const id of d.entityIds) {
+          const n = nodeById.get(id);
+          members.add(id);
+          eles.push(entityDef(n, "dom:" + d.id, mergedMode));
+          const size = diameter(n.recordCount);
+          kids.push({ id, width: Math.max(size, Math.min(n.label.length * 6.5, 110)), height: size + 30 });
+        }
+        elkChildren.push({ id: "dom:" + d.id, children: kids,
+          layoutOptions: {
+            "elk.padding": "[top=46,left=24,bottom=24,right=24]",
+            "elk.aspectRatio": "1.9",                       // pack disconnected members as a grid, not a column
+            "elk.spacing.componentComponent": "22",
+          } });
+      } else {
+        const def = superDef(d);
+        eles.push(def);
+        elkChildren.push({ id: def.data.id, width: def.data.w, height: def.data.h });
+      }
+    }
+
+    let i = 0;
+    if (mergedMode) {
+      // RC3: one weighted ribbon per (from,to) pair, count label, click enumerates
+      const agg = new Map();
+      for (const g of merged.values()) {
+        const inA = members.has(g.from), inB = members.has(g.to);
+        if (inA && inB) {
+          const id = "m" + (i++);
+          eles.push({ group: "edges", classes: "merged" + (g.anyMD ? " md" : ""),
+            data: { id, source: g.from, target: g.to, w: mergedWidth(g.fields.length),
+                    elabel: g.fields.length > 1 ? "×" + g.fields.length : "", groupKey: g.from + ">" + g.to } });
+          elkEdges.push({ id, sources: [g.from], targets: [g.to] });
+        } else {
+          // RC4: external edges aggregate at CONTAINER level, not per member
+          const s = inA ? "dom:" + nodeById.get(g.from).domain : "dom:" + nodeById.get(g.from).domain;
+          const t = inB ? "dom:" + nodeById.get(g.to).domain   : "dom:" + nodeById.get(g.to).domain;
+          if (s === t) continue;
+          const k = s + ">" + t;
+          const a = agg.get(k) ?? { s, t, count: 0 };
+          a.count += g.fields.length; agg.set(k, a);
+        }
+      }
+      for (const [k, a] of agg) {
+        const id = "agg:" + k;
+        eles.push({ group: "edges", classes: "agg",
+          data: { id, source: a.s, target: a.t, w: Math.max(1.5, Math.min(1.5 + 4 * Math.log10(a.count + 1), 8)),
+                  elabel: a.count === 1 ? "1 link" : a.count + " links" } });
+        elkEdges.push({ id, sources: [a.s], targets: [a.t] });
+      }
+    } else {
+      // current live behavior: every parallel edge drawn, self-loops drawn,
+      // externals aggregated PER MEMBER
+      const agg = new Map();
+      for (const e of G.edges) {
+        const s = members.has(e.from) ? e.from : "dom:" + nodeById.get(e.from).domain;
+        const t = members.has(e.to)   ? e.to   : "dom:" + nodeById.get(e.to).domain;
+        if (members.has(e.from) && members.has(e.to)) {
+          const id = "e" + (i++);
+          eles.push({ group: "edges", classes: e.type === "MasterDetail" ? "md" : "",
+            data: { id, source: e.from, target: e.to } });
+          if (e.from !== e.to) elkEdges.push({ id, sources: [e.from], targets: [e.to] });
+        } else if (s !== t) {
+          const k = s + ">" + t;
+          const a = agg.get(k) ?? { s, t, count: 0 };
+          a.count++; agg.set(k, a);
+        }
+      }
+      for (const [k, a] of agg) {
+        const id = "agg:" + k;
+        eles.push({ group: "edges", classes: "agg",
+          data: { id, source: a.s, target: a.t, w: Math.max(1.5, Math.min(1.5 + 4 * Math.log10(a.count + 1), 8)),
+                  elabel: a.count === 1 ? "1 link" : a.count + " links" } });
+        elkEdges.push({ id, sources: [a.s], targets: [a.t] });
+      }
+    }
+
+    // RC4: dupe tethers are PASSED TO ELK so the pair lands adjacent (short tether, no X)
+    for (const c of G.conflicts) {
+      if (c.kind !== "dupe-pair") continue;
+      const [a, b] = c.entityIds;
+      if (!members.has(a) || !members.has(b)) continue;
+      const id = "tether:" + c.id;
+      eles.push({ group: "edges", classes: "tether",
+        data: { id, source: a, target: b, elabel: "⚠ duplicate pair" } });
+      elkEdges.push({ id, sources: [a], targets: [b] });
+    }
+
+    const root = {
+      id: "root",
+      layoutOptions: {
+        "elk.algorithm": "layered", "elk.direction": "RIGHT",
+        "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+        "elk.spacing.nodeNode": mergedMode ? "26" : "34",
+        "elk.layered.spacing.nodeNodeBetweenLayers": mergedMode ? "48" : "64",
+        "elk.spacing.componentComponent": "44",
+        "elk.layered.crossingMinimization.strategy": "LAYER_SWEEP",
+      },
+      children: elkChildren, edges: elkEdges,
+    };
+    let laid;
+    try { laid = await elk.layout(root); }
+    catch (err) {
+      // container-incident edges can upset some elk versions — retry without them
+      console.warn("elk rejected container-incident edges; falling back:", err && err.message);
+      root.edges = elkEdges.filter(e => !e.sources[0].startsWith("dom:") && !e.targets[0].startsWith("dom:"));
+      laid = await elk.layout(root);
+    }
+    const pos = {};
+    (function walk(node, ox, oy) {
+      for (const c of node.children ?? []) {
+        const x = ox + (c.x ?? 0), y = oy + (c.y ?? 0);
+        if (c.children && c.children.length) walk(c, x, y);
+        else pos[c.id] = { x: x + (c.width ?? 0) / 2, y: y + (c.height ?? 0) / 2 };
+      }
+    })(laid, 0, 0);
+
+    // "Parking lane": members with no on-canvas edges (their relationships are
+    // all aggregated at the container boundary) get grid-packed under the
+    // connected block instead of ELK's tall singleton column.
+    if (mergedMode) {
+      const touched = new Set();
+      for (const e of eles) if (e.group === "edges") { touched.add(e.data.source); touched.add(e.data.target); }
+      for (const domId of expanded) {
+        const d = domById.get(domId);
+        const conn = d.entityIds.filter(id => touched.has(id));
+        const iso  = d.entityIds.filter(id => !touched.has(id));
+        if (!iso.length || !conn.length) continue;
+        let minX = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const id of conn) { const p = pos[id]; if (!p) continue;
+          minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
+        const cols = Math.max(2, Math.ceil(Math.sqrt(iso.length * 1.3)));
+        iso.forEach((id, k) => {
+          pos[id] = { x: minX + (k % cols) * 165, y: maxY + 85 + Math.floor(k / cols) * 68 };
+        });
+      }
+    }
+
+    cy.elements().remove();
+    cy.add(eles);
+    cy.nodes().forEach(n => { if (!n.isParent() && pos[n.id()]) n.position(pos[n.id()]); });
+    cy.fit(undefined, 30);
+    fitZoom = cy.zoom();
+    applyLabelPolicy();
+
+    note.innerHTML = mergedMode
+      ? `<b>Proposed.</b> The 10 parallel-edge fans on this screen are now single
+         weighted ribbons with <b>×n</b> counts (Opportunity→Campaign = ×7); self-loops
+         are <b>⟳n</b> marks on the node; external edges aggregate at the <b>container</b>
+         boundary instead of spraying per member; the Trip Fundings duplicate pair is
+         laid out <b>adjacent</b> because the tether is passed to ELK; label visibility
+         is derived from the <b>actual fit zoom</b> (${fitZoom.toFixed(2)}) so nothing
+         renders anonymous.`
+      : `<b>Current behavior</b>, reproduced for comparison: every parallel lookup is a
+         separate strand, self-loops render in the same corridor, per-member ribbons
+         spray to the super-nodes, and at the live site's 0.5 label cutoff this state
+         (measured fit 0.313) rendered <b>zero</b> names. Labels here are kept on so the
+         geometry itself is comparable.`;
+  }
+
+  /* --------------------------- view 3: overview as an edge-aware chord ring */
+  function renderRing() {
+    // undirected inter-domain weights
+    const und = new Map();
+    for (const g of merged.values()) {
+      const a = nodeById.get(g.from).domain, b = nodeById.get(g.to).domain;
+      if (a === b) continue;
+      const k = [a, b].sort().join("~");
+      und.set(k, (und.get(k) ?? 0) + g.fields.length);
+    }
+    // RC2: the layout SEES the edges — brute-force the circular order that
+    // minimizes total weighted arc distance (8 nodes → 5040 permutations)
+    const ids = G.domains.map(d => d.id);
+    const pairs = [...und.entries()].map(([k, w]) => { const [a, b] = k.split("~"); return { a, b, w }; });
+    function cost(order) {
+      const idx = new Map(order.map((d, i) => [d, i]));
+      let c = 0;
+      for (const p of pairs) {
+        const d = Math.abs(idx.get(p.a) - idx.get(p.b));
+        c += p.w * Math.min(d, order.length - d);
+      }
+      return c;
+    }
+    let best = ids.slice(), bestCost = cost(best);
+    const rest = ids.slice(1);
+    (function perm(arr, k) {
+      if (k === arr.length) {
+        const order = [ids[0], ...arr];
+        const c = cost(order);
+        if (c < bestCost) { bestCost = c; best = order.slice(); }
+        return;
+      }
+      for (let i = k; i < arr.length; i++) {
+        [arr[k], arr[i]] = [arr[i], arr[k]];
+        perm(arr, k + 1);
+        [arr[k], arr[i]] = [arr[i], arr[k]];
+      }
+    })(rest, 0);
+
+    const eles = [];
+    const R = 300;
+    best.forEach((domId, i) => {
+      const d = domById.get(domId);
+      const a = (i / best.length) * 2 * Math.PI - Math.PI / 2;
+      const def = superDef(d);
+      def.position = { x: Math.cos(a) * R * 1.35, y: Math.sin(a) * R };
+      eles.push(def);
+    });
+    for (const p of pairs) {
+      eles.push({ group: "edges", classes: "chord",
+        data: { id: "ch:" + p.a + p.b, source: "dom:" + p.a, target: "dom:" + p.b,
+                w: Math.max(1.5, Math.min(1.5 + 4.2 * Math.log10(p.w + 1), 9)),
+                elabel: p.w + " links" } });
+    }
+    cy.elements().remove();
+    cy.add(eles);
+    cy.fit(undefined, 50);
+    fitZoom = cy.zoom();
+    applyLabelPolicy();
+
+    note.innerHTML = `<b>Proposed overview.</b> Nodes sit on a ring in the order that
+      minimizes weighted arc distance (heavily linked domains are neighbors), so
+      <b>no ribbon can ever pass under a node</b> — the braid is structurally impossible.
+      Ribbon width = link volume; hover a ribbon for its count; ⚠ badges are part of the
+      node label, so the layout reserves room for them (no DOM collisions).`;
+    detail.innerHTML = `<p>Hover a ribbon to see its link count; click it to list the
+      heaviest object-to-object relationships inside it.</p>`;
+  }
+
+  /* --------------------------------------------------------- interactions */
+  cy.on("mouseover", "edge.chord", evt => evt.target.addClass("show"));
+  cy.on("mouseout", "edge.chord", evt => evt.target.removeClass("show"));
+
+  cy.on("tap", "edge.merged", evt => {
+    const g = merged.get(evt.target.data("groupKey"));
+    const from = nodeById.get(g.from), to = nodeById.get(g.to);
+    detail.innerHTML = `<h3>${from.label} → ${to.label}</h3>
+      <p>${g.fields.length} relationship field${g.fields.length > 1 ? "s" : ""} — one ribbon, enumerated on click:</p>
+      ${g.fields.map(f => `<span class="field">${from.apiName}.${f.field}
+        <span class="type">(${f.type === "MasterDetail" ? "Master-Detail" : "Lookup"})</span></span>`).join("")}`;
+  });
+  cy.on("tap", "node.ent", evt => {
+    const n = nodeById.get(evt.target.id());
+    const selfs = selfFields.get(n.id) ?? [];
+    detail.innerHTML = `<h3>${n.label}</h3>
+      <p>${n.recordCount === null ? "no live count" : n.recordCount.toLocaleString() + " records"}
+         · ${n.conflictIds.length} conflict(s)</p>
+      ${selfs.length ? `<p>⟳ ${selfs.length} self-referencing field(s):</p>
+        ${selfs.map(f => `<span class="field">${n.apiName}.${f.field}
+          <span class="type">(${f.type})</span></span>`).join("")}` : ""}`;
+  });
+  cy.on("tap", "edge.chord", evt => {
+    const [sd, td] = [evt.target.source().id().slice(4), evt.target.target().id().slice(4)];
+    const rows = [...merged.values()]
+      .filter(g => {
+        const a = nodeById.get(g.from).domain, b = nodeById.get(g.to).domain;
+        return (a === sd && b === td) || (a === td && b === sd);
+      })
+      .sort((a, b) => b.fields.length - a.fields.length).slice(0, 12);
+    detail.innerHTML = `<h3>${domById.get(sd).label} ↔ ${domById.get(td).label}</h3>
+      <p>${evt.target.data("elabel")}. Heaviest object pairs:</p>
+      ${rows.map(g => `<span class="field">${nodeById.get(g.from).label} → ${nodeById.get(g.to).label}
+        <span class="type">×${g.fields.length}</span></span>`).join("")}`;
+  });
+
+  /* ------------------------------------------------------------- routing */
+  const views = {
+    "duo-merged": () => renderDuo(true),
+    "duo-raw": () => renderDuo(false),
+    "ring": () => renderRing(),
+  };
+  document.querySelectorAll("button.v").forEach(b => b.addEventListener("click", async () => {
+    document.querySelectorAll("button.v").forEach(x => x.classList.toggle("active", x === b));
+    await views[b.dataset.view]();
+  }));
+
+  await renderDuo(true);
+  window.cy = cy;               // exposed so reviewers can measure (same method as the eval)
+  window.__spikeReady = true;   // hook for headless screenshots
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+ "cards": [
+  {
+   "id": "CON-015",
+   "type": "concept",
+   "title": "Trip — the largest never-examined domain",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Philanthropy"],
+   "summary": "Automated term discovery found 'trip' spanning 198 fields across 10 objects — a bigger field footprint than 'donor' — yet trips were never in the seeded conflict scan, never in the decision groups, and have no owning team among the six. This card establishes the vocabulary and forces the ownership question.",
+   "evidence": [
+    { "claim": "198 fields / 10 objects carry 'trip': Trip__c, Trip_Team_Members__c (148 fields), Trip_Fundings__c, Trip_Member_Documents__c, Trip_Project_Sponsorship__c, Trip_Survey__c and more", "src": "evidence/term-discovery.json + evidence/collisions.json (terms.trip)" },
+    { "claim": "Trips repeatedly surfaced as an ownership gap: FLD-001 (Trip_Fundingd__c) and FLD-002 (trip logistics objects) both carry facilitator flags for having no owning team", "src": "cards FLD-001, FLD-002" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Define the trip entity family (Trip, Trip Team Member, Trip Funding, Trip Sponsorship) with one-line definitions each, and name an owning team — or explicitly add a seventh team to the roster.", "ref": "n/a" }
+   ],
+   "proposal": "FACILITATOR DECISION FIRST: who owns trips? The vocabulary ruling follows ownership. Invited teams here are the best available guess; correcting the roster is part of this card's outcome.",
+   "rulings": []
+  },
+  {
+   "id": "CON-016",
+   "type": "concept",
+   "title": "Project vs Program — two words, six objects",
+   "status": "open",
+   "invitedTeams": ["Programs", "Grants"],
+   "summary": "'Project' spans Project__c, Project_Activity_Association__c and Trip_Project_Sponsorship__c (113 fields); 'Program' spans Program__c, Grant_Program__c and Program_Activity__c (40 fields, with Program_Activity__c holding 60,590 live records). Whether a project is part of a program, the same thing, or a different dimension entirely is written down nowhere.",
+   "evidence": [
+    { "claim": "project: 113 fields / 3 objects; program: 40 fields / 3 objects — both discovered by automated term scan, neither in the original seeds", "src": "evidence/collisions.json (terms.project, terms.program)" },
+    { "claim": "Program_Activity__c holds 60,590 records live (2026-08-26); Project__c carries 12 inbound relationships and 120 fields", "src": "evidence/org-usage.json + evidence/entities.json" },
+    { "claim": "IATI reserves 'activity' for the whole-programme unit — CON-009's qualification rule interacts with whatever this card decides", "src": "card CON-009" }
+   ],
+   "candidates": [
+    { "source": "IATI", "definition": "IATI's hierarchy offers prior art: activity (programme) > sub-activities; map Program__c to the reporting unit funders see and Project__c to the delivery unit.", "ref": "https://iatistandard.org/" },
+    { "source": "MS-CDM", "definition": "MS-CDM's deliveryframework / programitem vocabulary as the naming target for the program side (consistent with CON-011).", "ref": "https://microsoft.github.io/Nonprofits/" }
+   ],
+   "proposal": "Programs rules on the containment question (is a Project inside a Program?); the vocabulary mapping follows. This must land before the mWater migration models field delivery.",
+   "rulings": []
+  },
+  {
+   "id": "CON-017",
+   "type": "concept",
+   "title": "Member — three memberships, one word",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Marketing"],
+   "summary": "'Member' means a campaign member (CampaignMember, 197,446 records), a trip team member (Trip_Team_Members__c, 148 fields), and a household member (NPSP rollup language) — three unrelated membership relations sharing one word across 80 fields.",
+   "evidence": [
+    { "claim": "member: 80 fields / 3 objects (CampaignMember, Trip_Team_Members__c, Trip_Member_Documents__c), plus household-member rollup fields on Account", "src": "evidence/collisions.json (terms.member) + evidence/term-discovery.json" },
+    { "claim": "CampaignMember holds 197,446 records live — the third-largest object in the org", "src": "evidence/org-usage.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Reserve bare 'Member' for CampaignMember (the platform's word, mirroring CON-009's rule for Activity); trip and household senses are always compound-named: 'trip team member', 'household member'.", "ref": "card CON-009 (the reservation pattern)" }
+   ],
+   "proposal": "Ratify the reservation rule — zero migration cost, same pattern already accepted for Activity.",
+   "rulings": []
+  },
+  {
+   "id": "CON-018",
+   "type": "concept",
+   "title": "Source — attribution vocabulary with no owner",
+   "status": "open",
+   "invitedTeams": ["Marketing", "Finance", "Philanthropy"],
+   "summary": "61 fields carry 'source' (AccountSource, lead sources, gift source channels) — the vocabulary of WHERE money and people came from. Attribution already has one ratified machine (the revenue dataflow's precedence, MET-002) but no agreed word-level definitions: source vs channel vs segment vs department is folklore.",
+   "evidence": [
+    { "claim": "source: 61 fields discovered by automated term scan (guarded against 'resource' false positives); never in the original seeds", "src": "evidence/term-discovery.json" },
+    { "claim": "The revenue dataflow forces grants to Segment/Source/Department = 'Grants' — source semantics are already being decided by pipeline code (MET-002)", "src": "pbi-dashboards-production: dataflows/README.md + card MET-002" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Define the attribution ladder once: Source (first-touch origin), Channel (medium), Segment (reporting rollup), Department (org unit credited) — each with its implementing field(s) named.", "ref": "n/a" }
+   ],
+   "proposal": "Marketing and Finance jointly ratify the four-term ladder; MET-002's dataflow rules then reference these definitions instead of embedding their own.",
+   "rulings": []
+  },
+  {
+   "id": "MET-006",
+   "type": "metric",
+   "title": "Soft credit — 37 automations, no single home",
+   "status": "open",
+   "invitedTeams": ["Finance", "Philanthropy", "Donor Services"],
+   "summary": "The logic scan found soft-credit math encoded in 37 artifacts — 32 formula fields (28 on Account alone), 2 flows, 2 flexipages, 1 Apex class. Soft credit is the attribution mechanism the whole revenue pipeline leans on (MET-002's precedence rules), and its arithmetic is scattered with nothing keeping the copies consistent.",
+   "evidence": [
+    { "claim": "37 artifacts encode soft-credit logic: 32 formulas (28 on Account, 4 on Contact), 2 flows, 2 flexipages, 1 Apex class", "src": "evidence/logic-scan.json (soft-credit)" },
+    { "claim": "OpportunityContactRole — the object soft credits ride on — is the largest object in the org at 529,100 rows, and the revenue dataflow's known-defect list includes 'ASC pulls all npsp__Role__c'", "src": "evidence/org-usage.json + pbi-dashboards-production: dataflows/README.md" }
+   ],
+   "candidates": [
+    { "source": "FEP", "definition": "FEP's separation of donor-count vs dollar attribution applies here: define soft-credit amount and soft-credit count once, name the single system-of-record rollup for each, and have every other artifact read rather than recompute.", "ref": "https://afpglobal.org/fepresources" }
+   ],
+   "proposal": "Finance ratifies the single soft-credit definition; the 28 Account formulas become the consolidation backlog (implementation follow-on, not this ruling). Pairs with MET-002 — the same attribution machine seen from the field side.",
+   "rulings": []
+  }
+ ]
+}

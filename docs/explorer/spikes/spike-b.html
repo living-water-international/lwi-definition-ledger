@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spike B — ego + matrix, no canvas</title>
+<style>
+  /* Tokens mirror the site's palette contract (light/dark). Self-contained. */
+  :root {
+    --ink:#1e2a2f; --soft:#5a6b71; --faint:#8a999e; --rule:#d8dfe1;
+    --ground:#f5f7f7; --surface:#ffffff; --accent:#2a6f77; --accent-soft:#e3eef0;
+    --warn:#9d4036; --warn-soft:#f6e8e6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink:#e4e9ea; --soft:#9fb0b5; --faint:#6f8085; --rule:#39464b;
+      --ground:#161d20; --surface:#1f282c; --accent:#7fc0c8; --accent-soft:#22383c;
+      --warn:#de8b80; --warn-soft:#3a2523;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--ink);
+         font:14px/1.45 system-ui, "Segoe UI", sans-serif; }
+  a { color: var(--accent); }
+  header.bar { display:flex; gap:1rem; align-items:baseline; flex-wrap:wrap;
+    padding:.7rem 1.2rem; background:var(--surface); border-bottom:1px solid var(--rule);
+    position:sticky; top:0; z-index:5; }
+  header.bar h1 { font-size:1rem; margin:0; }
+  header.bar .sub { color:var(--soft); font-size:.8rem; }
+  nav.views { margin-left:auto; display:flex; gap:.4rem; }
+  nav.views a { text-decoration:none; padding:.25rem .6rem; border:1px solid var(--rule);
+    border-radius:6px; color:var(--ink); font-size:.82rem; background:var(--ground); }
+  nav.views a.active { border-color:var(--accent); background:var(--accent-soft); }
+  main { padding:1rem 1.2rem 4rem; max-width:1400px; margin:0 auto; }
+  .crumb { font-size:.8rem; color:var(--soft); margin:.2rem 0 .8rem; }
+  .crumb b { color:var(--ink); }
+
+  /* chips */
+  .chip { display:inline-block; font-size:.72rem; border-radius:999px;
+    padding:.05rem .45rem; border:1px solid var(--rule); color:var(--soft);
+    vertical-align:middle; white-space:nowrap; }
+  .chip.warn { color:var(--warn); border-color:var(--warn); background:var(--warn-soft); }
+  .chip.card { color:var(--accent); border-color:var(--accent); background:var(--accent-soft);
+    cursor:help; }
+  .chip.n { background:var(--accent-soft); border-color:var(--accent); color:var(--accent);
+    font-weight:600; }
+  .chip.legacy { text-transform:uppercase; letter-spacing:.04em; font-size:.62rem; }
+  .chip.zero { border-style:dashed; }
+
+  /* ============================== EGO VIEW ============================== */
+  .ego { display:grid; grid-template-columns: 1fr 300px 1fr; gap:1.2rem; align-items:start; }
+  @media (max-width: 900px) { .ego { grid-template-columns: 1fr; } }
+  .ego h2 { font-size:.78rem; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--soft); margin:.2rem 0 .5rem; }
+  .ego .colnote { font-size:.75rem; color:var(--faint); margin:-.3rem 0 .6rem; }
+  .focus { background:var(--surface); border:1px solid var(--rule); border-radius:10px;
+    padding:1rem; position:sticky; top:3.4rem; }
+  @media (max-width:900px){ .focus { position:static; } }
+  .focus h2.name { all:unset; display:block; font-size:1.15rem; font-weight:700; }
+  .focus .api { font-family:ui-monospace, Consolas, monospace; font-size:.75rem;
+    color:var(--faint); margin:.1rem 0 .5rem; }
+  .focus .stats { display:flex; gap:1rem; margin:.6rem 0; }
+  .focus .stats div b { display:block; font-size:1rem; }
+  .focus .stats div span { font-size:.68rem; color:var(--soft); text-transform:uppercase; }
+  .focus .selfloop { font-size:.8rem; color:var(--soft); border-top:1px dashed var(--rule);
+    padding-top:.5rem; margin-top:.5rem; }
+  .focus .confs { border-top:1px solid var(--rule); margin-top:.6rem; padding-top:.6rem; }
+  .focus .confs .c { font-size:.8rem; margin:.35rem 0; }
+  .domgrp { margin-bottom:.9rem; }
+  .domgrp h3 { font-size:.7rem; color:var(--faint); text-transform:uppercase;
+    letter-spacing:.05em; margin:.1rem 0 .25rem; font-weight:600; }
+  .pill { display:flex; gap:.45rem; align-items:center; width:100%; text-align:left;
+    background:var(--surface); border:1px solid var(--rule); border-radius:8px;
+    padding:.32rem .6rem; margin:.22rem 0; cursor:pointer; color:var(--ink);
+    font:inherit; font-size:.85rem; }
+  .pill:hover { border-color:var(--accent); }
+  .pill .lbl { font-weight:600; }
+  .pill .rc { color:var(--faint); font-size:.72rem; margin-left:auto; }
+  .pill .dir { color:var(--faint); }
+  .pill.md { border-left:3px solid var(--accent); }
+  .pill.conf .lbl { text-decoration:underline dotted var(--warn); text-underline-offset:3px; }
+  .fields { margin:.05rem 0 .4rem 1rem; padding:0 0 0 .6rem; border-left:2px solid var(--rule);
+    font-size:.76rem; color:var(--soft); list-style:none; }
+  .fields li { font-family:ui-monospace, Consolas, monospace; padding:.06rem 0; }
+  .fields .t { color:var(--faint); font-family:inherit; }
+  .fields .t.md { color:var(--accent); font-weight:600; }
+
+  /* ============================= MATRIX VIEW ============================ */
+  .mwrap { overflow:auto; border:1px solid var(--rule); border-radius:10px;
+    background:var(--surface); max-height:75vh; }
+  table.matrix { border-collapse:separate; border-spacing:0; font-size:.72rem; }
+  table.matrix th, table.matrix td { border-bottom:1px solid var(--rule);
+    border-right:1px solid var(--rule); padding:0; }
+  table.matrix thead th { position:sticky; top:0; background:var(--surface); z-index:3;
+    height:132px; vertical-align:bottom; width:26px; min-width:26px; max-width:26px; }
+  table.matrix thead th.rowhead, table.matrix tbody th { position:sticky; left:0;
+    background:var(--surface); z-index:2; text-align:right; padding:.18rem .5rem;
+    white-space:nowrap; font-weight:500; min-width:190px; }
+  table.matrix thead th.rowhead { z-index:4; }
+  table.matrix thead th .rot { writing-mode:vertical-rl; transform:rotate(180deg);
+    font-weight:500; padding:.3rem .1rem; max-height:126px; overflow:hidden;
+    white-space:nowrap; text-overflow:ellipsis; display:inline-block; color:var(--soft); }
+  table.matrix thead th.ext { background:var(--ground); }
+  table.matrix thead th.ext .rot { font-weight:700; color:var(--ink); }
+  table.matrix td { width:26px; height:24px; text-align:center; color:var(--soft); }
+  table.matrix td button { all:unset; display:block; width:100%; height:24px;
+    text-align:center; cursor:pointer; }
+  table.matrix td.hit { background:var(--accent-soft); color:var(--accent); font-weight:700; }
+  table.matrix td.hit.mdcell { box-shadow: inset 0 0 0 2px var(--accent); }
+  table.matrix td.diag { background:var(--ground); }
+  table.matrix td.diag.hit { background:var(--warn-soft); color:var(--warn);
+    box-shadow:inset 0 0 0 2px var(--warn); }
+  table.matrix td.ext { background:var(--ground); }
+  table.matrix td.ext.hit { background:var(--accent-soft); font-weight:600; }
+  table.matrix td:hover, table.matrix td.hit:hover { outline:2px solid var(--accent);
+    outline-offset:-2px; }
+  table.matrix tbody th .chip { margin-left:.3rem; }
+  table.matrix tbody tr.confrow th { box-shadow: inset 3px 0 0 var(--warn); }
+  .mlegend { font-size:.76rem; color:var(--soft); margin:.6rem 0; display:flex;
+    gap:1.2rem; flex-wrap:wrap; }
+  .mlegend .k { display:inline-block; width:1.1rem; height:1rem; vertical-align:-3px;
+    border:1px solid var(--rule); margin-right:.3rem; }
+  .mlegend .k.lk { background:var(--accent-soft); }
+  .mlegend .k.md { background:var(--accent-soft); box-shadow:inset 0 0 0 2px var(--accent); }
+  .mlegend .k.sf { background:var(--warn-soft); box-shadow:inset 0 0 0 2px var(--warn); }
+  .mlegend .k.ex { background:var(--ground); }
+  .cellinfo { border:1px solid var(--accent); border-radius:10px; background:var(--surface);
+    padding: .7rem 1rem; margin:.8rem 0; }
+  .cellinfo h3 { margin:.1rem 0 .4rem; font-size:.9rem; }
+  .cellinfo .fields { border-color:var(--accent); }
+  .empty { color:var(--faint); font-style:italic; }
+  .loading { padding:3rem; color:var(--soft); text-align:center; }
+  .err { padding:2rem; color:var(--warn); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Spike B</h1>
+  <span class="sub">no auto-layout, no canvas — deterministic HTML ego + matrix on the real 119/376 graph</span>
+  <nav class="views" id="views"></nav>
+</header>
+<main id="main"><div class="loading">Fetching ../../../site/src/explorer-graph.json …</div></main>
+
+<script>
+(async function () {
+  const main = document.getElementById("main");
+  const viewsNav = document.getElementById("views");
+  let G;
+  try {
+    const r = await fetch("../../../site/src/explorer-graph.json");
+    if (!r.ok) throw new Error(r.status);
+    G = await r.json();
+  } catch (e) {
+    main.innerHTML = '<div class="err">Could not fetch site/src/explorer-graph.json — serve the REPO ROOT ' +
+      '(see PLAN-B-rethink.md: <code>npx vite serve .. --port 5199</code> from site/).<br>' + e + "</div>";
+    return;
+  }
+
+  /* ---------- indexes ---------- */
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const fmt = n => n.toLocaleString("en-US");
+  const nodeById = new Map(G.nodes.map(n => [n.id, n]));
+  const domById  = new Map(G.domains.map(d => [d.id, d]));
+  const confById = new Map(G.conflicts.map(c => [c.id, c]));
+  // parallel-edge groups keyed by from>to (order matters: from = child)
+  const groups = new Map();
+  for (const e of G.edges) {
+    const k = e.from + ">" + e.to;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(e);
+  }
+  const domShort = { people:"People & Orgs", giving:"Fundraising", pipeline:"Grants Pipeline",
+    programs:"Programs", places:"Geography", trips:"Trips & Events", digital:"myWater",
+    internal:"Internal Ops" };
+  const shortDom = id => domShort[id] || domById.get(id).label;
+  const isLegacy = n => n.conflictIds.some(cid => {
+    const c = confById.get(cid); return c.kind === "dupe-pair" && c.entityIds[0] === n.id;
+  });
+  const cardChip = c => c.cardId
+    ? '<span class="chip card" title="deep-links to index.html#' + esc(c.cardId) + ' on the live site">' + esc(c.cardId) + "</span>"
+    : '<span class="chip">uncarded</span>';
+
+  /* ---------- router ---------- */
+  function parse() {
+    const m1 = /^#\/ego\/(.+)$/.exec(location.hash);
+    if (m1 && nodeById.has(decodeURIComponent(m1[1]))) return { kind:"ego", id: decodeURIComponent(m1[1]) };
+    const m2 = /^#\/matrix\/(.+)$/.exec(location.hash);
+    if (m2 && domById.has(m2[1])) return { kind:"matrix", id: m2[1] };
+    return { kind:"ego", id:"Account" };
+  }
+  function nav() {
+    const v = parse();
+    viewsNav.innerHTML =
+      '<a href="#/ego/Account"    class="' + (v.kind==="ego" ? "active":"") + '">Ego view</a>' +
+      '<a href="#/matrix/giving"  class="' + (v.kind==="matrix" ? "active":"") + '">Domain matrix</a>';
+    if (v.kind === "ego") renderEgo(v.id); else renderMatrix(v.id);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", nav);
+
+  /* ================================ EGO ================================ */
+  function pillGroup(otherId, edges, dir) {
+    // edges: the parallel group between focus and otherId (fields live on `from`)
+    const o = nodeById.get(otherId);
+    const anyMD = edges.some(e => e.type === "MasterDetail");
+    const n = edges.length;
+    const rc = o.recordCount === null ? "no count" : fmt(o.recordCount) + " rec";
+    const conf = o.conflictIds.length
+      ? ' <span class="chip warn">&#9888; ' + o.conflictIds.length + "</span>" : "";
+    const legacy = isLegacy(o) ? ' <span class="chip warn legacy">legacy</span>' : "";
+    const zero = o.recordCount === 0 ? ' <span class="chip zero">0 records</span>' : "";
+    const arrow = dir === "out" ? '<span class="dir">&#8594;</span>' : '<span class="dir">&#8592;</span>';
+    const fields = edges.map(e =>
+      "<li>" + esc(e.from === otherId ? o.apiName : nodeById.get(e.from).apiName) + "." + esc(e.field) +
+      ' <span class="t' + (e.type==="MasterDetail" ? " md" : "") + '">(' +
+      (e.type==="MasterDetail" ? "Master-Detail" : "Lookup") + ")</span></li>").join("");
+    return '<button class="pill' + (anyMD ? " md":"") + (o.conflictIds.length ? " conf":"") +
+      '" data-ego="' + esc(otherId) + '" data-flds="1" title="click: re-center; the field list is below the pill">' +
+      arrow + ' <span class="lbl">' + esc(o.label) + "</span>" +
+      (n > 1 ? ' <span class="chip n">&times;' + n + "</span>" : "") +
+      conf + legacy + zero + '<span class="rc">' + rc + "</span></button>" +
+      '<ul class="fields" ' + (n > 1 ? "" : "hidden") + ">" + fields + "</ul>";
+  }
+
+  function renderEgo(id) {
+    const f = nodeById.get(id);
+    const selfEdges = groups.get(id + ">" + id) || [];
+    // inbound: neighbor -> focus (neighbor carries the field); outbound: focus -> neighbor
+    const inb = new Map(), outb = new Map();
+    for (const [k, edges] of groups) {
+      const [from, to] = k.split(">");
+      if (from === id && to !== id) outb.set(to, edges);
+      if (to === id && from !== id) inb.set(from, edges);
+    }
+    const byDomain = m => {
+      const g = new Map();
+      for (const [oid, edges] of m) {
+        const d = nodeById.get(oid).domain;
+        if (!g.has(d)) g.set(d, []);
+        g.get(d).push([oid, edges]);
+      }
+      // sort domains by member count desc; members by parallel count then records
+      return [...g.entries()].sort((a,b) => b[1].length - a[1].length).map(([d, arr]) => [d,
+        arr.sort((a,b) => (b[1].length - a[1].length) ||
+          ((b[1] && nodeById.get(b[0]).recordCount || 0) - (nodeById.get(a[0]).recordCount || 0)))]);
+    };
+    const col = (m, dir, title, note) => {
+      const doms = byDomain(m);
+      const total = [...m.values()].reduce((s, e) => s + e.length, 0);
+      return "<section><h2>" + title + " — " + m.size + " objects, " + total + " fields</h2>" +
+        '<p class="colnote">' + note + "</p>" +
+        (m.size ? doms.map(([d, arr]) =>
+          '<div class="domgrp"><h3>' + esc(shortDom(d)) + " (" + arr.length + ")</h3>" +
+          arr.map(([oid, edges]) => pillGroup(oid, edges, dir)).join("") + "</div>").join("")
+         : '<p class="empty">none</p>') + "</section>";
+    };
+    const confs = f.conflictIds.map(cid => confById.get(cid));
+    main.innerHTML =
+      '<p class="crumb">Model &rsaquo; ' + esc(domById.get(f.domain).label) +
+        " &rsaquo; <b>" + esc(f.label) + "</b> &mdash; ego view: the hub IS the view. " +
+        "Every neighbor shown (no cap), parallel lookups collapsed to one pill with &times;n.</p>" +
+      '<div class="ego">' +
+      col(inb, "in", "Referenced by", "these objects carry a field pointing at " + esc(f.label)) +
+      '<div class="focus">' +
+        '<h2 class="name">' + esc(f.label) + "</h2>" +
+        '<div class="api">' + esc(f.apiName) + "</div>" +
+        '<span class="chip">' + esc(domById.get(f.domain).label) + "</span>" +
+        '<div class="stats">' +
+          "<div><b>" + (f.recordCount === null ? "&mdash;" : fmt(f.recordCount)) + "</b><span>records</span></div>" +
+          "<div><b>" + fmt(f.fieldCount) + "</b><span>fields</span></div>" +
+          "<div><b>" + fmt(f.inboundRefs) + "</b><span>referenced by</span></div>" +
+        "</div>" +
+        (selfEdges.length ? '<div class="selfloop">&#8635; references itself &times;' + selfEdges.length +
+          ':<ul class="fields">' + selfEdges.map(e => "<li>" + esc(e.field) +
+          ' <span class="t' + (e.type==="MasterDetail"?" md":"") + '">(' + e.type + ")</span></li>").join("") +
+          "</ul></div>" : "") +
+        (confs.length ? '<div class="confs"><h2>&#9888; ' + confs.length + " conflicts</h2>" +
+          confs.map(c => '<div class="c">' + esc(c.title) + " " + cardChip(c) + "</div>").join("") + "</div>" : "") +
+      "</div>" +
+      col(outb, "out", "Points at", esc(f.label) + " carries a field pointing at these objects") +
+      "</div>";
+    main.querySelectorAll("[data-ego]").forEach(b => b.addEventListener("click", () => {
+      location.hash = "#/ego/" + encodeURIComponent(b.dataset.ego);
+    }));
+  }
+
+  /* =============================== MATRIX ============================== */
+  let cellSel = null; // {row, col} col may be node id or "ext:"+domId
+  function renderMatrix(domId) {
+    const d = domById.get(domId);
+    const members = d.entityIds.slice()
+      .sort((a,b) => (nodeById.get(b).recordCount||0) - (nodeById.get(a).recordCount||0));
+    const mset = new Set(members);
+    const extDoms = G.domains.filter(x => x.id !== domId).map(x => x.id);
+    // ext links per (member, extDomain): both directions, list of edges
+    const ext = new Map();
+    for (const e of G.edges) {
+      const a = mset.has(e.from), b = mset.has(e.to);
+      if (a === b) continue;
+      const member = a ? e.from : e.to;
+      const other  = nodeById.get(a ? e.to : e.from).domain;
+      const k = member + "|" + other;
+      if (!ext.has(k)) ext.set(k, []);
+      ext.get(k).push(e);
+    }
+    const th = (label, cls) => '<th class="' + (cls||"") + '" title="' + esc(label) +
+      '"><span class="rot">' + esc(label) + "</span></th>";
+    let html = '<p class="crumb">Model &rsaquo; <b>' + esc(d.label) + "</b> &mdash; relationship matrix. " +
+      "Rows are children (the object carrying the field); columns are parents. " +
+      "Diagonal = self-references. The last " + extDoms.length +
+      " columns aggregate this domain&rsquo;s links to each other domain (both directions) &mdash; " +
+      "in this domain that is where most of the story lives. Click any cell to list its fields.</p>";
+    html += '<div class="mlegend">' +
+      '<span><span class="k lk"></span>lookup(s)</span>' +
+      '<span><span class="k md"></span>contains a Master-Detail</span>' +
+      '<span><span class="k sf"></span>self-reference (diagonal)</span>' +
+      '<span><span class="k ex"></span>cross-domain (aggregated)</span>' +
+      '<span>&#9888; n on a row = conflicts; red row edge = contested object</span></div>';
+    html += '<div class="mwrap"><table class="matrix"><thead><tr><th class="rowhead">child &#8595; \\ parent &#8594;</th>';
+    for (const m of members) html += th(nodeById.get(m).label, "");
+    for (const x of extDoms) html += th("⇄ " + shortDom(x), "ext");
+    html += "</tr></thead><tbody>";
+    for (const r of members) {
+      const rn = nodeById.get(r);
+      const conf = rn.conflictIds.length;
+      html += '<tr class="' + (conf ? "confrow" : "") + '"><th>' + esc(rn.label) +
+        (rn.recordCount === 0 ? ' <span class="chip zero">0</span>' : "") +
+        (conf ? ' <span class="chip warn">&#9888; ' + conf + "</span>" : "") + "</th>";
+      for (const c of members) {
+        const g = groups.get(r + ">" + c) || [];
+        const diag = r === c;
+        const md = g.some(e => e.type === "MasterDetail");
+        const cls = (diag ? "diag " : "") + (g.length ? "hit " : "") + (md ? "mdcell " : "");
+        html += '<td class="' + cls + '">' + (g.length
+          ? '<button data-cell="' + esc(r) + "|" + esc(c) + '" title="' + esc(rn.label) + " &rarr; " +
+            esc(nodeById.get(c).label) + ": " + g.length + '">' + g.length + "</button>" : "") + "</td>";
+      }
+      for (const x of extDoms) {
+        const g = ext.get(r + "|" + x) || [];
+        html += '<td class="ext' + (g.length ? " hit" : "") + '">' + (g.length
+          ? '<button data-cell="' + esc(r) + "|ext:" + x + '">' + g.length + "</button>" : "") + "</td>";
+      }
+      html += "</tr>";
+    }
+    html += "</tbody></table></div>" + '<div id="cellinfo"></div>';
+    main.innerHTML = html;
+    main.querySelectorAll("[data-cell]").forEach(b => b.addEventListener("click", () => {
+      const [r, c] = b.dataset.cell.split("|");
+      showCell(r, c, mset, ext);
+      document.getElementById("cellinfo").scrollIntoView({ block:"nearest" });
+    }));
+  }
+
+  function showCell(r, c, mset, ext) {
+    const rn = nodeById.get(r);
+    const box = document.getElementById("cellinfo");
+    let title, edges;
+    if (c.startsWith("ext:")) {
+      const x = c.slice(4);
+      edges = ext.get(r + "|" + x) || [];
+      title = esc(rn.label) + " ⇄ " + esc(shortDom(x)) + " — " + edges.length + " relationship" + (edges.length>1?"s":"");
+    } else {
+      edges = groups.get(r + ">" + c) || [];
+      const cn = nodeById.get(c);
+      title = (r === c)
+        ? esc(rn.label) + " → itself — " + edges.length + " self-reference" + (edges.length>1?"s":"")
+        : esc(rn.label) + " → " + esc(cn.label) + " — " + edges.length + " separate relationship" + (edges.length>1?"s":"");
+    }
+    box.innerHTML = '<div class="cellinfo"><h3>' + title + "</h3><ul class='fields'>" +
+      edges.map(e => "<li>" + esc(nodeById.get(e.from).apiName) + "." + esc(e.field) +
+        " &rarr; " + esc(nodeById.get(e.to).label) +
+        ' <span class="t' + (e.type==="MasterDetail"?" md":"") + '">(' +
+        (e.type==="MasterDetail" ? "Master-Detail" : "Lookup") + ")</span></li>").join("") +
+      "</ul>" +
+      '<p style="font-size:.76rem;color:var(--soft)">In the live design each endpoint links to its ego view; conflicts on either endpoint link to their ledger card.</p></div>';
+  }
+
+  nav();
+})();
+</script>
+</body>
+</html>

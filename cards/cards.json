@@ -26,7 +26,54 @@
    "Marketing",
    "Finance"
   ],
-  "note": "Rationale required on Reject and Amend. Cards close unified or context-split; splits are legitimate outcomes. Rulings live in decisions/, keyed by card id."
+  "note": "Rationale required on Reject and Amend. Cards close unified or context-split; splits are legitimate outcomes. Rulings live in decisions/, keyed by card id. Candidate sources are GOVERNED: they must be one of schema.frameworks ids (enforced by extract/merge-cards.js). NPC (Salesforce Nonprofit Cloud) was removed from the governed list 2026-08-26: LWI runs NPSP, does not use NPC, and will not anchor vocabulary to a platform it does not run.",
+  "frameworks": [
+   {
+    "id": "NPSP",
+    "label": "Nonprofit Success Pack",
+    "governs": "current fundraising objects (Opportunity, Payment, Recurring Donation)",
+    "ref": "https://developer.salesforce.com/docs/platform/data-models/guide/nonprofit-success-pack.html"
+   },
+   {
+    "id": "MS-CDM",
+    "label": "Microsoft CDM for Nonprofits",
+    "governs": "program & outcome vocabulary (indicator, theory of change) AND giving vocabulary (donor commitment, payment schedule, transaction, designation)",
+    "ref": "https://microsoft.github.io/Nonprofits/"
+   },
+   {
+    "id": "WPDx",
+    "label": "Water Point Data Exchange",
+    "governs": "water point / scheme grain and publication identity",
+    "ref": "https://www.waterpointdata.org/"
+   },
+   {
+    "id": "IATI",
+    "label": "IATI Standard",
+    "governs": "results reporting shape (result, indicator, baseline, period)",
+    "ref": "https://iatistandard.org/"
+   },
+   {
+    "id": "FEP",
+    "label": "AFP Fundraising Effectiveness Project",
+    "governs": "donor counting math (retention, lapsed, recaptured)",
+    "ref": "https://afpglobal.org/fepresources"
+   },
+   {
+    "id": "internal",
+    "label": "Internal",
+    "governs": "decisions with no external framework to borrow — the org decides alone",
+    "ref": null
+   }
+  ],
+  "conformance": {
+   "values": [
+    "standard",
+    "extension",
+    "divergent"
+   ],
+   "default": "standard",
+   "note": "Two-axis model: source = which framework governs the territory; conformance = our relationship to it. 'extension' means LWI-defined data inside that framework's domain — displayed as e.g. WPDx/LWI. Do NOT use 'WPDx+': WPdx+ is the standard's OWN enhanced tier and the name is taken."
+  }
  },
  "cards": [
   {
@@ -210,38 +257,52 @@
   {
    "id": "CON-003",
    "type": "concept",
-   "title": "Donor — the word usually means the fundraiser",
+   "title": "Donor — giver to us, or funder of our work?",
    "status": "open",
    "invitedTeams": [
     "Philanthropy",
+    "Grants",
     "Donor Services",
-    "Finance",
     "Marketing"
    ],
-   "summary": "78 fields carry 'donor', and many of the most-used ones (Donor_Rep__c, Donor_Territory__c) refer to LWI staff who manage donors, not to givers. Meanwhile the sector standard (AFP FEP) gives precise, adoptable definitions for donor counting, retention, and lapse.",
+   "summary": "'Donor' carries two legitimate, colliding senses: the fundraising sense (an individual or household who gives to LWI) and the development-sector sense (the institutional FUNDER of a grant — 'donor agency'). Grant fields use the second while forty-plus fundraising fields use the first. Alongside the collision sits a family of donor CLASSIFICATIONS (levels, 'major donor', tripper-to-donor conversion) whose defining thresholds are written down nowhere.",
    "evidence": [
     {
-     "claim": "78 fields across 2 objects carry 'donor'; a large share name the assigned fundraiser or territory rather than the constituent",
+     "claim": "Funder sense, enumerated: Grant__c.Match_Required_by_Donor__c, Grant__c.Probability_of_Donor_Award__c, Grant_Output__c.Donor_Contribution_Base__c / _Stretch__c — in every one, 'Donor' is the granting institution, not a giver. The Donor_Report__c chain (reports delivered to commitment funders) sits on the same side.",
+     "src": "evidence/fields.json (objects Grant__c, Grant_Output__c, Donor_Report__c)"
+    },
+    {
+     "claim": "Giver sense: the remaining ~45 donor fields on Account/Contact/Opportunity/LWI_Transactions (donor levels, anonymous donor, donor-covered fees, in-kind donor value) all mean the person or household giving.",
      "src": "evidence/collisions.json (terms.donor)"
     },
     {
-     "claim": "AFP Fundraising Effectiveness Project publishes field-standard formulas: retention = donors who gave prior year AND this year / total prior-year donors; named segments for new-retained and recaptured",
-     "src": "afpglobal.org/fepresources"
+     "claim": "Undefined classifications riding on the word: Current/Previous_Donor_Level__c exist on BOTH Contact and CampaignMember with no stated tier definitions; Display_Major_Donor_Details__c and Most_Recent_Major_Donor_Year__c presume a 'major donor' threshold recorded nowhere; Converted_from_Tripper_to_Donor__c + Trip_to_Donor_Conversion_Days__c encode an unratified operational definition of 'became a donor'.",
+     "src": "evidence/fields.json (Contact, CampaignMember, Trip_Team_Members__c)"
+    },
+    {
+     "claim": "METHOD CORRECTION (2026-08-26): this card originally cited '78 fields carry donor, mostly meaning the fundraiser.' ~30 of those were the compound term 'Donor Rep / Donor Territory' — the fundraiser of record, a term of art, not a collision. The scanner now excludes the compound; the honest cluster is ~48 fields. Counts alone are not evidence; this rewrite enumerates.",
+     "src": "extract/collisions.js (EXCLUDES.donor) + card history in git"
     }
    ],
    "candidates": [
     {
+     "source": "internal",
+     "definition": "Context-split: bare 'Donor' is reserved for the GIVER (Philanthropy/Donor Services context). The grants context uses 'Funder' in all new fields and documentation; existing Grant__c donor-fields keep their API names but are documented as funder-sense.",
+     "ref": "the CON-001 Prospect pattern (per-context definitions)"
+    },
+    {
      "source": "FEP",
-     "definition": "Donor: a constituent with at least one completed gift in the period. Retained / lapsed / recaptured per FEP formulas, donor-count and dollar retention tracked separately.",
-     "ref": "https://afpglobal.org/fepresources"
+     "definition": "Within the giver sense: a Donor is a constituent with at least one completed gift in the period. The retention/lapsed/recaptured RATE math is MET-004's ruling, not this card's.",
+     "ref": "https://afpglobal.org/fepresources",
+     "conformance": "standard"
     },
     {
      "source": "internal",
-     "definition": "Fundraiser-facing fields (Donor_Rep__c etc.) keep their API names but are documented as 'relationship owner' concepts, distinct from Donor.",
+     "definition": "Commission written definitions for the classification family: Donor Level tiers (and why they live on two objects), the 'major donor' threshold, and the exact event that flips a tripper to a donor.",
      "ref": "n/a"
     }
    ],
-   "proposal": "Adopt the FEP definitions verbatim for donor counting and retention. Separately document the Donor_Rep* family as relationship-owner fields. Ratifying an external standard is a shorter argument than authoring one.",
+   "proposal": "CONTEXT-SPLIT expected, mirroring CON-001: Philanthropy ratifies donor-as-giver, Grants ratifies funder vocabulary for its context. The classification-definition commission (levels, major-donor threshold, conversion event) is the follow-on work this ruling authorizes. Word-level definition lives here; counting math lives in MET-004 (related card).",
    "rulings": []
   },
   {
@@ -265,6 +326,10 @@
     {
      "claim": "WPDx distinguishes #activity_id (a discrete water point) from #scheme_id (a piped scheme) — exactly this grain question, settled by the sector",
      "src": "waterpointdata.org WPDx Data Standard"
+    },
+    {
+     "claim": "METHOD CORRECTION (2026-08-26): 17 of the originally-counted water-cluster fields were 'myWater*' — the mobile app product's vocabulary (CON-012's territory), not water infrastructure; now excluded by the scanner. Honest water cluster: ~146 fields.",
+     "src": "extract/collisions.js (EXCLUDES.water) + evidence/card-audit.json"
     }
    ],
    "candidates": [
@@ -346,7 +411,7 @@
     "Finance",
     "Philanthropy"
    ],
-   "summary": "A recurring gift can live in Commitment__c, LWI_Recurring__c, LWI_Recurring_Transaction__c, NPSP's Recurring Donation — and Report_Commitment__c, which holds zero records. Salesforce's own Nonprofit Cloud vocabulary (Gift Commitment / Gift Commitment Schedule) offers ready-made names for the consolidation target.",
+   "summary": "A recurring gift can live in Commitment__c, LWI_Recurring__c, LWI_Recurring_Transaction__c, NPSP's Recurring Donation — and Report_Commitment__c, which holds zero records. Microsoft's CDM for Nonprofits (MIT, open) offers ready-made names for the consolidation target: Donor Commitment, Payment Schedule, Transaction.",
    "evidence": [
     {
      "claim": "LWI_Recurring__c carries 15 inbound references; Commitment__c carries 14 — both are load-bearing",
@@ -359,12 +424,12 @@
    ],
    "candidates": [
     {
-     "source": "NPC",
-     "definition": "Gift Commitment (the promise) + Gift Commitment Schedule (the cadence) + Gift Transaction (each occurrence) — adopted as vocabulary/mapping target, NOT as a platform migration.",
-     "ref": "Salesforce Nonprofit Cloud fundraising data model"
+     "source": "MS-CDM",
+     "definition": "Donor Commitment (the promise) + Payment Schedule (the cadence) + Transaction (each occurrence) — Microsoft CDM for Nonprofits vocabulary, adopted as a naming/mapping target, NOT a platform change.",
+     "ref": "https://microsoft.github.io/Nonprofits/"
     }
    ],
-   "proposal": "Ratify the NPC three-part vocabulary as the canonical names, map each existing object onto it, and retire Report_Commitment__c (zero records). Physical consolidation is follow-on work.",
+   "proposal": "Ratify the MS-CDM three-part vocabulary as the canonical names, map each existing object onto it, and retire Report_Commitment__c (zero records). Physical consolidation is follow-on work.",
    "rulings": []
   },
   {
@@ -446,13 +511,17 @@
     {
      "claim": "Known live defect class: Receipt Amount vs Payment Amount discrepancies are already ticketed at High priority (SFHD-442: 396 payments over-stated)",
      "src": "Jira SFHD-441/442/444/445/446"
+    },
+    {
+     "claim": "DISPLAY LAYER (logic scan 2026-08-26): tax-deductible language is hard-coded in 8 flexipages (all Donation_Receipt_* pages plus the Year-End Statement page) — the SFHD-443/444 definitions live in display markup, invisible to any metadata-name scan",
+     "src": "evidence/logic-scan.json (tax-deductible)"
     }
    ],
    "candidates": [
     {
-     "source": "NPC",
-     "definition": "Gift Transaction amount as the canonical 'what was given'; receipt/deductible amounts are derived, never hand-edited (the Non_Deductible_Amount__c inversion already designed in SFHD-445).",
-     "ref": "Salesforce NPC fundraising model + SFHD-445"
+     "source": "MS-CDM",
+     "definition": "Transaction amount as the canonical 'what was given'; receipt/deductible amounts are derived, never hand-edited (the Non_Deductible_Amount__c inversion already designed in SFHD-445).",
+     "ref": "https://microsoft.github.io/Nonprofits/ + SFHD-445"
     }
    ],
    "proposal": "Ratify the vocabulary now (gift amount vs receipt amount vs deductible amount as three distinct terms with three homes); implementation stays with the SFHD-44x ticket family. This card is the definition layer those tickets currently lack.",
@@ -619,6 +688,10 @@
     {
      "claim": "The dataflow README already logs known defects (FY25 hardcode, soft-credit role over-inclusion) — a defects register exists in prose",
      "src": "pbi-dashboards-production: dataflows/README.md"
+    },
+    {
+     "claim": "BLAST RADIUS (logic scan 2026-08-26): the closed-won gift-counting gate is independently re-encoded in 26 artifacts — 19 flows, 5 formulas, 2 validation rules — each able to drift from whatever this card ratifies",
+     "src": "evidence/logic-scan.json (gift-counting-gate)"
     }
    ],
    "candidates": [
@@ -915,6 +988,10 @@
     {
      "claim": "The myWater app reaches Salesforce only through Firebase Functions — its user identity is minted outside Salesforce entirely",
      "src": "workspace CLAUDE.md (myWater architecture)"
+    },
+    {
+     "claim": "DISCOVERY (term scan 2026-08-26): Firebase_Document_Id__c exists on 18 objects — the myWater-to-Salesforce identity crosswalk this card asks for already exists in scattered, undocumented form",
+     "src": "evidence/term-discovery.json (firebase, document)"
     }
    ],
    "candidates": [
@@ -924,8 +1001,8 @@
      "ref": "n/a"
     },
     {
-     "source": "NPC",
-     "definition": "Salesforce Data 360's Party / Unified Individual model is the vendor answer if identity resolution is ever funded — noting it is consumption-billed (~$500 per million rows resolved).",
+     "source": "internal",
+     "definition": "Future option (not a framework we govern under): Salesforce Data 360's Party / Unified Individual model, if identity resolution is ever funded — consumption-billed (~$500 per million rows resolved).",
      "ref": "Data 360 Party model"
     }
    ],
@@ -935,32 +1012,44 @@
   {
    "id": "CON-013",
    "type": "concept",
-   "title": "Fund — five objects, one overloaded word",
+   "title": "Fund — four senses on one stem",
    "status": "open",
    "invitedTeams": [
     "Finance",
     "Grants",
     "Philanthropy"
    ],
-   "summary": "'Fund' appears in 118 fields and five objects — spanning a Campaign lookup on gifts (Fund_Campaign__c), grant funders (Grant_Funder__c), trip funding records, giving-intent funding, and fundraising packages. Meanwhile the org is actively migrating Campaigns-as-Funds to NPSP GAU/Allocations, which adds a sixth meaning: the accounting designation.",
+   "summary": "The stem 'fund' hides four distinct concepts: a Fund (accounting designation — where money is restricted to), Funding (a payment-source relationship on trips and giving intents), a Funder (the grant-making institution), and Subfund (a level of the campaign taxonomy). The GAU/Allocations migration is about to make the accounting sense dominant in every report; the other senses need their own names before that lands.",
    "evidence": [
     {
-     "claim": "118 fields across 5 objects carry 'fund': Fundraising_Package__c, Grant_Funder__c, LWI_Giving_Intent_Fundings__c, Trip_Fundings__c, Trip_Fundingd__c",
-     "src": "evidence/collisions.json (terms.fund)"
+     "claim": "Designation sense — 20 plain 'fund' fields, e.g. Opportunity.Fund_Campaign__c; the in-flight 'Migrate Campaigns as Funds to GAU/Allocations' project moves this sense onto npsp__General_Accounting_Unit__c",
+     "src": "evidence/card-audit.json (fund forms) + Asana project 1210228682305901"
     },
     {
-     "claim": "An active migration ('Migrate Campaigns as Funds to GAU/Allocations', due 2026-06-30, in progress) is moving the accounting sense of Fund onto npsp__General_Accounting_Unit__c — which currently has 0 relationship edges in the mirror",
-     "src": "Asana project 1210228682305901 + evidence/entities.json"
+     "claim": "Funding sense — 36 fields (funding/fundings): Trip_Fundings__c, LWI_Giving_Intent_Fundings__c — a payment-source relationship, always compound-named already",
+     "src": "evidence/card-audit.json (fund forms)"
+    },
+    {
+     "claim": "Funder sense — Grant_Funder__c and funder fields: the grant-making institution (see also CON-003's donor-as-funder collision)",
+     "src": "evidence/fields.json + card CON-003"
+    },
+    {
+     "claim": "Subfund sense — 14 fields: a level of the campaign taxonomy flattened onto Opportunity (FLD-004's territory: Subfund_Campaign__c among the five Campaign lookups)",
+     "src": "evidence/card-audit.json (fund forms) + card FLD-004"
+    },
+    {
+     "claim": "METHOD CORRECTION (2026-08-26): this card originally claimed '118 fields carry fund across 5 objects.' 38 of those were 'fundraising/fundraiser' — the solicitation activity, a different word, now excluded by the scanner. The honest cluster is ~80 fields across the four senses above. Counts alone are not evidence; this rewrite enumerates.",
+     "src": "extract/collisions.js (EXCLUDES.fund) + card history in git"
     }
    ],
    "candidates": [
     {
-     "source": "NPC",
-     "definition": "Reserve 'Fund/Designation' for the GAU-backed accounting sense (where the money is restricted to). 'Funder' = the grant-making organization. 'Funding' (trips, giving intents) = a payment-source relationship, always compound-named.",
+     "source": "NPSP",
+     "definition": "Reserve 'Fund/Designation' for the GAU-backed accounting sense. 'Funder' = the granting institution (Grants context). 'Funding' = a payment-source relationship, always compound-named. 'Subfund' = the campaign-taxonomy level, defined in FLD-004's ruling.",
      "ref": "NPSP GAU/Allocation model"
     }
    ],
-   "proposal": "Ratify the three-way reservation before the GAU migration completes — the migration is about to make 'Fund' mean the accounting sense in every report, and the other four objects' names should stop competing with it.",
+   "proposal": "Ratify the four-way reservation before the GAU migration completes. Subfund's definition is delegated to FLD-004 (campaign taxonomy); this ruling names the other three.",
    "rulings": []
   },
   {
@@ -1124,7 +1213,7 @@
     "Finance",
     "Donor Services"
    ],
-   "summary": "'Commitment' spans 23 fields and two distinct machines: the giving sense (recurring gifts — carded as CON-007, mapping to Nonprofit Cloud's Gift Commitment) and a separate funding-pipeline sense — the Catalog -> Commitment -> Donor_Report chain, where a Commitment is a funder's pledge against a catalog offering. These are different promises with different lifecycles, and the bare word hides that.",
+   "summary": "'Commitment' spans 23 fields and two distinct machines: the giving sense (recurring gifts — carded as CON-007, mapping to MS-CDM's Donor Commitment) and a separate funding-pipeline sense — the Catalog -> Commitment -> Donor_Report chain, where a Commitment is a funder's pledge against a catalog offering. These are different promises with different lifecycles, and the bare word hides that.",
    "evidence": [
     {
      "claim": "23 'commitment' fields across the model: Commitment__c (with Commitment_Stage__c, Commitment_Fully_Paid__c), Commitment_Detail__c, Catalog__c (Minimum_Commitment__c, Commitment_Amount__c), Opportunity (Total_Commitment_Amount__c, Count_Unpaid_Commitments__c, npsp__CommitmentId__c), plus Donor_Report__c, Special_Request__c, Report_Commitment__c lookups",
@@ -1141,12 +1230,186 @@
    ],
    "candidates": [
     {
-     "source": "NPC",
-     "definition": "Giving sense: 'Gift Commitment' (per CON-007, a donor's recurring promise). Pipeline sense: qualify as 'Funding Commitment' — a funder's pledge against a catalog offering, with its own stage lifecycle. Opportunity.Total_Commitment_Amount__c and npsp__CommitmentId__c are documented as belonging to the giving sense.",
-     "ref": "Salesforce NPC fundraising model + card CON-007"
+     "source": "MS-CDM",
+     "definition": "Giving sense: 'Donor Commitment' (per CON-007, a donor's recurring promise, MS-CDM vocabulary). Pipeline sense: qualify as 'Funding Commitment' — a funder's pledge against a catalog offering, with its own stage lifecycle. Opportunity.Total_Commitment_Amount__c and npsp__CommitmentId__c are documented as belonging to the giving sense.",
+     "ref": "https://microsoft.github.io/Nonprofits/ + card CON-007",
+     "conformance": "extension"
     }
    ],
    "proposal": "Ratify the two-sense reservation (Gift Commitment vs Funding Commitment) and assign each of the 23 fields to one sense in the follow-on documentation pass. This card and CON-007 are siblings, not duplicates: CON-007 names the giving vocabulary; this card stops the pipeline machine from borrowing its word.",
+   "rulings": []
+  },
+  {
+   "id": "CON-015",
+   "type": "concept",
+   "title": "Trip — the largest never-examined domain",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Philanthropy"
+   ],
+   "summary": "Automated term discovery found 'trip' spanning 198 fields across 10 objects — a bigger field footprint than 'donor' — yet trips were never in the seeded conflict scan, never in the decision groups, and have no owning team among the six. This card establishes the vocabulary and forces the ownership question.",
+   "evidence": [
+    {
+     "claim": "198 fields / 10 objects carry 'trip': Trip__c, Trip_Team_Members__c (148 fields), Trip_Fundings__c, Trip_Member_Documents__c, Trip_Project_Sponsorship__c, Trip_Survey__c and more",
+     "src": "evidence/term-discovery.json + evidence/collisions.json (terms.trip)"
+    },
+    {
+     "claim": "Trips repeatedly surfaced as an ownership gap: FLD-001 (Trip_Fundingd__c) and FLD-002 (trip logistics objects) both carry facilitator flags for having no owning team",
+     "src": "cards FLD-001, FLD-002"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Define the trip entity family (Trip, Trip Team Member, Trip Funding, Trip Sponsorship) with one-line definitions each, and name an owning team — or explicitly add a seventh team to the roster.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "FACILITATOR DECISION FIRST: who owns trips? The vocabulary ruling follows ownership. Invited teams here are the best available guess; correcting the roster is part of this card's outcome.",
+   "rulings": []
+  },
+  {
+   "id": "CON-016",
+   "type": "concept",
+   "title": "Project vs Program — two words, six objects",
+   "status": "open",
+   "invitedTeams": [
+    "Programs",
+    "Grants"
+   ],
+   "summary": "'Project' spans Project__c, Project_Activity_Association__c and Trip_Project_Sponsorship__c (113 fields); 'Program' spans Program__c, Grant_Program__c and Program_Activity__c (40 fields, with Program_Activity__c holding 60,590 live records). Whether a project is part of a program, the same thing, or a different dimension entirely is written down nowhere.",
+   "evidence": [
+    {
+     "claim": "project: 113 fields / 3 objects; program: 38 fields / 3 objects (2 'ChannelProgram*' Salesforce partner-channel standard fields excluded as a different concept) — both discovered by automated term scan, neither in the original seeds",
+     "src": "evidence/collisions.json (terms.project, terms.program)"
+    },
+    {
+     "claim": "Program_Activity__c holds 60,590 records live (2026-08-26); Project__c carries 12 inbound relationships and 120 fields",
+     "src": "evidence/org-usage.json + evidence/entities.json"
+    },
+    {
+     "claim": "IATI reserves 'activity' for the whole-programme unit — CON-009's qualification rule interacts with whatever this card decides",
+     "src": "card CON-009"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "IATI",
+     "definition": "IATI's hierarchy offers prior art: activity (programme) > sub-activities; map Program__c to the reporting unit funders see and Project__c to the delivery unit.",
+     "ref": "https://iatistandard.org/"
+    },
+    {
+     "source": "MS-CDM",
+     "definition": "MS-CDM's deliveryframework / programitem vocabulary as the naming target for the program side (consistent with CON-011).",
+     "ref": "https://microsoft.github.io/Nonprofits/"
+    }
+   ],
+   "proposal": "Programs rules on the containment question (is a Project inside a Program?); the vocabulary mapping follows. This must land before the mWater migration models field delivery.",
+   "rulings": []
+  },
+  {
+   "id": "CON-017",
+   "type": "concept",
+   "title": "Member — three memberships, one word",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Marketing"
+   ],
+   "summary": "'Member' means a campaign member (CampaignMember, 197,446 records), a trip team member (Trip_Team_Members__c, 148 fields), and a household member (NPSP rollup language) — three unrelated membership relations sharing one word across 80 fields.",
+   "evidence": [
+    {
+     "claim": "member: 80 fields / 3 objects (CampaignMember, Trip_Team_Members__c, Trip_Member_Documents__c), plus household-member rollup fields on Account",
+     "src": "evidence/collisions.json (terms.member) + evidence/term-discovery.json"
+    },
+    {
+     "claim": "CampaignMember holds 197,446 records live — the third-largest object in the org",
+     "src": "evidence/org-usage.json"
+    },
+    {
+     "claim": "METHOD CORRECTION (2026-08-26): 16 of the originally-counted 80 fields were 'membership*' — the NPSP membership-program concept (npo02 LastMembershipAmount/Date/Level), a different word now excluded by the scanner. Honest member cluster: ~64 fields.",
+     "src": "extract/collisions.js (EXCLUDES.member) + evidence/card-audit.json"
+    },
+    {
+     "claim": "DORMANT VOCABULARY the correction surfaced: the NPSP membership fields pair with the Opportunity 'Membership' record type, which holds ZERO records live — a membership program vocabulary with no membership program. Candidate retirement review for a future round.",
+     "src": "evidence/org-usage.json (opportunityRecordTypes) + evidence/fields.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Reserve bare 'Member' for CampaignMember (the platform's word, mirroring CON-009's rule for Activity); trip and household senses are always compound-named: 'trip team member', 'household member'.",
+     "ref": "card CON-009 (the reservation pattern)"
+    }
+   ],
+   "proposal": "Ratify the reservation rule — zero migration cost, same pattern already accepted for Activity.",
+   "rulings": []
+  },
+  {
+   "id": "CON-018",
+   "type": "concept",
+   "title": "Source — attribution vocabulary with no owner",
+   "status": "open",
+   "invitedTeams": [
+    "Marketing",
+    "Finance",
+    "Philanthropy"
+   ],
+   "summary": "61 fields carry 'source' (AccountSource, lead sources, gift source channels) — the vocabulary of WHERE money and people came from. Attribution already has one ratified machine (the revenue dataflow's precedence, MET-002) but no agreed word-level definitions: source vs channel vs segment vs department is folklore.",
+   "evidence": [
+    {
+     "claim": "source: 61 fields discovered by automated term scan (guarded against 'resource' false positives); never in the original seeds",
+     "src": "evidence/term-discovery.json"
+    },
+    {
+     "claim": "The revenue dataflow forces grants to Segment/Source/Department = 'Grants' — source semantics are already being decided by pipeline code (MET-002)",
+     "src": "pbi-dashboards-production: dataflows/README.md + card MET-002"
+    },
+    {
+     "claim": "FORM ANALYSIS (2026-08-26): the cluster splits into attribution-sense (AccountSource, LeadSource, ContactSource + 47 plain 'source' fields — where a person/gift came from) and provenance-sense (SourceSystemIdentifier, source IDs — which SYSTEM a record was synced from). Both are real; the attribution ladder this card proposes governs the first, and the second should be named 'system of origin' to stop borrowing the word.",
+     "src": "evidence/card-audit.json (source forms)"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Define the attribution ladder once: Source (first-touch origin), Channel (medium), Segment (reporting rollup), Department (org unit credited) — each with its implementing field(s) named.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Marketing and Finance jointly ratify the four-term ladder; MET-002's dataflow rules then reference these definitions instead of embedding their own.",
+   "rulings": []
+  },
+  {
+   "id": "MET-006",
+   "type": "metric",
+   "title": "Soft credit — 37 automations, no single home",
+   "status": "open",
+   "invitedTeams": [
+    "Finance",
+    "Philanthropy",
+    "Donor Services"
+   ],
+   "summary": "The logic scan found soft-credit math encoded in 37 artifacts — 32 formula fields (28 on Account alone), 2 flows, 2 flexipages, 1 Apex class. Soft credit is the attribution mechanism the whole revenue pipeline leans on (MET-002's precedence rules), and its arithmetic is scattered with nothing keeping the copies consistent.",
+   "evidence": [
+    {
+     "claim": "37 artifacts encode soft-credit logic: 32 formulas (28 on Account, 4 on Contact), 2 flows, 2 flexipages, 1 Apex class",
+     "src": "evidence/logic-scan.json (soft-credit)"
+    },
+    {
+     "claim": "OpportunityContactRole — the object soft credits ride on — is the largest object in the org at 529,100 rows, and the revenue dataflow's known-defect list includes 'ASC pulls all npsp__Role__c'",
+     "src": "evidence/org-usage.json + pbi-dashboards-production: dataflows/README.md"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "FEP",
+     "definition": "FEP's separation of donor-count vs dollar attribution applies here: define soft-credit amount and soft-credit count once, name the single system-of-record rollup for each, and have every other artifact read rather than recompute.",
+     "ref": "https://afpglobal.org/fepresources"
+    }
+   ],
+   "proposal": "Finance ratifies the single soft-credit definition; the 28 Account formulas become the consolidation backlog (implementation follow-on, not this ruling). Pairs with MET-002 — the same attribution machine seen from the field side.",
    "rulings": []
   }
  ]

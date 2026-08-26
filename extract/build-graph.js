@@ -221,6 +221,13 @@ const TERM_MAP = {
   geographic: "CON-005",
   fund: "CON-013",
   commitment: "CON-014",
+  trip: "CON-015",
+  project: "CON-016",
+  program: "CON-016",
+  member: "CON-017",
+  source: "CON-018",
+  payment: "CON-008",
+  fiscal: "MET-005",
 };
 
 // Picklist near-dup groups, keyed by conflict id. null = uncarded.

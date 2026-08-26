@@ -1,7 +1,7 @@
 {
  "schemaVersion": "1",
  "provenance": {
-  "generated": "2026-08-26T17:37:28.358Z",
+  "generated": "2026-08-26T20:33:53.385Z",
   "derivedFrom": [
    "cards/cards.json",
    "evidence/collisions.json",
@@ -203,7 +203,12 @@
     "term:engagement",
     "term:fund",
     "term:gift",
+    "term:member",
+    "term:payment",
+    "term:program",
     "term:prospect",
+    "term:source",
+    "term:trip",
     "term:water"
    ]
   },
@@ -370,7 +375,10 @@
    "recordCount": 198200,
    "fieldCount": 67,
    "inboundRefs": 0,
-   "conflictIds": []
+   "conflictIds": [
+    "term:member",
+    "term:source"
+   ]
   },
   {
    "id": "Case",
@@ -391,7 +399,8 @@
    "fieldCount": 45,
    "inboundRefs": 4,
    "conflictIds": [
-    "term:commitment"
+    "term:commitment",
+    "term:project"
    ]
   },
   {
@@ -446,7 +455,9 @@
    "inboundRefs": 4,
    "conflictIds": [
     "term:commitment",
-    "term:donor"
+    "term:donor",
+    "term:payment",
+    "term:project"
    ]
   },
   {
@@ -473,6 +484,8 @@
     "dupe:community",
     "picklist:community",
     "term:community",
+    "term:project",
+    "term:source",
     "term:water"
    ]
   },
@@ -498,7 +511,7 @@
    "fieldCount": 15,
    "inboundRefs": 0,
    "conflictIds": [
-    "term:donor"
+    "term:prospect"
    ]
   },
   {
@@ -514,7 +527,10 @@
     "picklist:contact--lead",
     "term:donor",
     "term:engagement",
-    "term:fund",
+    "term:member",
+    "term:prospect",
+    "term:source",
+    "term:trip",
     "term:water"
    ]
   },
@@ -536,7 +552,9 @@
    "recordCount": 71,
    "fieldCount": 7,
    "inboundRefs": 3,
-   "conflictIds": []
+   "conflictIds": [
+    "term:fiscal"
+   ]
   },
   {
    "id": "Credentials_Share__c",
@@ -557,7 +575,8 @@
    "fieldCount": 20,
    "inboundRefs": 2,
    "conflictIds": [
-    "term:donor"
+    "term:donor",
+    "term:project"
    ]
   },
   {
@@ -610,7 +629,9 @@
    "recordCount": 150,
    "fieldCount": 55,
    "inboundRefs": 2,
-   "conflictIds": []
+   "conflictIds": [
+    "term:payment"
+   ]
   },
   {
    "id": "Event_Table__c",
@@ -645,6 +666,9 @@
     "picklist:form-response--new-water-system",
     "picklist:form-response--project",
     "term:community",
+    "term:member",
+    "term:project",
+    "term:source",
     "term:water"
    ]
   },
@@ -658,7 +682,8 @@
    "inboundRefs": 0,
    "conflictIds": [
     "picklist:contact--form-submission",
-    "picklist:form-submission--lead"
+    "picklist:form-submission--lead",
+    "term:trip"
    ]
   },
   {
@@ -679,9 +704,7 @@
    "recordCount": 3812,
    "fieldCount": 10,
    "inboundRefs": 2,
-   "conflictIds": [
-    "term:fund"
-   ]
+   "conflictIds": []
   },
   {
    "id": "Geographic_Area__c",
@@ -693,7 +716,8 @@
    "inboundRefs": 24,
    "conflictIds": [
     "dupe:geographic-area",
-    "term:geographic"
+    "term:geographic",
+    "term:trip"
    ]
   },
   {
@@ -718,7 +742,8 @@
    "inboundRefs": 6,
    "conflictIds": [
     "picklist:grant--opportunity",
-    "term:fund"
+    "term:fund",
+    "term:project"
    ]
   },
   {
@@ -740,6 +765,7 @@
    "fieldCount": 21,
    "inboundRefs": 1,
    "conflictIds": [
+    "term:fiscal",
     "term:fund"
    ]
   },
@@ -761,7 +787,9 @@
    "recordCount": 169,
    "fieldCount": 6,
    "inboundRefs": 0,
-   "conflictIds": []
+   "conflictIds": [
+    "term:program"
+   ]
   },
   {
    "id": "Guest_List_Entry__c",
@@ -824,7 +852,8 @@
    "conflictIds": [
     "picklist:contact--lead",
     "picklist:form-submission--lead",
-    "term:engagement"
+    "term:engagement",
+    "term:source"
    ]
   },
   {
@@ -892,8 +921,8 @@
    "fieldCount": 39,
    "inboundRefs": 4,
    "conflictIds": [
-    "term:donor",
-    "term:fund"
+    "term:fund",
+    "term:payment"
    ]
   },
   {
@@ -958,6 +987,7 @@
    "inboundRefs": 4,
    "conflictIds": [
     "term:fund",
+    "term:payment",
     "term:recurring"
    ]
   },
@@ -970,6 +1000,7 @@
    "fieldCount": 16,
    "inboundRefs": 0,
    "conflictIds": [
+    "term:payment",
     "term:recurring",
     "term:transaction"
    ]
@@ -1020,7 +1051,8 @@
    "conflictIds": [
     "picklist:lwi-transactions--opportunity",
     "term:recurring",
-    "term:transaction"
+    "term:transaction",
+    "term:trip"
    ]
   },
   {
@@ -1032,7 +1064,7 @@
    "fieldCount": 45,
    "inboundRefs": 8,
    "conflictIds": [
-    "term:water"
+    "term:project"
    ]
   },
   {
@@ -1083,7 +1115,8 @@
    "inboundRefs": 0,
    "conflictIds": [
     "picklist:operations-maintenance--program-activity",
-    "term:community"
+    "term:community",
+    "term:fiscal"
    ]
   },
   {
@@ -1099,9 +1132,15 @@
     "picklist:lwi-transactions--opportunity",
     "term:commitment",
     "term:donor",
+    "term:fiscal",
     "term:fund",
+    "term:member",
+    "term:payment",
+    "term:project",
     "term:recurring",
-    "term:transaction"
+    "term:source",
+    "term:transaction",
+    "term:trip"
    ]
   },
   {
@@ -1132,7 +1171,9 @@
    "recordCount": 994,
    "fieldCount": 10,
    "inboundRefs": 1,
-   "conflictIds": []
+   "conflictIds": [
+    "term:project"
+   ]
   },
   {
    "id": "Program__c",
@@ -1142,7 +1183,9 @@
    "recordCount": 42,
    "fieldCount": 23,
    "inboundRefs": 4,
-   "conflictIds": []
+   "conflictIds": [
+    "term:program"
+   ]
   },
   {
    "id": "Program_Activity__c",
@@ -1157,7 +1200,9 @@
     "picklist:program-activity",
     "picklist:program-activity--project",
     "term:activity",
-    "term:community"
+    "term:community",
+    "term:fund",
+    "term:program"
    ]
   },
   {
@@ -1172,7 +1217,11 @@
     "picklist:form-response--project",
     "picklist:new-water-system--project",
     "picklist:program-activity--project",
-    "term:community"
+    "term:community",
+    "term:fiscal",
+    "term:program",
+    "term:project",
+    "term:source"
    ]
   },
   {
@@ -1184,7 +1233,8 @@
    "fieldCount": 7,
    "inboundRefs": 0,
    "conflictIds": [
-    "term:activity"
+    "term:activity",
+    "term:project"
    ]
   },
   {
@@ -1357,7 +1407,9 @@
    "recordCount": 2487,
    "fieldCount": 31,
    "inboundRefs": 12,
-   "conflictIds": []
+   "conflictIds": [
+    "term:trip"
+   ]
   },
   {
    "id": "Trip_Fundingd__c",
@@ -1369,7 +1421,8 @@
    "inboundRefs": 0,
    "conflictIds": [
     "dupe:trip-funding",
-    "term:fund"
+    "term:fund",
+    "term:trip"
    ]
   },
   {
@@ -1382,7 +1435,8 @@
    "inboundRefs": 1,
    "conflictIds": [
     "dupe:trip-funding",
-    "term:fund"
+    "term:fund",
+    "term:trip"
    ]
   },
   {
@@ -1393,7 +1447,10 @@
    "recordCount": 2053,
    "fieldCount": 4,
    "inboundRefs": 0,
-   "conflictIds": []
+   "conflictIds": [
+    "term:member",
+    "term:trip"
+   ]
   },
   {
    "id": "Trip_Project_Sponsorship__c",
@@ -1403,7 +1460,11 @@
    "recordCount": 166,
    "fieldCount": 27,
    "inboundRefs": 4,
-   "conflictIds": []
+   "conflictIds": [
+    "term:fund",
+    "term:project",
+    "term:trip"
+   ]
   },
   {
    "id": "Trip_Survey__c",
@@ -1413,7 +1474,9 @@
    "recordCount": 414,
    "fieldCount": 36,
    "inboundRefs": 0,
-   "conflictIds": []
+   "conflictIds": [
+    "term:trip"
+   ]
   },
   {
    "id": "Trip_Team__c",
@@ -1423,7 +1486,9 @@
    "recordCount": 412,
    "fieldCount": 29,
    "inboundRefs": 4,
-   "conflictIds": []
+   "conflictIds": [
+    "term:trip"
+   ]
   },
   {
    "id": "Trip_Team_Members__c",
@@ -1433,7 +1498,11 @@
    "recordCount": 2212,
    "fieldCount": 148,
    "inboundRefs": 6,
-   "conflictIds": []
+   "conflictIds": [
+    "term:member",
+    "term:payment",
+    "term:trip"
+   ]
   },
   {
    "id": "Trip_Team_Settings__c",
@@ -1443,7 +1512,9 @@
    "recordCount": 1,
    "fieldCount": 1,
    "inboundRefs": 0,
-   "conflictIds": []
+   "conflictIds": [
+    "term:trip"
+   ]
   },
   {
    "id": "Trips_Booking_Request__c",
@@ -1453,7 +1524,9 @@
    "recordCount": 688,
    "fieldCount": 54,
    "inboundRefs": 0,
-   "conflictIds": []
+   "conflictIds": [
+    "term:trip"
+   ]
   },
   {
    "id": "Unprocessed_Survey_Data__c",
@@ -4022,14 +4095,12 @@
    "entityIds": [
     "Account",
     "Commitment__c",
-    "Constituent_Solicitor__c",
     "Contact",
     "Donor_Report__c",
     "Donor_Report_Receipient__c",
-    "LWI_Giving_Intent__c",
     "Opportunity"
    ],
-   "summary": "The word \"donor\" appears in the names of 8 objects and 78 fields with no single ratified meaning.",
+   "summary": "The word \"donor\" appears in the names of 6 objects and 52 fields with no single ratified meaning.",
    "cardId": "CON-003"
   },
   {
@@ -4051,24 +4122,38 @@
    "cardId": "CON-002"
   },
   {
+   "id": "term:fiscal",
+   "kind": "term-cluster",
+   "title": "Contested term: fiscal",
+   "entityIds": [
+    "Country_Plan__c",
+    "Grant_Funder__c",
+    "Operations_Maintenance__c",
+    "Opportunity",
+    "Project__c"
+   ],
+   "summary": "The word \"fiscal\" appears in the names of 5 objects and 20 fields with no single ratified meaning.",
+   "cardId": "MET-005"
+  },
+  {
    "id": "term:fund",
    "kind": "term-cluster",
    "title": "Contested term: fund",
    "entityIds": [
     "Account",
     "Campaign",
-    "Contact",
-    "Fundraising_Package__c",
     "Grant__c",
     "Grant_Funder__c",
     "LWI_Giving_Intent__c",
     "LWI_Giving_Intent_Fundings__c",
     "LWI_Recurring__c",
     "Opportunity",
+    "Program_Activity__c",
     "Trip_Fundingd__c",
-    "Trip_Fundings__c"
+    "Trip_Fundings__c",
+    "Trip_Project_Sponsorship__c"
    ],
-   "summary": "The word \"fund\" appears in the names of 12 objects and 118 fields with no single ratified meaning.",
+   "summary": "The word \"fund\" appears in the names of 12 objects and 77 fields with no single ratified meaning.",
    "cardId": "CON-013"
   },
   {
@@ -4094,13 +4179,83 @@
    "cardId": "CON-010"
   },
   {
+   "id": "term:member",
+   "kind": "term-cluster",
+   "title": "Contested term: member",
+   "entityIds": [
+    "Account",
+    "CampaignMember",
+    "Contact",
+    "Form_Response__c",
+    "Opportunity",
+    "Trip_Member_Documents__c",
+    "Trip_Team_Members__c"
+   ],
+   "summary": "The word \"member\" appears in the names of 7 objects and 56 fields with no single ratified meaning.",
+   "cardId": "CON-017"
+  },
+  {
+   "id": "term:payment",
+   "kind": "term-cluster",
+   "title": "Contested term: payment",
+   "entityIds": [
+    "Account",
+    "Commitment__c",
+    "Event_Registration__c",
+    "LWI_Giving_Intent__c",
+    "LWI_Recurring__c",
+    "LWI_Recurring_Transaction__c",
+    "Opportunity",
+    "Trip_Team_Members__c"
+   ],
+   "summary": "The word \"payment\" appears in the names of 8 objects and 56 fields with no single ratified meaning.",
+   "cardId": "CON-008"
+  },
+  {
+   "id": "term:program",
+   "kind": "term-cluster",
+   "title": "Contested term: program",
+   "entityIds": [
+    "Account",
+    "Grant_Program__c",
+    "Program__c",
+    "Program_Activity__c",
+    "Project__c"
+   ],
+   "summary": "The word \"program\" appears in the names of 5 objects and 38 fields with no single ratified meaning.",
+   "cardId": "CON-016"
+  },
+  {
+   "id": "term:project",
+   "kind": "term-cluster",
+   "title": "Contested term: project",
+   "entityIds": [
+    "Catalog__c",
+    "Commitment__c",
+    "Community__c",
+    "Donor_Report__c",
+    "Form_Response__c",
+    "Grant__c",
+    "myWater_User__c",
+    "Opportunity",
+    "Plan_Item__c",
+    "Project__c",
+    "Project_Activity_Association__c",
+    "Trip_Project_Sponsorship__c"
+   ],
+   "summary": "The word \"project\" appears in the names of 12 objects and 113 fields with no single ratified meaning.",
+   "cardId": "CON-016"
+  },
+  {
    "id": "term:prospect",
    "kind": "term-cluster",
    "title": "Contested term: prospect",
    "entityIds": [
-    "Account"
+    "Account",
+    "Constituent_Solicitor__c",
+    "Contact"
    ],
-   "summary": "The word \"prospect\" appears in the names of 1 object and 8 fields with no single ratified meaning.",
+   "summary": "The word \"prospect\" appears in the names of 3 objects and 8 fields with no single ratified meaning.",
    "cardId": "CON-001"
   },
   {
@@ -4118,6 +4273,23 @@
    "cardId": "CON-007"
   },
   {
+   "id": "term:source",
+   "kind": "term-cluster",
+   "title": "Contested term: source",
+   "entityIds": [
+    "Account",
+    "CampaignMember",
+    "Community__c",
+    "Contact",
+    "Form_Response__c",
+    "Lead",
+    "Opportunity",
+    "Project__c"
+   ],
+   "summary": "The word \"source\" appears in the names of 8 objects and 61 fields with no single ratified meaning.",
+   "cardId": "CON-018"
+  },
+  {
    "id": "term:transaction",
    "kind": "term-cluster",
    "title": "Contested term: transaction",
@@ -4132,6 +4304,31 @@
    "cardId": "CON-008"
   },
   {
+   "id": "term:trip",
+   "kind": "term-cluster",
+   "title": "Contested term: trip",
+   "entityIds": [
+    "Account",
+    "Contact",
+    "Form_Submission__c",
+    "Geographic_Area__c",
+    "LWI_Transactions__c",
+    "Opportunity",
+    "Trip__c",
+    "Trip_Fundingd__c",
+    "Trip_Fundings__c",
+    "Trip_Member_Documents__c",
+    "Trip_Project_Sponsorship__c",
+    "Trip_Survey__c",
+    "Trip_Team__c",
+    "Trip_Team_Members__c",
+    "Trip_Team_Settings__c",
+    "Trips_Booking_Request__c"
+   ],
+   "summary": "The word \"trip\" appears in the names of 16 objects and 198 fields with no single ratified meaning.",
+   "cardId": "CON-015"
+  },
+  {
    "id": "term:water",
    "kind": "term-cluster",
    "title": "Contested term: water",
@@ -4140,11 +4337,10 @@
     "Community__c",
     "Contact",
     "Form_Response__c",
-    "myWater_User__c",
     "NEW_Water_System__c",
     "Water_System__c"
    ],
-   "summary": "The word \"water\" appears in the names of 7 objects and 163 fields with no single ratified meaning.",
+   "summary": "The word \"water\" appears in the names of 6 objects and 146 fields with no single ratified meaning.",
    "cardId": "CON-004"
   }
  ]

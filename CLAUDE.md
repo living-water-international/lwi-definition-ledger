@@ -20,6 +20,10 @@ frameworks. See `docs/INIT.md` for the full initiation brief.
    anywhere. The `sf` CLI may be used for read-only queries at most.
 4. Every claim on a card links to a real file path in a source repo — no
    unattributed assertions.
+5. **Term-cluster cards must enumerate and categorize their member fields —
+   counts alone are not evidence.** A frequency statistic ("78 fields carry X")
+   inflates compound terms of art into fake collisions (see CON-003's method
+   correction, 2026-08-26). Name the fields on each side of the collision.
 
 ## Layout
 

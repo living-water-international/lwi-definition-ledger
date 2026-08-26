@@ -1,0 +1,1402 @@
+{
+ "provenance": {
+  "generated": "2026-08-26T20:07:20.641Z",
+  "source": {
+   "repo": "living-water-international/salesforce-production-main",
+   "revision": "facd04c9c2889991085f250e503f51a277761529"
+  },
+  "tool": "extract/logic-scan.js",
+  "note": "Definition-encoding automation: keyword-matched logic in flows, formulas, validation rules. Metadata only; excerpts are logic lines, never record data.",
+  "scanned": {
+   "flows": 290,
+   "formulaFields": 606,
+   "validationRules": 62,
+   "flexipages": 163,
+   "apexClasses": 74
+  }
+ },
+ "concepts": {
+  "tax-deductible": {
+   "artifacts": 8,
+   "byKind": {
+    "flexipage": 8
+   },
+   "items": [
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_and_Confirmation_Gala_Tickets",
+     "path": "flexipages/Donation_Receipt_and_Confirmation_Gala_Tickets.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<value>&lt;div&gt;&lt;span style=&quot;font-size:18px;&quot;&gt;&lt;span style=&quot;color:#7f8c8d;&quot;&gt;Living Water International is a 501(c)(3) nonprofit organization. For t"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Every_Drop",
+     "path": "flexipages/Donation_Receipt_Every_Drop.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;p&gt;At Living Water International stewardship is an integral part of everything we do. Contributions are solicited with the understanding that Living Water International has c"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Every_Drop_Processed",
+     "path": "flexipages/Donation_Receipt_Every_Drop_Processed.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;p&gt;At Living Water International stewardship is an integral part of everything we do. Contributions are solicited with the understanding that Living Water International has c"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Gala_Sponsorship",
+     "path": "flexipages/Donation_Receipt_Gala_Sponsorship.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<value>&lt;div&gt;&lt;span style=&quot;font-size:18px;&quot;&gt;&lt;span style=&quot;color:#7f8c8d;&quot;&gt;Living Water International is a 501(c)(3) nonprofit organization. For t"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_General",
+     "path": "flexipages/Donation_Receipt_General.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;p&gt;At Living Water International stewardship is an integral part of everything we do. Contributions are solicited with the understanding that Living Water International has c"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Gift_Catalog",
+     "path": "flexipages/Donation_Receipt_Gift_Catalog.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;p&gt;At Living Water International stewardship is an integral part of everything we do. Contributions are solicited with the understanding that Living Water International has c"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "LWI_Statement_Year_End_Statement_No_Donations",
+     "path": "flexipages/LWI_Statement_Year_End_Statement_No_Donations.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;font color=&quot;#7f8c8d&quot;&gt;&lt;span style=&quot;font-size: 18px;&quot;&gt;We do not show any tax-deductible donations for {{{LWI_Statements__c.Statement_Year__c}}}. If y"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Vision_Trip_Payment_Receipt_Non_Donation",
+     "path": "flexipages/Vision_Trip_Payment_Receipt_Non_Donation.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;p&gt;Please note: Vision Trip payments are not tax deductible as charitable contributions because they are payments for travel and trip-related expenses.&lt;br /&gt;"
+     ]
+    }
+   ]
+  },
+  "receipt": {
+   "artifacts": 25,
+   "byKind": {
+    "flow": 14,
+    "flexipage": 11
+   },
+   "items": [
+    {
+     "kind": "flow",
+     "name": "LWI_Transaction_Email_Receipt",
+     "path": "flows/LWI_Transaction_Email_Receipt.flow-meta.xml",
+     "hits": 73,
+     "excerpts": [
+      "<name>Send_Donation_Receipt_Every_Drop</name>",
+      "<label>Send Donation Receipt Every Drop</label>",
+      "<actionName>LWI_Transactions__c.Donation_Receipt_Every_Drop</actionName>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Transaction_Create_Opportunity",
+     "path": "flows/LWI_Transaction_Create_Opportunity.flow-meta.xml",
+     "hits": 12,
+     "excerpts": [
+      "<name>ReceiptAmount</name>",
+      "<field>Receipt_Amount__c</field>",
+      "<field>Stripe_Receipt_Number__c</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Create_Validate_Receipt_Amount_Method",
+     "path": "flows/Payment_Create_Validate_Receipt_Amount_Method.flow-meta.xml",
+     "hits": 11,
+     "excerpts": [
+      "<label>Receipt Amount is Blank</label>",
+      "<defaultConnectorLabel>FALSE_Receipt Amount is Blank</defaultConnectorLabel>",
+      "<leftValueReference>$Record.Receipt_Amount__c</leftValueReference>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "End_of_Year_Receipt_Check_box_update",
+     "path": "flows/End_of_Year_Receipt_Check_box_update.flow-meta.xml",
+     "hits": 9,
+     "excerpts": [
+      "<stringValue>The End_of_Year_Receipt_Check_box_update-3 invocable process failed to start because no records in your org match the record Id specified. In the entities that invoke ",
+      "<stringValue>The End_of_Year_Receipt_Check_box_update-3 invocable process failed to start because a valid value wasn&apos;t found. This can happen when entities that invoke End_of_",
+      "<label>Send End of Year Receipts</label>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Mass_Action_Payment_Receipt_Update",
+     "path": "flows/Mass_Action_Payment_Receipt_Update.flow-meta.xml",
+     "hits": 8,
+     "excerpts": [
+      "<stringValue>The Mass_Action_Payment_Receipt_Update-1 invocable process failed to start because no records in your org match the record Id specified. In the entities that invoke Ma",
+      "<stringValue>The Mass_Action_Payment_Receipt_Update-1 invocable process failed to start because a valid value wasn&apos;t found. This can happen when entities that invoke Mass_Acti",
+      "<label>Update Receipt Amount</label>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Set_Payment_Receipt_and_Date_on_Closed_Won",
+     "path": "flows/Opportunity_Set_Payment_Receipt_and_Date_on_Closed_Won.flow-meta.xml",
+     "hits": 8,
+     "excerpts": [
+      "<targetReference>Update_Payment_Date_and_Receipt_Amount</targetReference>",
+      "<description>Companion to the Payment-triggered flow. When an Opportunity becomes Closed Won for a Major Gift and its single Payment is already marked Paid, set that Payment's Paym",
+      "<interviewLabel>Opportunity - Set Payment Receipt and Date on Closed Won {!$Flow.CurrentDateTime}</interviewLabel>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Receipt_Amount",
+     "path": "flows/Payment_Receipt_Amount.flow-meta.xml",
+     "hits": 8,
+     "excerpts": [
+      "<leftValueReference>myVariable_current.Receipt_Amount__c</leftValueReference>",
+      "<label>Receipt Amount is Blank</label>",
+      "<description>Updates the Payment Receipt Amount with the Payment Amount for non training opportunities and non fair market value donations</description>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Set_Receipt_and_Payment_Date_on_Closed_Won",
+     "path": "flows/Payment_Set_Receipt_and_Payment_Date_on_Closed_Won.flow-meta.xml",
+     "hits": 8,
+     "excerpts": [
+      "<targetReference>Update_Payment_Date_and_Receipt_Amount</targetReference>",
+      "<description>When a Payment is marked Paid on a Closed Won Major Gift Opportunity and it is the only Payment on that Opportunity, set the Payment Date to the Opportunity Close Date",
+      "<interviewLabel>Payment - Set Receipt and Payment Date on Closed Won {!$Flow.CurrentDateTime}</interviewLabel>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Event_Registration_newly_created",
+     "path": "flows/Event_Registration_newly_created.flow-meta.xml",
+     "hits": 6,
+     "excerpts": [
+      "<name>fReceiptAmount</name>",
+      "<targetReference>Update_Payment_Receipt_Amount</targetReference>",
+      "<name>Update_Payment_Receipt_Amount</name>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Issue_Refund_Screen",
+     "path": "flows/Payment_Issue_Refund_Screen.flow-meta.xml",
+     "hits": 6,
+     "excerpts": [
+      "<field>Receipt_Amount__c</field>",
+      "<field>Receipt_Amount__c</field>",
+      "<field>Receipt_Amount__c</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Transactions_Processing_Send_Processing_Payment_Email",
+     "path": "flows/LWI_Transactions_Processing_Send_Processing_Payment_Email.flow-meta.xml",
+     "hits": 5,
+     "excerpts": [
+      "<actionName>LWI_Transaction_Processing__c.Donation_Receipt_Every_Drop_Processing_Payment</actionName>",
+      "<nameSegment>LWI_Transaction_Processing__c.Donation_Receipt_Every_Drop_Processing_Payment</nameSegment>",
+      "<actionName>LWI_Transaction_Processing__c.Donation_Receipt_General_Processing_Payment</actionName>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_and_Confirmation_Gala_Tickets",
+     "path": "flexipages/Donation_Receipt_and_Confirmation_Gala_Tickets.flexipage-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "<value>{[devName:Ticket_Receipt_Banner]}</value>",
+      "<value>&lt;h4&gt;&lt;strong&gt;RECEIPT OF DONATION&lt;/strong&gt;&lt;/h4&gt;",
+      "<value>&lt;div&gt;&lt;span style=&quot;font-size:18px;&quot;&gt;&lt;span style=&quot;color:#7f8c8d;&quot;&gt;Living Water International is a 501(c)(3) nonprofit organization. For t"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Gala_Sponsorship",
+     "path": "flexipages/Donation_Receipt_Gala_Sponsorship.flexipage-meta.xml",
+     "hits": 3,
+     "excerpts": [
+      "<value>&lt;h4&gt;&lt;strong&gt;RECEIPT OF DONATION&lt;/strong&gt;&lt;/h4&gt;",
+      "<value>&lt;div&gt;&lt;span style=&quot;font-size:18px;&quot;&gt;&lt;span style=&quot;color:#7f8c8d;&quot;&gt;Living Water International is a 501(c)(3) nonprofit organization. For t",
+      "<masterLabel>Donation_Receipt_Gala_Sponsorship</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Vision_Trip_Payment_Receipt_Non_Donation",
+     "path": "flexipages/Vision_Trip_Payment_Receipt_Non_Donation.flexipage-meta.xml",
+     "hits": 3,
+     "excerpts": [
+      "<value>{[devName:Vision_Trip_Payment_Receipt_Email_B]}</value>",
+      "<value>&lt;h4&gt;&lt;strong&gt;PAYMENT RECEIPT&lt;/strong&gt;&lt;/h4&gt;",
+      "<masterLabel>Vision_Trip_Payment_Receipt_Non_Donation</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Transaction_Match_Create_Contact_and_Account",
+     "path": "flows/LWI_Transaction_Match_Create_Contact_and_Account.flow-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<stringValue>Receipt Email Sent</stringValue>",
+      "<stringValue>Receipt Email Not Sent</stringValue>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Every_Drop",
+     "path": "flexipages/Donation_Receipt_Every_Drop.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<value>&lt;h4&gt;&lt;strong&gt;RECEIPT OF DONATION&lt;/strong&gt;&lt;/h4&gt;",
+      "<masterLabel>Donation_Receipt_Every_Drop</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Every_Drop_Processed",
+     "path": "flexipages/Donation_Receipt_Every_Drop_Processed.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<value>&lt;h4&gt;&lt;strong&gt;RECEIPT OF DONATION&lt;/strong&gt;&lt;/h4&gt;",
+      "<masterLabel>Donation_Receipt_Every_Drop_Processed</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Every_Drop_Processing_Payment",
+     "path": "flexipages/Donation_Receipt_Every_Drop_Processing_Payment.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "We are processing your payment and will send you a receipt once the payment has successfully processed. This process can take up to 5 business days.&lt;/span&gt;&lt;/span&gt;&lt;/d",
+      "<masterLabel>Donation_Receipt_Every_Drop_Processing_Payment</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_General",
+     "path": "flexipages/Donation_Receipt_General.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<value>&lt;h4&gt;&lt;strong&gt;RECEIPT OF DONATION&lt;/strong&gt;&lt;/h4&gt;",
+      "<masterLabel>Donation_Receipt_General</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Gift_Catalog",
+     "path": "flexipages/Donation_Receipt_Gift_Catalog.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<value>&lt;h4&gt;&lt;strong&gt;RECEIPT OF DONATION&lt;/strong&gt;&lt;/h4&gt;",
+      "<masterLabel>Donation_Receipt_Gift_Catalog</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Processing_Payment",
+     "path": "flexipages/Donation_Receipt_Processing_Payment.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "We are processing your payment and will send you a receipt once the payment has successfully processed. This process can take up to 5 business days.&lt;/span&gt;&lt;/span&gt;&lt;/d",
+      "<masterLabel>Donation_Receipt_Processing_Payment</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Gala_2025_Confirmation_Tickets",
+     "path": "flexipages/Gala_2025_Confirmation_Tickets.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<value>{[devName:Ticket_Receipt_Banner]}</value>",
+      "&lt;li&gt;&lt;span style=&quot;font-size: 18px; color: rgb(127, 140, 141);&quot;&gt;This email serves as your receipt and confirmation.&lt;/span&gt;&lt;/li&gt;"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Grants_Payment",
+     "path": "flexipages/Grants_Payment.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<fieldItem>Record.Receipt_Status__c</fieldItem>",
+      "<identifier>RecordReceipt_Status_cField</identifier>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Statements_Generate_Statement_Screen",
+     "path": "flows/LWI_Statements_Generate_Statement_Screen.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>Receipt_Amount__c</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Statements_Merge_and_Store_with_Formstack",
+     "path": "flows/LWI_Statements_Merge_and_Store_with_Formstack.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>Receipt_Amount__c</field>"
+     ]
+    }
+   ]
+  },
+  "earned-revenue-exclusion": {
+   "artifacts": 6,
+   "byKind": {
+    "flow": 3,
+    "formula": 1,
+    "flexipage": 2
+   },
+   "items": [
+    {
+     "kind": "flow",
+     "name": "LWI_Transaction_Create_Opportunity",
+     "path": "flows/LWI_Transaction_Create_Opportunity.flow-meta.xml",
+     "hits": 9,
+     "excerpts": [
+      "<name>Change_RecordType_to_Non_Donation</name>",
+      "<label>Change RecordType to Non-Donation</label>",
+      "<name>Donation_or_Non_Donation</name>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Send_Email_Earned_Revenue_Created",
+     "path": "flows/Opportunity_Send_Email_Earned_Revenue_Created.flow-meta.xml",
+     "hits": 7,
+     "excerpts": [
+      "<name>Email_Earned_Revenue_Oppty_Created</name>",
+      "<label>Email Earned Revenue Oppty Created</label>",
+      "<stringValue>{!$Record.Name} - Earned Revenue Opportunity Created</stringValue>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Earned_Revenue_Oppty_Email",
+     "path": "flexipages/Earned_Revenue_Oppty_Email.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "This is an automated notification to inform you that a new earned revenue record &lt;I&gt;&lt;b&gt;&lt;a&gt;{{{Opportunity.Name}}}&lt;/a&gt;&lt;/I&gt;&lt;/b&gt; has been created an",
+      "<masterLabel>Earned_Revenue_Oppty_Email</masterLabel>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Revenue_Goals_Calculate_Won_Amount_per_Month",
+     "path": "flows/Revenue_Goals_Calculate_Won_Amount_per_Month.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>Opportunity_is_Non_Donation__c</field>"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Related_Opportunity__c.Opportunity_is_Non_Donation__c",
+     "path": "objects/Related_Opportunity__c/fields/Opportunity_is_Non_Donation__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF( Opportunity__r.RecordType.DeveloperName  = &quot;Non_Donation&quot;, TRUE, FALSE )"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Vision_Trip_Payment_Receipt_Non_Donation",
+     "path": "flexipages/Vision_Trip_Payment_Receipt_Non_Donation.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<masterLabel>Vision_Trip_Payment_Receipt_Non_Donation</masterLabel>"
+     ]
+    }
+   ]
+  },
+  "gift-counting-gate": {
+   "artifacts": 26,
+   "byKind": {
+    "flow": 19,
+    "validationRule": 2,
+    "formula": 5
+   },
+   "items": [
+    {
+     "kind": "flow",
+     "name": "BoardGiving",
+     "path": "flows/BoardGiving.flow-meta.xml",
+     "hits": 10,
+     "excerpts": [
+      "<name>isChangedDecision4_myRule_3_IsWon</name>",
+      "<label>isChangedDecision4_myRule_3_IsWon</label>",
+      "<name>isChangedRule_4_myRule_3_IsWon</name>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Church_Engagement_Invest_Category_Calculation",
+     "path": "flows/Church_Engagement_Invest_Category_Calculation.flow-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "<field>IsWon</field>",
+      "<field>IsWon</field>",
+      "<field>IsWon</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Set_Payment_Receipt_and_Date_on_Closed_Won",
+     "path": "flows/Opportunity_Set_Payment_Receipt_and_Date_on_Closed_Won.flow-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "<description>Companion to the Payment-triggered flow. When an Opportunity becomes Closed Won for a Major Gift and its single Payment is already marked Paid, set that Payment's Paym",
+      "<interviewLabel>Opportunity - Set Payment Receipt and Date on Closed Won {!$Flow.CurrentDateTime}</interviewLabel>",
+      "<label>Opportunity - Set Payment Receipt and Date on Closed Won</label>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Set_Receipt_and_Payment_Date_on_Closed_Won",
+     "path": "flows/Payment_Set_Receipt_and_Payment_Date_on_Closed_Won.flow-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "<description>When a Payment is marked Paid on a Closed Won Major Gift Opportunity and it is the only Payment on that Opportunity, set the Payment Date to the Opportunity Close Date",
+      "<interviewLabel>Payment - Set Receipt and Payment Date on Closed Won {!$Flow.CurrentDateTime}</interviewLabel>",
+      "<label>Payment - Set Receipt and Payment Date on Closed Won</label>"
+     ]
+    },
+    {
+     "kind": "validationRule",
+     "name": "Commitment__c.Cannot_be_closed_won_if_opp_is_not_won",
+     "path": "objects/Commitment__c/validationRules/Cannot_be_closed_won_if_opp_is_not_won.validationRule-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "<fullName>Cannot_be_closed_won_if_opp_is_not_won</fullName>",
+      "ISPICKVAL( Commitment_Stage__c, &quot;Closed Won&quot;),",
+      "Opportunity__r.IsWon = FALSE,"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payments_Process_Builder",
+     "path": "flows/Payments_Process_Builder.flow-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<leftValueReference>myVariable_current.npe01__Opportunity__r.IsWon</leftValueReference>",
+      "<leftValueReference>myVariable_old.npe01__Opportunity__r.IsWon</leftValueReference>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "RevenueGoalRollUps",
+     "path": "flows/RevenueGoalRollUps.flow-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<leftValueReference>LoopExisting.Opportunity__r.IsWon</leftValueReference>",
+      "<leftValueReference>LoopExisting.Opportunity__r.IsWon</leftValueReference>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "AccountPlanMeasure_Backfill_Won_Opportunities",
+     "path": "flows/AccountPlanMeasure_Backfill_Won_Opportunities.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>IsWon</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Event_Registration_newly_created",
+     "path": "flows/Event_Registration_newly_created.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<stringValue>Closed Won</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Statements_Merge_and_Store_with_Formstack",
+     "path": "flows/LWI_Statements_Merge_and_Store_with_Formstack.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>Opportunity_IsWon__c</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Transaction_Create_Opportunity",
+     "path": "flows/LWI_Transaction_Create_Opportunity.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<stringValue>Closed Won</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Campaign_Match",
+     "path": "flows/Opportunity_Campaign_Match.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<stringValue>Closed Won</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Campaign_Member_Match_on_Closed",
+     "path": "flows/Opportunity_Campaign_Member_Match_on_Closed.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<stringValue>Closed Won</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Link_Won_To_Account_Plan_Measure",
+     "path": "flows/Opportunity_Link_Won_To_Account_Plan_Measure.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>IsWon</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Send_Email_Earned_Revenue_Created",
+     "path": "flows/Opportunity_Send_Email_Earned_Revenue_Created.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<stringValue>Closed Won</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Update_Revenue_Goal",
+     "path": "flows/Opportunity_Update_Revenue_Goal.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>IsWon</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Create_Validate_Receipt_Amount_Method",
+     "path": "flows/Payment_Create_Validate_Receipt_Amount_Method.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<stringValue>Closed Won</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Receipt_Amount",
+     "path": "flows/Payment_Receipt_Amount.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<stringValue>Closed Won</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Revenue_Goals_Calculate_Won_Amount_per_Month",
+     "path": "flows/Revenue_Goals_Calculate_Won_Amount_per_Month.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<stringValue>Closed Won</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Trip_Team_Members_Trip_to_Donor_Metric",
+     "path": "flows/Trip_Team_Members_Trip_to_Donor_Metric.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>IsWon</field>"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "LWI_Giving_Intent_Fundings__c.Opportunity_is_Closed_Won__c",
+     "path": "objects/LWI_Giving_Intent_Fundings__c/fields/Opportunity_is_Closed_Won__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF( TEXT(Opportunity__r.StageName) = &quot;Closed Won&quot;, TRUE, FALSE)"
+     ]
+    },
+    {
+     "kind": "validationRule",
+     "name": "Opportunity.kell01__Prevent_Posting_Unpaid_Donations",
+     "path": "objects/Opportunity/validationRules/kell01__Prevent_Posting_Unpaid_Donations.validationRule-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "OR(NOT(IsClosed), NOT(IsWon)),"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Related_Opportunity__c.Category__c",
+     "path": "objects/Related_Opportunity__c/fields/Category__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF ( Opportunity__r.IsWon = TRUE, &apos;WON&apos;,"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Trip_Fundingd__c.Opportunity_is_Closed_Lost__c",
+     "path": "objects/Trip_Fundingd__c/fields/Opportunity_is_Closed_Lost__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "NOT(Opportunity__r.IsWon)"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Trip_Fundingd__c.Opportunity_is_Closed_Won__c",
+     "path": "objects/Trip_Fundingd__c/fields/Opportunity_is_Closed_Won__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Opportunity__r.IsWon"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Trip_Fundings__c.Opportunity_is_Closed_Won__c",
+     "path": "objects/Trip_Fundings__c/fields/Opportunity_is_Closed_Won__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF( TEXT(Opportunity__r.StageName) = &quot;Closed Won&quot;, TRUE, FALSE)"
+     ]
+    }
+   ]
+  },
+  "payment-method": {
+   "artifacts": 22,
+   "byKind": {
+    "flow": 13,
+    "flexipage": 9
+   },
+   "items": [
+    {
+     "kind": "flow",
+     "name": "LWI_Transaction_Create_Opportunity",
+     "path": "flows/LWI_Transaction_Create_Opportunity.flow-meta.xml",
+     "hits": 9,
+     "excerpts": [
+      "<name>PaymentMethodTypeFormula</name>",
+      "<expression>CASE({!$Record.Stripe_Payment_Method_Type__c},",
+      "{!$Record.Stripe_Payment_Method_Type__c})</expression>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Transaction_Create_LWI_Recurring_Record",
+     "path": "flows/LWI_Transaction_Create_LWI_Recurring_Record.flow-meta.xml",
+     "hits": 7,
+     "excerpts": [
+      "<name>PaymentMethodTypeFormula</name>",
+      "<expression>CASE({!$Record.Stripe_Payment_Method_Type__c},",
+      "{!$Record.Stripe_Payment_Method_Type__c})</expression>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Event_Registration_newly_created",
+     "path": "flows/Event_Registration_newly_created.flow-meta.xml",
+     "hits": 6,
+     "excerpts": [
+      "<leftValueReference>Get_Event_Registration.Payment_Method__c</leftValueReference>",
+      "<leftValueReference>Get_Event_Registration.Payment_Method__c</leftValueReference>",
+      "<leftValueReference>Get_Event_Registration.Payment_Method__c</leftValueReference>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Recurring_Get_Payment_Method_Details_on_Change",
+     "path": "flows/LWI_Recurring_Get_Payment_Method_Details_on_Change.flow-meta.xml",
+     "hits": 6,
+     "excerpts": [
+      "<description>sends a webhook to make to get the payment method details.</description>",
+      "<description>When the Payment Method Id changes this triggers a Make.com process to go out to Stripe and get the details of that payment method to update the LWI Recurring record.<",
+      "<interviewLabel>LWI Recurring - Get Payment Method Details on Change {!$Flow.CurrentDateTime}</interviewLabel>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Recurring_TEMP_Notify_on_Lapsed_Payment_Method_Change",
+     "path": "flows/LWI_Recurring_TEMP_Notify_on_Lapsed_Payment_Method_Change.flow-meta.xml",
+     "hits": 6,
+     "excerpts": [
+      "<stringValue>Lapsed Recurring Changed Payment Method</stringValue>",
+      "<stringValue>An LWI Recurring in Lapsed Status has changed their Payment Method. &lt;br&gt;&lt;br&gt;  LWI Recurring:  https://water.lightning.force.com/{!$Record.Id} &lt;br&gt; Co",
+      "<description>This is a temporary flow to notify givin@water.cc when the Payment Method changes on a Lapsed recurring record.</description>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Issue_Refund_Screen",
+     "path": "flows/Payment_Issue_Refund_Screen.flow-meta.xml",
+     "hits": 6,
+     "excerpts": [
+      "<field>npe01__Payment_Method__c</field>",
+      "<elementReference>Get_Payment.npe01__Payment_Method__c</elementReference>",
+      "<field>npe01__Payment_Method__c</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Receipt_Amount",
+     "path": "flows/Payment_Receipt_Amount.flow-meta.xml",
+     "hits": 5,
+     "excerpts": [
+      "<label>Payment Method is Blank</label>",
+      "<label>Update Payment Method</label>",
+      "<stringValue>Payment Method</stringValue>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Recurring_Transaction_TEMP_Braintree_Processing_to_LWI_TRX",
+     "path": "flows/LWI_Recurring_Transaction_TEMP_Braintree_Processing_to_LWI_TRX.flow-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "<field>Stripe_Payment_Method_Type__c</field>",
+      "<elementReference>$Record.LWI_Recurring__r.Stripe_Payment_Method_Type__c</elementReference>",
+      "<field>Stripe_Payment_Method__c</field>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Recurring_Transaction_Update_Recurring_Donation_Date",
+     "path": "flows/LWI_Recurring_Transaction_Update_Recurring_Donation_Date.flow-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "<name>Payment_Type</name>",
+      "<label>Payment Type?</label>",
+      "<leftValueReference>$Record.LWI_Recurring__r.Stripe_Payment_Method_Type__c</leftValueReference>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Payment_Create_Validate_Receipt_Amount_Method",
+     "path": "flows/Payment_Create_Validate_Receipt_Amount_Method.flow-meta.xml",
+     "hits": 3,
+     "excerpts": [
+      "<label>Update Payment Method</label>",
+      "<field>npe01__Payment_Method__c</field>",
+      "<elementReference>$Record.npe01__Opportunity__r.stayclassy__Payment_Method__c</elementReference>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Add_Recurring_Details",
+     "path": "flows/Add_Recurring_Details.flow-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<field>npsp__Recurring_Donation_Payment_Method__c</field>",
+      "<elementReference>varNPSPDataId.npsp__Payment_Method__c</elementReference>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_LWI_Giving_Intent_Funding",
+     "path": "flows/Opportunity_LWI_Giving_Intent_Funding.flow-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<field>Payment_Method__c</field>",
+      "<elementReference>Get_Payment_Record.npe01__Payment_Method__c</elementReference>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Grants_Payment",
+     "path": "flexipages/Grants_Payment.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<fieldItem>Record.npe01__Payment_Method__c</fieldItem>",
+      "<identifier>Recordnpe01_Payment_Method_cField</identifier>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "LWI_Recurring_Failed_Payment_1st_atempt",
+     "path": "flexipages/LWI_Recurring_Failed_Payment_1st_atempt.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "Instructions on how to access your account are provided below. Once in your account you can update your payment method and more.&lt;br /&gt;",
+      "<value>To manage your recurring donation create an account or login to my.Water and select &amp;quot;Manage Recurring&amp;quot; from the left-hand navigation menu. From there you c"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "LWI_Recurring_Failed_Payment_Final_attempt",
+     "path": "flexipages/LWI_Recurring_Failed_Payment_Final_attempt.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "Instructions on how to access your account are provided below. Once in your account you can update your payment method and more.&lt;br /&gt;",
+      "<value>To manage your recurring donation create an account or login to my.Water and select &amp;quot;Manage Recurring&amp;quot; from the left-hand navigation menu. From there you c"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "LWI_Statements_Generate_Statement_Screen",
+     "path": "flows/LWI_Statements_Generate_Statement_Screen.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<field>npe01__Payment_Method__c</field>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_and_Confirmation_Gala_Tickets",
+     "path": "flexipages/Donation_Receipt_and_Confirmation_Gala_Tickets.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;strong&gt;Ticket Purchase Id&lt;/strong&gt;:&amp;nbsp;{{{LWI_Transactions__c.Stripe_Payment_Method__c}}}&lt;/p&gt;</value>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Every_Drop_Processing_Payment",
+     "path": "flexipages/Donation_Receipt_Every_Drop_Processing_Payment.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<value>&lt;div&gt;&lt;span style=&quot;font-size:18px;&quot;&gt;&lt;span style=&quot;color:#7f8c8d;&quot;&gt;{{{LWI_Transaction_Processing__c.First_Name__c}}}, thank you for submit"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Gala_Sponsorship",
+     "path": "flexipages/Donation_Receipt_Gala_Sponsorship.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;strong&gt;Donation Id&lt;/strong&gt;:&amp;nbsp;{{{LWI_Transactions__c.Stripe_Payment_Method__c}}}&lt;/p&gt;</value>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Donation_Receipt_Processing_Payment",
+     "path": "flexipages/Donation_Receipt_Processing_Payment.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<value>&lt;div&gt;&lt;span style=&quot;font-size:18px;&quot;&gt;&lt;span style=&quot;color:#7f8c8d;&quot;&gt;{{{LWI_Transaction_Processing__c.First_Name__c}}}, thank you for submit"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Recurring_Pause_Resume_Reminder",
+     "path": "flexipages/Recurring_Pause_Resume_Reminder.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<value>&lt;p style=&quot;color:#333333;font-family:Arial;font-size:16px;font-weight:normal;margin:0;&quot;&gt;To manage your recurring donation, create an account or login to &lt;a"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Vision_Trip_Payment_Receipt_Non_Donation",
+     "path": "flexipages/Vision_Trip_Payment_Receipt_Non_Donation.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "&lt;strong&gt;Payment Type&lt;/strong&gt;: Vision Trip Payment&lt;/p&gt;</value>"
+     ]
+    }
+   ]
+  },
+  "soft-credit": {
+   "artifacts": 37,
+   "byKind": {
+    "flow": 2,
+    "formula": 32,
+    "flexipage": 2,
+    "apex": 1
+   },
+   "items": [
+    {
+     "kind": "flexipage",
+     "name": "NPG_Contact_Record_Page",
+     "path": "flexipages/NPG_Contact_Record_Page.flexipage-meta.xml",
+     "hits": 13,
+     "excerpts": [
+      "<fieldItem>Record.npo02__Soft_Credit_Total__c</fieldItem>",
+      "<identifier>Recordnpo02_Soft_Credit_Total_cField</identifier>",
+      "<fieldItem>Record.npo02__Soft_Credit_This_Year__c</fieldItem>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Opportunity_Update_Contact_role_and_partial_soft_credit",
+     "path": "flows/Opportunity_Update_Contact_role_and_partial_soft_credit.flow-meta.xml",
+     "hits": 7,
+     "excerpts": [
+      "<stringValue>The Opportunity_Update_Contact_role_and_partial_soft_credit-5 invocable process failed to start because no records in your org match the record Id specified. In the en",
+      "<stringValue>The Opportunity_Update_Contact_role_and_partial_soft_credit-5 invocable process failed to start because a valid value wasn&apos;t found. This can happen when entities ",
+      "<description>Update Contact role and partial soft credit</description>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Related_Opp_Create_when_Soft_Credit_is_created",
+     "path": "flows/Related_Opp_Create_when_Soft_Credit_is_created.flow-meta.xml",
+     "hits": 6,
+     "excerpts": [
+      "<description>This process creates a Related Opportunity record when a Soft Credit record is created or updated.</description>",
+      "<expression>if(TEXT({!$Record.Role})=&quot;Soft Credit&quot;, &quot;Soft Credit&quot;, &quot;Matched Donor&quot;)</expression>",
+      "<interviewLabel>Related Opp. - Create when Soft Credit is created {!$Flow.CurrentDateTime}</interviewLabel>"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.First_Gift_Date__c",
+     "path": "objects/Account/fields/First_Gift_Date__c.field-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "ISBLANK(First_Soft_Credit_Date__c),",
+      "ISBLANK(First_Contact_Soft_Credit_Date__c)",
+      "DATE(2998,1,1) - BLANKVALUE(First_Soft_Credit_Date__c, DATE(2998,1,1)),"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Last_Gift_Amount__c",
+     "path": "objects/Account/fields/Last_Gift_Amount__c.field-meta.xml",
+     "hits": 4,
+     "excerpts": [
+      "IF(ISBLANK(Last_Soft_Credit_Amount__c),",
+      "IF(npo02__LastCloseDate__c &gt; Last_Soft_Credit_Date__c ,",
+      "IF(AND(npo02__LastCloseDate__c = Last_Soft_Credit_Date__c, npo02__LastOppAmount__c &gt; Last_Soft_Credit_Amount__c),"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Current_Year_HC_SC__c",
+     "path": "objects/Account/fields/Current_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Current_Year_Soft_Credits__c + npo02__OppAmountThisYear__c + Current_Year_Account_Soft_Credits__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.First_Gift_Date_Last_Year__c",
+     "path": "objects/Account/fields/First_Gift_Date_Last_Year__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF (ISBLANK(First_Soft_Credit_Date_Last_Year__c), First_Hard_Credit_Date_Last_Year__c , IF(First_Hard_Credit_Date_Last_Year__c &lt;= First_Soft_Credit_Date_Last_Year__c,First_Hard_"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.First_Gift_Date_This_Year__c",
+     "path": "objects/Account/fields/First_Gift_Date_This_Year__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF(ISBLANK( First_Soft_Credit_Date_This_Year__c ),  First_Hard_Credit_Date_This_Year__c , IF (First_Hard_Credit_Date_This_Year__c &lt;= First_Soft_Credit_Date_This_Year__c, First_H"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Five_Calendar_Years_Ago__c",
+     "path": "objects/Account/fields/HC_SC_Five_Calendar_Years_Ago__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_SC_Gifts_Five_Calendar_Years_Ago__c +  Soft_Credit_Gifts_Five_Calendar_Year_Ago__c +  Total_Gifts_Five_Calendar_Years_Ago__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Five_Years_Ago__c",
+     "path": "objects/Account/fields/HC_SC_Five_Years_Ago__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_Soft_Credit_Gift_Five_Years_Ago__c + Total_Gifts_Five_Years_Ago__c + Soft_Credit_Gifts_Five_Years_Ago__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Four_Calendar_Years_Ago__c",
+     "path": "objects/Account/fields/HC_SC_Four_Calendar_Years_Ago__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_SC_Gifts_Four_Calendar_Years_Ago__c +  Soft_Credit_Gifts_Four_Calendar_Year_Ago__c +  Total_Gifts_Four_Calendar_Years_Ago__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Four_Years_Ago__c",
+     "path": "objects/Account/fields/HC_SC_Four_Years_Ago__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_Soft_Credit_Gift_Four_Years_Ago__c + Total_Gifts_Four_Years_Ago__c + Soft_Credit_Gifts_Four_Years_Ago__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Last_Calendar_Year__c",
+     "path": "objects/Account/fields/HC_SC_Last_Calendar_Year__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_SC_Gifts_Last_Calendar_Year__c +  Soft_Credit_Gifts_Last_Calendar_Year__c +  Total_Gifts_Last_Calendar_Year__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_This_Calendar_Year__c",
+     "path": "objects/Account/fields/HC_SC_This_Calendar_Year__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_SC_Gifts_This_Calendar_Year__c +  Soft_Credit_Gifts_This_Calendar_Year__c +  Total_Gifts_This_Calendar_Year__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Three_Calendar_Years_Ago__c",
+     "path": "objects/Account/fields/HC_SC_Three_Calendar_Years_Ago__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_SC_Gifts_Three_Calendar_Year_Ago__c + Soft_Credit_Gifts_This_Calendar_Year__c +  Total_Gifts_Three_Calendar_Years_Ago__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Three_Years_Ago__c",
+     "path": "objects/Account/fields/HC_SC_Three_Years_Ago__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_Soft_Credit_Gift_Three_Years_Ago__c + Total_Gifts_Three_Years_Ago__c +  Soft_Credit_Gifts_Three_Years_Ago__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Two_Calendar_Years_Ago__c",
+     "path": "objects/Account/fields/HC_SC_Two_Calendar_Years_Ago__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_SC_Gifts_Two_Calendar_Years_Ago__c + Soft_Credit_Gifts_Two_Calendar_Years_Ago__c + Total_Gifts_Two_Calendar_Years_Ago__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.HC_SC_Two_Years_Ago__c",
+     "path": "objects/Account/fields/HC_SC_Two_Years_Ago__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Account_Soft_Credit_Gifts_Two_Years_Ago__c + npo02__OppAmount2YearsAgo__c + Soft_Credit_Gifts_Two_Years_Ago__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Last_Gift_Date__c",
+     "path": "objects/Account/fields/Last_Gift_Date__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF( ISBLANK(Last_Soft_Credit_Date__c) , npo02__LastCloseDate__c, IF( npo02__LastCloseDate__c &gt;= Last_Soft_Credit_Date__c , npo02__LastCloseDate__c,Last_Soft_Credit_Date__c))"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Last_Soft_Credit_Amount__c",
+     "path": "objects/Account/fields/Last_Soft_Credit_Amount__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF(ISBLANK(Account_Last_Soft_Credit_Amount__c),Household_Last_Soft_Credit_Amount__c,Account_Last_Soft_Credit_Amount__c)"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Last_Soft_Credit_Date__c",
+     "path": "objects/Account/fields/Last_Soft_Credit_Date__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF(ISBLANK(Household_Last_Soft_Credit_Date__c), Account_Last_Soft_Credit_Date__c, Household_Last_Soft_Credit_Date__c)"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Last_Year_Total_HC_SC__c",
+     "path": "objects/Account/fields/Last_Year_Total_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Soft_Credit_Gifts_Last_Year__c + npo02__OppAmountLastYear__c + Account_Soft_Credit_Gifts_Last_Year__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Lifetime_Giving__c",
+     "path": "objects/Account/fields/Lifetime_Giving__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Lifetime_Account_Soft_Credits__c + Lifetime_Soft_Credits__c + npo02__TotalOppAmount__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Total_Gifts_Q1_Last_Year_HC_SC__c",
+     "path": "objects/Account/fields/Total_Gifts_Q1_Last_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Total_Gifts_Q1_Last_Year_Hard_Credit__c  +  Total_Gifts_Q1_Last_Year_Soft_Credit__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Total_Gifts_Q1_This_Year_HC_SC__c",
+     "path": "objects/Account/fields/Total_Gifts_Q1_This_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Total_Gifts_Q1_This_Year_Hard_Credit__c +  Total_Gifts_Q1_This_Year_Soft_Credit__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Total_Gifts_Q2_Last_Year_HC_SC__c",
+     "path": "objects/Account/fields/Total_Gifts_Q2_Last_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Total_Gifts_Q2_Last_Year_Hard_Credit__c  +  Total_Gifts_Q2_Last_Year_Soft_Credit__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Total_Gifts_Q2_This_Year_HC_SC__c",
+     "path": "objects/Account/fields/Total_Gifts_Q2_This_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Total_Gifts_Q2_This_Year_Soft_Credit__c + Total_Gifts_Q2_This_Year_Hard_Credit__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Total_Gifts_Q3_Last_Year_HC_SC__c",
+     "path": "objects/Account/fields/Total_Gifts_Q3_Last_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Total_Gifts_Q3_Last_Year_Hard_Credit__c  +  Total_Gifts_Q3_Last_Year_Soft_Credit__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Total_Gifts_Q3_This_Year_HC_SC__c",
+     "path": "objects/Account/fields/Total_Gifts_Q3_This_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Total_Gifts_Q3_This_Year_Hard_Credit__c + Total_Gifts_Q3_This_Year_Soft_Credit__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Total_Gifts_Q4_Last_Year_HC_SC__c",
+     "path": "objects/Account/fields/Total_Gifts_Q4_Last_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Total_Gifts_Q4_Last_Year_Hard_Credit__c  +  Total_Gifts_Q4_Last_Year_Soft_Credit__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Account.Total_Gifts_Q4_This_Year_HC_SC__c",
+     "path": "objects/Account/fields/Total_Gifts_Q4_This_Year_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Total_Gifts_Q4_This_Year_Hard_Credit__c + Total_Gifts_Q4_This_Year_Soft_Credit__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Contact.Current_Year_Total_HC_SC__c",
+     "path": "objects/Contact/fields/Current_Year_Total_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "npo02__Soft_Credit_This_Year__c + npo02__OppAmountThisYear__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Contact.Last_Year_Total_HC_SC__c",
+     "path": "objects/Contact/fields/Last_Year_Total_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "npo02__Soft_Credit_Last_Year__c + npo02__OppAmountLastYear__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Contact.Total_Gifts_HC_SC__c",
+     "path": "objects/Contact/fields/Total_Gifts_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "npo02__TotalOppAmount__c +  npo02__Soft_Credit_Total__c"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Contact.Two_Years_Ago_Total_HC_SC__c",
+     "path": "objects/Contact/fields/Two_Years_Ago_Total_HC_SC__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "npo02__Soft_Credit_Two_Years_Ago__c +  npo02__OppAmount2YearsAgo__c"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "LWI_Opportunity_Lightning_Page",
+     "path": "flexipages/LWI_Opportunity_Lightning_Page.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<value>npsp__Account_Soft_Credits__r</value>"
+     ]
+    },
+    {
+     "kind": "apex",
+     "name": "KELL_ACCT_ProcessAccountOwnerChange_TEST",
+     "path": "classes/KELL_ACCT_ProcessAccountOwnerChange_TEST.cls",
+     "hits": 1,
+     "excerpts": [
+      "a.Current_Year_Soft_Credits__c = 100;"
+     ]
+    }
+   ]
+  },
+  "matching-gift": {
+   "artifacts": 6,
+   "byKind": {
+    "flow": 3,
+    "formula": 2,
+    "flexipage": 1
+   },
+   "items": [
+    {
+     "kind": "flow",
+     "name": "Opportunity_Update_Contact_role_and_partial_soft_credit",
+     "path": "flows/Opportunity_Update_Contact_role_and_partial_soft_credit.flow-meta.xml",
+     "hits": 9,
+     "excerpts": [
+      "<leftValueReference>SObject.npsp__Matching_Gift__c</leftValueReference>",
+      "<elementReference>SObject.npsp__Matching_Gift__r.Amount</elementReference>",
+      "<elementReference>SObject.npsp__Matching_Gift__c</elementReference>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "Commitment_Record_Page",
+     "path": "flexipages/Commitment_Record_Page.flexipage-meta.xml",
+     "hits": 2,
+     "excerpts": [
+      "<fieldItem>Record.Is_Matching_Gift__c</fieldItem>",
+      "<identifier>RecordIs_Matching_Gift_cField</identifier>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Church_Engagement_Invest_Category_Calculation",
+     "path": "flows/Church_Engagement_Invest_Category_Calculation.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<defaultConnectorLabel>No - Skip matching Gift Catalog Oppties</defaultConnectorLabel>"
+     ]
+    },
+    {
+     "kind": "flow",
+     "name": "Related_Opp_Create_when_Soft_Credit_is_created",
+     "path": "flows/Related_Opp_Create_when_Soft_Credit_is_created.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<label>Rev Goal - Soft Credit and Matching Gift Process</label>"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Commitment__c.Is_Matching_Gift__c",
+     "path": "objects/Commitment__c/fields/Is_Matching_Gift__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "IF (   Opportunity__r.RecordType.Name  = &apos;Matching Donation&apos;,TRUE,FALSE)"
+     ]
+    },
+    {
+     "kind": "formula",
+     "name": "Opportunity.Matched_Gift_Amount__c",
+     "path": "objects/Opportunity/fields/Matched_Gift_Amount__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "if(isblank(npsp__Matching_Gift__c),0,npsp__Matching_Gift__r.Amount )"
+     ]
+    }
+   ]
+  },
+  "anonymous-donor": {
+   "artifacts": 1,
+   "byKind": {
+    "formula": 1
+   },
+   "items": [
+    {
+     "kind": "formula",
+     "name": "Trip_Fundings__c.Anonymous_Donation__c",
+     "path": "objects/Trip_Fundings__c/fields/Anonymous_Donation__c.field-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "Opportunity__r.Anonymous_Donation__c"
+     ]
+    }
+   ]
+  },
+  "fiscal-year-literal": {
+   "artifacts": 3,
+   "byKind": {
+    "flow": 1,
+    "flexipage": 2
+   },
+   "items": [
+    {
+     "kind": "flow",
+     "name": "Church_Engagement_Invest_Category_Calculation",
+     "path": "flows/Church_Engagement_Invest_Category_Calculation.flow-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<description>This formula creates the FY Code (ex FY23) off of the Start Date of the &quot;CurrentFiscalYearStartDate&quot; formula.</description>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "NPG_Home",
+     "path": "flexipages/NPG_Home.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<value>Available_Catalog_Items_FY22FY2_Xsv</value>"
+     ]
+    },
+    {
+     "kind": "flexipage",
+     "name": "NPG_Home_Page",
+     "path": "flexipages/NPG_Home_Page.flexipage-meta.xml",
+     "hits": 1,
+     "excerpts": [
+      "<value>FY23_Goals_by_Donor_Rep_NPG_page_eJy</value>"
+     ]
+    }
+   ]
+  }
+ }
+}
