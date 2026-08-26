@@ -14,7 +14,11 @@ const CARD_ID = /^(CON|FLD|MET|TST)-\d{3}$/;
 const files = process.argv.slice(2);
 if (!files.length) { console.error("Usage: node sync/import-rulings.js <export.json> [...]"); process.exit(1); }
 
+const CARDS = path.join(__dirname, "..", "cards", "cards.json");
 const doc = JSON.parse(fs.readFileSync(TARGET, "utf8"));
+const cardsDoc = JSON.parse(fs.readFileSync(CARDS, "utf8"));
+const cardById = Object.fromEntries(cardsDoc.cards.map((c) => [c.id, c]));
+let cardsChanged = false;
 const have = new Set(doc.rulings.map((r) => r.responseId));
 
 let added = 0, skippedDup = 0;
@@ -26,6 +30,20 @@ for (const file of files) {
   if (payload.format !== "lwi-definition-ledger-rulings" || !Array.isArray(payload.rulings)) {
     console.error(`${file}: not a ledger rulings export — skipped`);
     continue;
+  }
+  // v2 payloads carry facilitator closures: apply the status change to cards.json
+  for (const cl of payload.closures || []) {
+    if (!cl.responseId || have.has(cl.responseId)) { if (cl.responseId) skippedDup++; continue; }
+    const card = cardById[String(cl.cardId || "").trim().toUpperCase()];
+    if (!card) { problems.push(cl.responseId + ": closure for unknown card " + cl.cardId); continue; }
+    if (card.status !== "open") { problems.push(cl.responseId + ": closure for " + card.id + " but it is already " + card.status + " — skipped"); continue; }
+    if (!["closed-unified", "closed-split"].includes(cl.outcome)) { problems.push(cl.responseId + ": bad closure outcome " + cl.outcome); continue; }
+    card.status = cl.outcome;
+    card.closure = { outcome: cl.outcome, note: cl.note || undefined, closedBy: cl.closedBy || undefined, closedAt: cl.recordedAt || "", responseId: cl.responseId };
+    doc.rulings.push({ responseId: cl.responseId, cardId: card.id, team: "(facilitator)", ruling: "Close: " + (cl.outcome === "closed-split" ? "context split" : "unified"), rationale: cl.note || undefined, respondent: cl.closedBy || undefined, submitted: cl.recordedAt || "", importedFrom: path.basename(file), kind: "closure" });
+    have.add(cl.responseId);
+    cardsChanged = true;
+    added++;
   }
   for (const r of payload.rulings) {
     if (!r.responseId) continue;
@@ -52,6 +70,7 @@ for (const file of files) {
 }
 
 fs.writeFileSync(TARGET, JSON.stringify(doc, null, 1));
+if (cardsChanged) { fs.writeFileSync(CARDS, JSON.stringify(cardsDoc, null, 1)); console.log("cards.json updated: closure status changes applied"); }
 console.log(`imported ${added} new ruling(s); ${skippedDup} duplicate(s) skipped; total ${doc.rulings.length}`);
 if (problems.length) {
   console.log("NEEDS ATTENTION:");

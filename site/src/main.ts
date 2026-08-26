@@ -3,8 +3,9 @@ import decisionData from "../../decisions/rulings.json";
 import graph from "./explorer-graph.json";
 import { groupOf } from "./decision-groups";
 import {
-  pendingRulings, recordRuling, removeRuling, clearRulings,
-  reviewerName, setReviewerName, exportPayload,
+  pendingRulings, recordRuling, removeRuling,
+  pendingClosures, recordClosure, removeClosure, pendingClosureFor,
+  clearAll, reviewerName, setReviewerName, exportPayload,
 } from "./ruling-store";
 
 type Card = (typeof cardData.cards)[number];
@@ -80,18 +81,19 @@ function rulingsFor(cardId: string): Ruling[] {
   return allRulings().filter((r) => r.cardId === cardId);
 }
 
-// ---------- review stage (derived) ----------
+// ---------- review stage (derived; a pending local closure settles a card) ----------
 
 type Stage = "awaiting" | "in-review" | "ready" | "settled";
 const STAGE_META: Record<Stage, { label: string; hint: string }> = {
   "awaiting":  { label: "Awaiting review", hint: "no team has ruled yet" },
   "in-review": { label: "In review", hint: "some invited teams have ruled" },
   "ready":     { label: "Ready to close", hint: "every invited team has ruled — facilitator closes" },
-  "settled":   { label: "Settled", hint: "closed or standing decisions — frozen" },
+  "settled":   { label: "Settled", hint: "closed or standing decisions — drag a card here to close it" },
 };
 
 function stageOf(c: Card): Stage {
   if (c.status !== "open") return "settled";
+  if (pendingClosureFor(c.id)) return "settled";
   const ruledTeams = new Set(rulingsFor(c.id).map((r) => r.team));
   const ruledInvited = c.invitedTeams.filter((t) => ruledTeams.has(t));
   if (ruledInvited.length === 0) return "awaiting";
@@ -112,8 +114,10 @@ function tileHtml(c: Card): string {
   const fw = e.internalOnly
     ? `<span class="fw internal">internal-only</span>`
     : e.frameworks.map((f) => `<span class="fw">${esc(f)}</span>`).join("");
+  const pc = pendingClosureFor(c.id);
+  const draggable = c.status === "open" && !pc;
   return `
-  <button class="tile" data-card="${c.id}" type="button">
+  <button class="tile" data-card="${c.id}" type="button" ${draggable ? `draggable="true"` : ""}>
     <div class="tile-top">
       <span class="tid">${c.id}</span>
       <span class="ttype">${c.type}</span>
@@ -125,6 +129,7 @@ function tileHtml(c: Card): string {
       ${e.records ? `<span>${e.records.toLocaleString()} recs</span>` : ""}
       ${e.conflicts.length ? `<span>⚠ ${e.conflicts.length}</span>` : ""}
       ${fw}
+      ${pc ? `<span class="fw internal">${pc.outcome === "closed-split" ? "closing: split" : "closing: unified"} · pending sync</span>` : ""}
     </div>
   </button>`;
 }
@@ -138,7 +143,7 @@ function boardHtml(): string {
   const totals: Record<Stage, number> = { "awaiting": 0, "in-review": 0, "ready": 0, "settled": 0 };
   for (const c of cardData.cards) totals[stageOf(c)]++;
   return (Object.keys(STAGE_META) as Stage[]).map((s) => `
-    <div class="col col-${s}">
+    <div class="col col-${s}" data-stage="${s}">
       <div class="col-head">
         <span class="col-title">${STAGE_META[s].label}</span>
         <span class="col-count">${teamFilter === "All" ? byStage[s].length : byStage[s].length + " of " + totals[s]}</span>
@@ -157,14 +162,18 @@ function filterBarHtml(): string {
 
 function sessionBarHtml(): string {
   const n = pendingRulings().length;
+  const m = pendingClosures().length;
+  const parts = [`${n} ruling${n === 1 ? "" : "s"}`];
+  if (m) parts.push(`${m} closure${m === 1 ? "" : "s"}`);
+  const any = n + m > 0;
   return `
   <div class="session-bar">
     <label class="sb-name">Your name
       <input class="sb-name-input" type="text" placeholder="stamped on your rulings" value="${esc(reviewerName())}">
     </label>
-    <span class="sb-count">${n} ruling${n === 1 ? "" : "s"} recorded this session</span>
-    <button class="rule-btn sb-export" type="button" ${n ? "" : "disabled"}>Download rulings file</button>
-    <button class="sb-clear" type="button" ${n ? "" : "disabled"}>clear</button>
+    <span class="sb-count">${parts.join(" · ")} recorded this session</span>
+    <button class="rule-btn sb-export" type="button" ${any ? "" : "disabled"}>Download rulings file</button>
+    <button class="sb-clear" type="button" ${any ? "" : "disabled"}>clear</button>
   </div>`;
 }
 
@@ -187,7 +196,53 @@ function render(): void {
     read-only live aggregates. Metadata only — no donor or record data.
   </footer>
 </main>
-<div class="overlay" id="overlay" hidden></div>`;
+<div class="overlay" id="overlay" hidden></div>
+<div class="toast" id="toast" hidden></div>`;
+}
+
+function toast(msg: string): void {
+  const t = document.getElementById("toast")!;
+  t.textContent = msg;
+  t.hidden = false;
+  window.setTimeout(() => { t.hidden = true; }, 3200);
+}
+
+// ---------- closure dialog ----------
+
+function closureDialogHtml(c: Card, warn: boolean): string {
+  return `
+  <div class="sheet closure-sheet" role="dialog" aria-label="Close ${c.id}">
+    <button class="close" type="button" aria-label="Cancel">×</button>
+    <h2>Close ${c.id}</h2>
+    <p class="summary-text">${esc(c.title)}</p>
+    ${warn ? `<p class="close-warn">Not every invited team has ruled yet. Closing now is a facilitator override — say why in the note.</p>` : ""}
+    <div class="rule-row">
+      <label>Outcome
+        <select class="cl-outcome">
+          <option value="closed-unified">Unified — teams converged on one ruling</option>
+          <option value="closed-split">Context split — divergent rulings stand, each in its context</option>
+        </select>
+      </label>
+    </div>
+    <label class="rp-rationale-label">Closing note (optional${warn ? ", strongly encouraged" : ""})
+      <textarea class="cl-note" rows="2" placeholder="One line on the outcome — it lands in the permanent record."></textarea>
+    </label>
+    <div class="rule-row">
+      <button class="rule-btn cl-confirm" type="button" data-card="${c.id}">Close card — pending sync</button>
+      <button class="sb-clear cl-cancel" type="button">cancel</button>
+    </div>
+  </div>`;
+}
+
+function openClosureDialog(cardId: string): void {
+  const c = cardById[cardId];
+  if (!c) return;
+  if (c.status !== "open") { toast(`${cardId} is already settled.`); return; }
+  if (pendingClosureFor(cardId)) { toast(`${cardId} already has a pending closure — undo it from the card first.`); return; }
+  const warn = stageOf(c) !== "ready";
+  const ov = document.getElementById("overlay")!;
+  ov.innerHTML = closureDialogHtml(c, warn);
+  ov.hidden = false;
 }
 
 // ---------- detail overlay ----------
@@ -195,6 +250,7 @@ function render(): void {
 function detailHtml(c: Card): string {
   const e = enrich(c);
   const rows = rulingsFor(c.id);
+  const pc = pendingClosureFor(c.id);
   const rulingItems = rows.map((r) => `
     <li class="${r.pending ? "pending" : ""}"><span class="team">${esc(r.team)}</span>
       <strong>${esc(r.ruling)}</strong>
@@ -208,7 +264,16 @@ function detailHtml(c: Card): string {
     `<div class="entline"><span>${esc(x.label)}</span><span class="n">${x.recordCount == null ? "—" : x.recordCount.toLocaleString()}</span></div>`).join("");
   const conflicts = e.conflicts.map((x) => `<div class="confline">⚠ ${esc(x.title)}</div>`).join("");
   const related = e.related.map((id) => `<button class="rel-chip" data-card="${id}" type="button">${id}</button>`).join("");
-  const panel = c.status === "open" ? `
+  const closureBlock = pc ? `
+    <div class="pending-closure">
+      Closing as <strong>${pc.outcome === "closed-split" ? "context split" : "unified"}</strong>
+      ${pc.note ? `— ${esc(pc.note)}` : ""}
+      <span class="src">${esc(pc.closedBy ?? "")} · pending sync</span>
+      <button class="rp-undo cl-undo" data-rid="${pc.responseId}" type="button">undo close</button>
+    </div>` : "";
+  const panel = c.status !== "open" || pc
+    ? `<p class="frozen">${pc ? "" : "Frozen — later changes supersede."}</p>`
+    : `
     <div class="rule-panel" data-card="${c.id}">
       <h4>Record your team's ruling</h4>
       <div class="rule-row">
@@ -222,9 +287,10 @@ function detailHtml(c: Card): string {
       </label>
       <div class="rule-row">
         <button class="rule-btn rp-submit" type="button">Record ruling</button>
+        <button class="sb-clear dt-close-card" data-card="${c.id}" type="button">close this card (facilitator)</button>
         <span class="rp-msg" role="status"></span>
       </div>
-    </div>` : `<p class="frozen">Frozen — later changes supersede.</p>`;
+    </div>`;
 
   return `
   <div class="sheet" role="dialog" aria-label="${esc(c.title)}">
@@ -242,6 +308,7 @@ function detailHtml(c: Card): string {
       <div><b>${esc(e.internalOnly ? "internal-only" : e.frameworks.join(", "))}</b><span>framework coverage</span></div>
       <div><b>${c.invitedTeams.length}</b><span>teams invited</span></div>
     </div>
+    ${closureBlock}
     ${conflicts ? `<h4>Conflicts this card settles</h4>${conflicts}` : ""}
     <h4>Evidence</h4><ul class="evidence">${evidence}</ul>
     <h4>Candidate definitions</h4><ul class="candidates">${candidates}</ul>
@@ -282,6 +349,52 @@ render();
 // Deep links (#CON-005) from the explorer and shared URLs open the overlay.
 if (location.hash.length > 1) openDetail(location.hash.slice(1));
 
+// ---------- drag & drop: the only meaningful drag is INTO Settled (= close) ----------
+
+let draggedCard: string | null = null;
+
+document.addEventListener("dragstart", (ev) => {
+  const tile = (ev.target as HTMLElement).closest<HTMLElement>(".tile");
+  if (!tile) return;
+  draggedCard = tile.dataset.card!;
+  ev.dataTransfer?.setData("text/plain", draggedCard);
+  tile.classList.add("dragging");
+  document.querySelector(".col-settled")?.classList.add("drop-ok");
+});
+
+document.addEventListener("dragend", (ev) => {
+  (ev.target as HTMLElement).closest(".tile")?.classList.remove("dragging");
+  document.querySelector(".col-settled")?.classList.remove("drop-ok", "drop-hover");
+  draggedCard = null;
+});
+
+document.addEventListener("dragover", (ev) => {
+  const col = (ev.target as HTMLElement).closest<HTMLElement>(".col");
+  if (!col || !draggedCard) return;
+  ev.preventDefault(); // allow drop everywhere so we can explain rejections
+  if (col.dataset.stage === "settled") col.classList.add("drop-hover");
+});
+
+document.addEventListener("dragleave", (ev) => {
+  const col = (ev.target as HTMLElement).closest<HTMLElement>(".col");
+  if (col?.dataset.stage === "settled") col.classList.remove("drop-hover");
+});
+
+document.addEventListener("drop", (ev) => {
+  const col = (ev.target as HTMLElement).closest<HTMLElement>(".col");
+  if (!col || !draggedCard) return;
+  ev.preventDefault();
+  const cardId = draggedCard;
+  const target = col.dataset.stage as Stage;
+  const from = stageOf(cardById[cardId]);
+  document.querySelector(".col-settled")?.classList.remove("drop-ok", "drop-hover");
+  if (target === "settled") {
+    openClosureDialog(cardId);
+  } else if (target !== from) {
+    toast("Columns are derived from rulings — record a ruling to move this card. Only dropping on Settled (= close) is an action.");
+  }
+});
+
 // ---------- events ----------
 
 document.addEventListener("change", (ev) => {
@@ -297,7 +410,7 @@ document.addEventListener("input", (ev) => {
 });
 
 document.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape" && openCardId) closeDetail();
+  if (ev.key === "Escape" && !document.getElementById("overlay")!.hidden) closeDetail();
 });
 
 document.addEventListener("click", (ev) => {
@@ -308,6 +421,26 @@ document.addEventListener("click", (ev) => {
 
   const rel = t.closest<HTMLButtonElement>(".rel-chip");
   if (rel) { openDetail(rel.dataset.card!); return; }
+
+  const clConfirm = t.closest<HTMLButtonElement>(".cl-confirm");
+  if (clConfirm) {
+    const cardId = clConfirm.dataset.card!;
+    const sheet = clConfirm.closest<HTMLElement>(".closure-sheet")!;
+    const outcome = sheet.querySelector<HTMLSelectElement>(".cl-outcome")!.value as "closed-unified" | "closed-split";
+    const note = sheet.querySelector<HTMLTextAreaElement>(".cl-note")!.value.trim();
+    recordClosure({ cardId, outcome, note: note || undefined, closedBy: reviewerName() || undefined });
+    closeDetail();
+    rerender();
+    toast(`${cardId} closing as ${outcome === "closed-split" ? "context split" : "unified"} — pending sync. Undo from the card.`);
+    return;
+  }
+  if (t.closest(".cl-cancel")) { closeDetail(); return; }
+
+  const dtClose = t.closest<HTMLButtonElement>(".dt-close-card");
+  if (dtClose) { openClosureDialog(dtClose.dataset.card!); return; }
+
+  const clUndo = t.closest<HTMLButtonElement>(".cl-undo");
+  if (clUndo) { removeClosure(clUndo.dataset.rid!); rerender(); return; }
 
   if (t.closest(".close") || (t as HTMLElement).id === "overlay") { closeDetail(); return; }
 
@@ -333,7 +466,7 @@ document.addEventListener("click", (ev) => {
   }
 
   const undo = t.closest<HTMLButtonElement>(".rp-undo");
-  if (undo) { removeRuling(undo.dataset.rid!); rerender(); return; }
+  if (undo && !undo.classList.contains("cl-undo")) { removeRuling(undo.dataset.rid!); rerender(); return; }
 
   if (t.closest(".sb-export")) {
     const blob = new Blob([exportPayload()], { type: "application/json" });
@@ -347,9 +480,9 @@ document.addEventListener("click", (ev) => {
     return;
   }
 
-  if (t.closest(".sb-clear")) {
-    if (confirm("Discard all rulings recorded in this browser? Only do this after your file has been imported.")) {
-      clearRulings();
+  if (t.closest(".sb-clear") && !t.closest(".cl-cancel") && !t.closest(".dt-close-card")) {
+    if (confirm("Discard all rulings AND closures recorded in this browser? Only do this after your file has been imported.")) {
+      clearAll();
       rerender();
     }
   }

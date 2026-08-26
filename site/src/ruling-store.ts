@@ -1,8 +1,8 @@
 /**
- * Local ruling capture — no external tools, no backend.
- * Rulings record into localStorage instantly, render on the card as
+ * Local capture — no external tools, no backend.
+ * Rulings AND closures record into localStorage instantly, render as
  * "pending sync", and export as a JSON file the facilitator imports with
- * sync/import-rulings.js. Git history of decisions/ stays the audit trail.
+ * sync/import-rulings.js. Git history of decisions/ + cards/ is the audit trail.
  */
 export interface LocalRuling {
   responseId: string;
@@ -14,42 +14,79 @@ export interface LocalRuling {
   recordedAt: string;
 }
 
+export interface LocalClosure {
+  responseId: string;
+  cardId: string;
+  outcome: "closed-unified" | "closed-split";
+  note?: string;
+  closedBy?: string;
+  recordedAt: string;
+}
+
 const KEY = "ledger-rulings-v1";
+const CLOSE_KEY = "ledger-closures-v1";
 const NAME_KEY = "ledger-reviewer-name";
 
-function read(): LocalRuling[] {
+function readList<T>(key: string): T[] {
   try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as LocalRuling[]) : [];
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T[]) : [];
   } catch { return []; }
 }
 
-function write(rows: LocalRuling[]): void {
-  try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch { /* private mode: session-only */ }
+function writeList<T>(key: string, rows: T[]): void {
+  try { localStorage.setItem(key, JSON.stringify(rows)); } catch { /* private mode: session-only */ }
 }
 
+const newId = () =>
+  crypto.randomUUID?.() ?? `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+// ---- rulings ----
+
 export function pendingRulings(): LocalRuling[] {
-  return read();
+  return readList<LocalRuling>(KEY);
 }
 
 export function recordRuling(r: Omit<LocalRuling, "responseId" | "recordedAt">): LocalRuling {
-  const full: LocalRuling = {
-    ...r,
-    responseId: (crypto.randomUUID?.() ?? `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`),
-    recordedAt: new Date().toISOString(),
-  };
-  const rows = read();
+  const full: LocalRuling = { ...r, responseId: newId(), recordedAt: new Date().toISOString() };
+  const rows = readList<LocalRuling>(KEY);
   rows.push(full);
-  write(rows);
+  writeList(KEY, rows);
   return full;
 }
 
 export function removeRuling(responseId: string): void {
-  write(read().filter((r) => r.responseId !== responseId));
+  writeList(KEY, readList<LocalRuling>(KEY).filter((r) => r.responseId !== responseId));
 }
 
-export function clearRulings(): void {
-  write([]);
+// ---- closures (facilitator action: drag to Settled, or Close button) ----
+
+export function pendingClosures(): LocalClosure[] {
+  return readList<LocalClosure>(CLOSE_KEY);
+}
+
+export function recordClosure(c: Omit<LocalClosure, "responseId" | "recordedAt">): LocalClosure {
+  const full: LocalClosure = { ...c, responseId: newId(), recordedAt: new Date().toISOString() };
+  // one pending closure per card — replacing supersedes the previous local one
+  const rows = readList<LocalClosure>(CLOSE_KEY).filter((x) => x.cardId !== c.cardId);
+  rows.push(full);
+  writeList(CLOSE_KEY, rows);
+  return full;
+}
+
+export function removeClosure(responseId: string): void {
+  writeList(CLOSE_KEY, readList<LocalClosure>(CLOSE_KEY).filter((r) => r.responseId !== responseId));
+}
+
+export function pendingClosureFor(cardId: string): LocalClosure | undefined {
+  return readList<LocalClosure>(CLOSE_KEY).find((c) => c.cardId === cardId);
+}
+
+// ---- session ----
+
+export function clearAll(): void {
+  writeList(KEY, []);
+  writeList(CLOSE_KEY, []);
 }
 
 export function reviewerName(): string {
@@ -64,9 +101,10 @@ export function exportPayload(): string {
   return JSON.stringify(
     {
       format: "lwi-definition-ledger-rulings",
-      version: 1,
+      version: 2,
       exported: new Date().toISOString(),
-      rulings: read(),
+      rulings: readList<LocalRuling>(KEY),
+      closures: readList<LocalClosure>(CLOSE_KEY),
     },
     null,
     1,

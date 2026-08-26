@@ -158,3 +158,27 @@ li { margin-bottom: .45rem; }
 .rel-chip { font: inherit; font-size: .76rem; font-weight: 700; color: var(--accent);
   background: var(--accent-soft); border: none; border-radius: 5px;
   padding: .2rem .55rem; margin: 0 .3rem .3rem 0; cursor: pointer; }
+
+/* ---- drag & drop + closure ---- */
+.tile.dragging { opacity: .45; }
+.col.drop-ok { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.col.drop-hover { background: var(--accent-soft); }
+.toast { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--ground); padding: .6rem 1.1rem;
+  border-radius: 8px; font-size: .85rem; max-width: 34rem; z-index: 90; }
+.close-warn { background: var(--warn-soft); color: var(--warn); border-radius: 6px;
+  padding: .5rem .8rem; font-size: .85rem; }
+.pending-closure { border: 1.5px dashed var(--accent); border-radius: 6px;
+  padding: .6rem .8rem; margin: .8rem 0 0; font-size: .88rem; }
+.closure-sheet { max-width: 34rem; }
+.cl-outcome { font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 5px; padding: .4rem .5rem; }
+
+/* ---- fixes: sheet corner reserved for the close ×; closure dialog styling ---- */
+.sheet .tile-top { padding-right: 2.4rem; }
+.sheet h2 { padding-right: 2.2rem; }
+.sheet .close { line-height: 1; padding: .2rem .3rem; background: var(--surface); border-radius: 6px; }
+.closure-sheet label { display: flex; flex-direction: column; gap: .25rem;
+  font-size: .78rem; font-weight: 600; color: var(--soft); }
+.cl-note { width: 100%; font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 5px; padding: .4rem .5rem; resize: vertical; }
