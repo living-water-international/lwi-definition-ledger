@@ -134,11 +134,14 @@ function boardHtml(): string {
     teamFilter === "All" || c.invitedTeams.includes(teamFilter));
   const byStage: Record<Stage, Card[]> = { "awaiting": [], "in-review": [], "ready": [], "settled": [] };
   for (const c of visible) byStage[stageOf(c)].push(c);
+  // Unfiltered totals so a team filter never hides the size of the whole queue
+  const totals: Record<Stage, number> = { "awaiting": 0, "in-review": 0, "ready": 0, "settled": 0 };
+  for (const c of cardData.cards) totals[stageOf(c)]++;
   return (Object.keys(STAGE_META) as Stage[]).map((s) => `
     <div class="col col-${s}">
       <div class="col-head">
         <span class="col-title">${STAGE_META[s].label}</span>
-        <span class="col-count">${byStage[s].length}</span>
+        <span class="col-count">${teamFilter === "All" ? byStage[s].length : byStage[s].length + " of " + totals[s]}</span>
         <div class="col-hint">${STAGE_META[s].hint}</div>
       </div>
       ${byStage[s].map(tileHtml).join("") || `<div class="col-empty">—</div>`}
