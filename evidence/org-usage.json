@@ -1,0 +1,208 @@
+{
+ "provenance": {
+  "generated": "2026-08-26T14:41:56.053Z",
+  "source": {
+   "org": "prod (00D2E000001FEkYUAW)",
+   "access": "read-only aggregates"
+  },
+  "tool": "extract/org-usage.js",
+  "note": "Aggregate counts only. No record-level data, no currency sums."
+ },
+ "recordCounts": {
+  "Account": 175868,
+  "AccountPlan": 1457,
+  "AccountPlanObjective": 1457,
+  "AccountPlanObjectiveMeasure": 1457,
+  "AccountPlanObjMeasRela": 23,
+  "Account_Assignment__c": 45,
+  "ActionPlan": 527,
+  "ActionPlanItemDependency": 4107,
+  "Activity_Engagement__c": 29893,
+  "Admin_Note__c": 36,
+  "Airport__c": 6,
+  "Associated_Institutions__c": 282,
+  "Campaign": 14775,
+  "CampaignMember": 198200,
+  "Case": 293,
+  "Catalog_Bundle__c": 1,
+  "Catalog_Connector__c": 5821,
+  "Catalog__c": 7918,
+  "Church_Engagement__c": 9608,
+  "Commitment_Detail__c": 2849,
+  "Commitment__c": 7985,
+  "Community_Served__c": 48859,
+  "Community__c": 13959,
+  "Constituent_Solicitor__c": 0,
+  "Contact": 186790,
+  "Country_Plan__c": 71,
+  "Credentials_Share__c": 1,
+  "Donor_Report__c": 675,
+  "Earned_Revenue__c": 339,
+  "Event_Expenses__c": 78,
+  "Event_Guest__c": 814,
+  "Event_Registration__c": 150,
+  "Event_Table_Group__c": 158,
+  "Event_Table__c": 90,
+  "Form_Response__c": 58643,
+  "Form_Submission__c": 0,
+  "Frequent_Flyer_Number__c": 0,
+  "Fundraising_Package__c": 3812,
+  "Geographic_Area__c": 16070,
+  "Gift_Solicitor__c": 85889,
+  "Grant_Approval__c": 1,
+  "Grant_Funder__c": 280,
+  "Grant_Output__c": 0,
+  "Grant_Program__c": 169,
+  "Grant__c": 206,
+  "Guest_List_Entry__c": 1089,
+  "Help_Request_Ticket__c": 63,
+  "Hotel_Confirmation_Number__c": 0,
+  "IDW_Revenue_Goal__c": 5292,
+  "Lead": 3122,
+  "Legacy_Giving__c": 594,
+  "LWI_Engagement_Plan_Task_Template__c": 184,
+  "LWI_Engagement_Plan_Template__c": 48,
+  "LWI_Engagement_Plan__c": 2647,
+  "LWI_Follower__c": 56,
+  "LWI_Giving_Intent_Fundings__c": 165,
+  "LWI_Giving_Intent__c": 110,
+  "LWI_Media__c": 403,
+  "LWI_Moments__c": 264,
+  "LWI_Notification__c": 243,
+  "LWI_Reactions__c": 94,
+  "LWI_Recurring_Transaction__c": 22417,
+  "LWI_Recurring__c": 1146,
+  "LWI_Statements__c": 5599,
+  "LWI_Transactions__c": 31075,
+  "LWI_Transaction_Allocation__c": 3334,
+  "LWI_Transaction_Processing__c": 5,
+  "myWater_User__c": 1979,
+  "New_Geographic_Area__c": 5740,
+  "NEW_Water_System__c": 10914,
+  "npsp__General_Accounting_Unit__c": 275,
+  "Operations_Maintenance__c": 31401,
+  "Opportunity": 452492,
+  "OpportunityContactRole": 529100,
+  "org_org_relationship__c": 685,
+  "Plan_Item__c": 994,
+  "Program_Activity__c": 60590,
+  "Program__c": 42,
+  "Project_Activity_Association__c": 34494,
+  "Project__c": 8810,
+  "Related_Opportunity__c": 78347,
+  "Related_Tag__c": 711,
+  "Report_Commitment__c": 0,
+  "RevGoalSetting__c": 1,
+  "Salesforce_Help_Request__c": 63,
+  "Special_Request__c": 1588,
+  "Survey_Response_Mapping__c": 1,
+  "Survey_Response__c": 0,
+  "Survey_Version__c": 214,
+  "Survey__c": 67,
+  "Tag__c": 13,
+  "Third_Party_Data__c": 25502,
+  "Trips_Booking_Request__c": 688,
+  "Trip_Fundingd__c": 0,
+  "Trip_Fundings__c": 6315,
+  "Trip_Member_Documents__c": 2053,
+  "Trip_Project_Sponsorship__c": 166,
+  "Trip_Survey__c": 414,
+  "Trip_Team_Members__c": 2212,
+  "Trip_Team_Settings__c": 1,
+  "Trip_Team__c": 412,
+  "Trip__c": 2487,
+  "User": 762,
+  "Water_System__c": 7255,
+  "Westfall_Gold__c": 5243,
+  "Work_Item__c": 39056
+ },
+ "countErrors": [],
+ "fieldPopulation": [
+  {
+   "object": "Account",
+   "total": 175868,
+   "fields": [
+    {
+     "field": "Prospect_Status__c",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Prospect_Classification__c",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Latest_Donor_Lifecycle__c",
+     "populated": 1178,
+     "pct": 0.7
+    },
+    {
+     "field": "Church_Engagement_Level__c",
+     "populated": 317,
+     "pct": 0.2
+    },
+    {
+     "field": "Engagement_in_WASH__c",
+     "populated": 1411,
+     "pct": 0.8
+    }
+   ]
+  },
+  {
+   "object": "Contact",
+   "total": 186790,
+   "fields": [
+    {
+     "field": "Prospect_Status__c",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Prospect_Classification__c",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Living_Water_Engagement_Interests__c",
+     "populated": 0,
+     "pct": 0
+    }
+   ]
+  }
+ ],
+ "opportunityRecordTypes": [
+  {
+   "recordType": "Donation",
+   "records": 444880
+  },
+  {
+   "recordType": "Matching Donation",
+   "records": 6283
+  },
+  {
+   "recordType": "Major Gift",
+   "records": 649
+  },
+  {
+   "recordType": "In-Kind Gift",
+   "records": 406
+  },
+  {
+   "recordType": "Earned Revenue",
+   "records": 204
+  },
+  {
+   "recordType": "Grant",
+   "records": 63
+  },
+  {
+   "recordType": "Non-Donation",
+   "records": 4
+  },
+  {
+   "recordType": "Registration Fee",
+   "records": 3
+  }
+ ]
+}

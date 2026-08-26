@@ -1,0 +1,2540 @@
+{
+ "provenance": {
+  "generated": "2026-08-26T14:36:03.601Z",
+  "source": {
+   "repo": "living-water-international/salesforce-production-main",
+   "revision": "facd04c9c2889991085f250e503f51a277761529"
+  },
+  "tool": "extract/sfdx-objects.js",
+  "note": "Metadata only. No record-level data."
+ },
+ "count": 421,
+ "edges": [
+  {
+   "from": "Account",
+   "to": "Contact",
+   "field": "Business_Owner__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "Community__c",
+   "field": "Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "gfsurveys__Survey__c",
+   "field": "Form_Name__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "Geographic_Area__c",
+   "field": "Implementer_Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "LWI_Giving_Intent__c",
+   "field": "Latest_LWI_Giving_Intent__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "Westfall_Gold__c",
+   "field": "Latest_Westfall_Gold__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "npsp__Level__c",
+   "field": "Level__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "Contact",
+   "field": "npe01__One2OneContact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "npsp__Batch__c",
+   "field": "npsp__Batch__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "npsp__Level__c",
+   "field": "Previous_Level__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "New_Geographic_Area__c",
+   "field": "Primary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "Contact",
+   "field": "Primary_Solicitor__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "New_Geographic_Area__c",
+   "field": "Program_Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "User",
+   "field": "Prospect_Owner__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "New_Geographic_Area__c",
+   "field": "Secondary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "User",
+   "field": "Secondary_Owner__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "gfsurveys__Submission__c",
+   "field": "Submission__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "Contact",
+   "field": "Trip_Team_Sponsor_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "Account",
+   "field": "Trip_Team_Sponsor_Organization__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account",
+   "to": "Trip__c",
+   "field": "Trip__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account_Assignment__c",
+   "to": "Account_Assignment__c",
+   "field": "ParentAccount_Assignment__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Account_Assignment__c",
+   "to": "User",
+   "field": "User__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "ActionPlan",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Activity_Engagement__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Activity_Engagement__c",
+   "to": "Program_Activity__c",
+   "field": "Program_Activity__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Admin_Note__c",
+   "to": "Salesforce_Help_Request__c",
+   "field": "Salesforce_Help_Request__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Associated_Institutions__c",
+   "to": "Account",
+   "field": "Account_Local_Institution__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Associated_Institutions__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Board_Giving__c",
+   "to": "bcm__Board_Committee_Member__c",
+   "field": "Board_Member__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Board_Giving__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Board_Term__c",
+   "to": "bcm__Board_Committee_Member__c",
+   "field": "Board_Member__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Campaign",
+   "to": "kell01__Fund__c",
+   "field": "kell01__Primary_Fund__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Campaign",
+   "to": "stayclassy__Classy_API_Request__c",
+   "field": "stayclassy__Classy_API_Request__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Campaign",
+   "to": "Campaign",
+   "field": "stayclassy__Classy_Fundraising_Team__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Campaign",
+   "to": "Campaign",
+   "field": "stayclassy__Classy_Parent_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Campaign",
+   "to": "Contact",
+   "field": "stayclassy__sf_contact_id__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Campaign",
+   "to": "stayclassy__sc_designation__c",
+   "field": "stayclassy__sf_designation_id__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Campaign",
+   "to": "stayclassy__Classy_Team__c",
+   "field": "stayclassy__Team__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Campaign",
+   "to": "kell01__Fund__c",
+   "field": "SYS_Kell_Fund__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "CampaignMember",
+   "to": "Event_Table_Group__c",
+   "field": "Event_Table_Group_as_Captain__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "CampaignMember",
+   "to": "Event_Table_Group__c",
+   "field": "Event_Table_Group_as_Member__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "CampaignMember",
+   "to": "stayclassy__Classy_Team__c",
+   "field": "stayclassy__Classy_Team__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Case",
+   "to": "User",
+   "field": "Request_User__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Catalog_Connector__c",
+   "to": "Catalog__c",
+   "field": "Catalog__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Catalog_Connector__c",
+   "to": "Community__c",
+   "field": "Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Catalog_Connector__c",
+   "to": "Program_Activity__c",
+   "field": "Program_Activity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Catalog_Connector__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Catalog__c",
+   "to": "Catalog_Bundle__c",
+   "field": "Catalog_Bundle__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Catalog__c",
+   "to": "Program_Activity__c",
+   "field": "Program_Activity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Catalog__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Church_Engagement__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Church_Engagement__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Church_Engagement__c",
+   "to": "gfsurveys__Survey__c",
+   "field": "Form_Name__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Church_Engagement__c",
+   "to": "Lead",
+   "field": "Lead__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Church_Engagement__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Church_Engagement__c",
+   "to": "gfsurveys__Submission__c",
+   "field": "Submission__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment_Detail__c",
+   "to": "Commitment__c",
+   "field": "Commitment__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Commitment_Detail__c",
+   "to": "Fundraising_Package__c",
+   "field": "Fundraising_Package__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment_Detail__c",
+   "to": "Special_Request__c",
+   "field": "Special_Request__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Catalog__c",
+   "field": "Catalog_Item__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "User",
+   "field": "Donor_Rep__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Geographic_Area__c",
+   "field": "Kell_Geographic_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Program_Activity__c",
+   "field": "Program_Activity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Program__c",
+   "field": "Program__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Commitment__c",
+   "to": "Special_Request__c",
+   "field": "Special_Request__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Community_Served__c",
+   "to": "Community__c",
+   "field": "Community__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Community_Served__c",
+   "to": "NEW_Water_System__c",
+   "field": "Water_System__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Community__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Community__c",
+   "to": "gfsurveys__Survey__c",
+   "field": "Form_Name__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Community__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Primary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Community__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Secondary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Community__c",
+   "to": "gfsurveys__Submission__c",
+   "field": "Submission__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Constituent_Solicitor__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Constituent_Solicitor__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Constituent_Solicitor__c",
+   "to": "User",
+   "field": "Donor_Rep1__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Constituent_Solicitor__c",
+   "to": "Contact",
+   "field": "Solicitor__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "npsp__Level__c",
+   "field": "Current_Donor_Level__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "gfsurveys__Device__c",
+   "field": "gfsurveys__mobilesurveys_LastCheckInDevice__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "myWater_User__c",
+   "field": "myWater_User__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "npo02__Household__c",
+   "field": "npo02__Household__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "npsp__Batch__c",
+   "field": "npsp__Batch__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "npsp__Address__c",
+   "field": "npsp__Current_Address__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "Account",
+   "field": "npsp__Primary_Affiliation__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "Account",
+   "field": "Organization_Affiliation_Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "Airport__c",
+   "field": "Preferred_Airport__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "npsp__Level__c",
+   "field": "Previous_Donor_Level__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "Contact",
+   "field": "Referrer__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact",
+   "to": "User",
+   "field": "User_Record_for_LWI_Staff__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Contact_Email__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Country_Plan__c",
+   "to": "Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Donor_Report_Receipient__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Donor_Report_Receipient__c",
+   "to": "Donor_Report__c",
+   "field": "Donor_Report__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Donor_Report__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Donor_Report__c",
+   "to": "Commitment__c",
+   "field": "Commitment__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Donor_Report__c",
+   "to": "User",
+   "field": "Requester__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Earned_Revenue__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Event_Expenses__c",
+   "to": "Campaign",
+   "field": "Campaign__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Event_Expenses__c",
+   "to": "Account",
+   "field": "Vendor__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Guest__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Guest__c",
+   "to": "Event_Registration__c",
+   "field": "Event_Registration__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Guest__c",
+   "to": "Event_Table__c",
+   "field": "Event_Table__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "Campaign",
+   "field": "Event_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "Contact",
+   "field": "Event_Registration_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "Event_Table__c",
+   "field": "Event_Table__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "Account",
+   "field": "Household_Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "Account",
+   "field": "Organization_Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "Campaign",
+   "field": "Package_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "npe01__OppPayment__c",
+   "field": "Payment__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Registration__c",
+   "to": "Campaign",
+   "field": "Subfund_Campaign_c__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Table_Group__c",
+   "to": "Account",
+   "field": "Account_Sponsoring_Table__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Table_Group__c",
+   "to": "Campaign",
+   "field": "Classy_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Table_Group__c",
+   "to": "Campaign",
+   "field": "Event__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Event_Table_Group__c",
+   "to": "Event_Table_Group__c",
+   "field": "Parent_Event_Table__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Table_Group__c",
+   "to": "Contact",
+   "field": "Table_Group_Administrative_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Event_Table_Group__c",
+   "to": "Contact",
+   "field": "Table_or_Group_Captain__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Response__c",
+   "to": "Community__c",
+   "field": "Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Response__c",
+   "to": "gfsurveys__Survey__c",
+   "field": "Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Response__c",
+   "to": "Program_Activity__c",
+   "field": "Program_Activity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Response__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Response__c",
+   "to": "gfsurveys__Submission__c",
+   "field": "Submission__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Submission__c",
+   "to": "npe5__Affiliation__c",
+   "field": "Respondents_Trip_Team_Affiliation__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Submission__c",
+   "to": "Account",
+   "field": "Respondents_Trip_Team__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Submission__c",
+   "to": "Contact",
+   "field": "Respondent_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Submission__c",
+   "to": "Geographic_Area__c",
+   "field": "Trip_Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Form_Submission__c",
+   "to": "Trip__c",
+   "field": "Trip__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Frequent_Flyer_Number__c",
+   "to": "Account",
+   "field": "Airline__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Frequent_Flyer_Number__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Fundraising_Package__c",
+   "to": "Country_Plan__c",
+   "field": "Country_Plan__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Geographic_Area__c",
+   "to": "Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Geographic_Area__c",
+   "to": "Campaign",
+   "field": "Fund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Geographic_Area__c",
+   "to": "Geographic_Area__c",
+   "field": "Primary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Geographic_Area__c",
+   "to": "Geographic_Area__c",
+   "field": "Region__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Geographic_Area__c",
+   "to": "Geographic_Area__c",
+   "field": "Secondary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Geographic_Area__c",
+   "to": "Geographic_Area__c",
+   "field": "WPA__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Gift_Solicitor__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Gift_Solicitor__c",
+   "to": "Contact",
+   "field": "Solicitor__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant_Approval__c",
+   "to": "Grant__c",
+   "field": "Grant__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Grant_Funder__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Grant_Funder__c",
+   "to": "Geographic_Area__c",
+   "field": "Country_of_Focus__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant_Funder__c",
+   "to": "Grant__c",
+   "field": "Grant__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Grant_Funder__c",
+   "to": "Campaign",
+   "field": "Primary_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant_Funder__c",
+   "to": "Campaign",
+   "field": "Subfund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant_Output__c",
+   "to": "Grant__c",
+   "field": "Grant__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Grant_Program__c",
+   "to": "Grant__c",
+   "field": "Grant__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Grant_Program__c",
+   "to": "Account",
+   "field": "Implementing_Office__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant_Program__c",
+   "to": "Program__c",
+   "field": "Program__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant__c",
+   "to": "User",
+   "field": "Approver_1__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant__c",
+   "to": "User",
+   "field": "Approver_2__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant__c",
+   "to": "User",
+   "field": "Approver_3__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant__c",
+   "to": "User",
+   "field": "Approver_4__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Grant__c",
+   "to": "User",
+   "field": "Approver_5__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Guest_List_Entry__c",
+   "to": "Campaign",
+   "field": "Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Guest_List_Entry__c",
+   "to": "Event_Table_Group__c",
+   "field": "Event_Table_Group__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Guest_List_Entry__c",
+   "to": "Contact",
+   "field": "Matched_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Guest_List_Entry__c",
+   "to": "Contact",
+   "field": "Table_Captain__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Help_Request_Ticket__c",
+   "to": "User",
+   "field": "Requested_By__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Help_Request_Ticket__c",
+   "to": "Salesforce_Help_Request__c",
+   "field": "Salesforce_Help_Request__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Hotel_Confirmation_Number__c",
+   "to": "Trip__c",
+   "field": "Trip__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "IDW_Revenue_Goal__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "IDW_Revenue_Goal__c",
+   "to": "User",
+   "field": "AssignTo__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "IDW_Revenue_Goal__c",
+   "to": "Campaign",
+   "field": "Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "IDW_Revenue_Goal__c",
+   "to": "IDW_Revenue_Goal__c",
+   "field": "Owner_Revenue_Goal__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "IDW_Revenue_Goal__c",
+   "to": "IDW_Revenue_Goal__c",
+   "field": "Related_Goal__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Lead",
+   "to": "Contact",
+   "field": "Matched_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Lead",
+   "to": "Account",
+   "field": "Matched_Household__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Lead",
+   "to": "Account",
+   "field": "Matched_Organization__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Lead",
+   "to": "npsp__Batch__c",
+   "field": "npsp__Batch__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Lead",
+   "to": "Account",
+   "field": "webm__Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Legacy_Giving__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Legacy_Giving__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Legacy_Giving__c",
+   "to": "Account",
+   "field": "Organization_Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Engagement_Plan_Task_Template__c",
+   "to": "LWI_Engagement_Plan_Template__c",
+   "field": "LWI_Engagement_Plan_Template__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Engagement_Plan__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Engagement_Plan__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Engagement_Plan__c",
+   "to": "Lead",
+   "field": "Lead__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Engagement_Plan__c",
+   "to": "LWI_Engagement_Plan_Template__c",
+   "field": "LWI_Engagement_Plan_Template__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Engagement_Plan__c",
+   "to": "User",
+   "field": "Owner__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Engagement_Plan__c",
+   "to": "User",
+   "field": "Previous_Owner__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Follower__c",
+   "to": "myWater_User__c",
+   "field": "myWater_User__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Follower__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Giving_Intent_Fundings__c",
+   "to": "LWI_Giving_Intent__c",
+   "field": "LWI_Giving_Intent__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Giving_Intent_Fundings__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Giving_Intent__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Giving_Intent__c",
+   "to": "Campaign",
+   "field": "Appeal_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Giving_Intent__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Giving_Intent__c",
+   "to": "Campaign",
+   "field": "Fund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Giving_Intent__c",
+   "to": "myWater_User__c",
+   "field": "myWater_User__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Giving_Intent__c",
+   "to": "User",
+   "field": "Owner__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Giving_Intent__c",
+   "to": "Campaign",
+   "field": "Primary_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Giving_Intent__c",
+   "to": "Campaign",
+   "field": "Subfund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Media__c",
+   "to": "LWI_Moments__c",
+   "field": "LWI_Moment__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Media__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Moments__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Moments__c",
+   "to": "myWater_User__c",
+   "field": "Submitted_By_myWater_User__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Moments__c",
+   "to": "User",
+   "field": "Submitted_By__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Notification__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Notification__c",
+   "to": "LWI_Moments__c",
+   "field": "LWI_Moment__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Notification__c",
+   "to": "myWater_User__c",
+   "field": "myWater_User__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Reactions__c",
+   "to": "LWI_Moments__c",
+   "field": "LWI_Moment__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Reactions__c",
+   "to": "myWater_User__c",
+   "field": "myWater_User__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Recurring_Transaction__c",
+   "to": "LWI_Recurring__c",
+   "field": "LWI_Recurring__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Campaign",
+   "field": "Appeal_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Account",
+   "field": "Company__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Campaign",
+   "field": "Fund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Account",
+   "field": "Matching_Gift_Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Campaign",
+   "field": "Package_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Opportunity",
+   "field": "Pledge_Opportunity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Campaign",
+   "field": "Primary_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "npe03__Recurring_Donation__c",
+   "field": "Recurring_Donation__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Recurring__c",
+   "to": "Campaign",
+   "field": "Subfund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Statements__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Statements__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Statements__c",
+   "to": "myWater_User__c",
+   "field": "myWater_User__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Campaign",
+   "field": "Appeal_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Account",
+   "field": "Company_Organization__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Campaign",
+   "field": "Fund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "LWI_Giving_Intent__c",
+   "field": "LWI_Giving_Intent__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "LWI_Recurring__c",
+   "field": "LWI_Recurring__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "myWater_User__c",
+   "field": "myWater_User__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Campaign",
+   "field": "Package_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Campaign",
+   "field": "Primary_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Campaign",
+   "field": "Subfund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transactions__c",
+   "to": "Trip_Project_Sponsorship__c",
+   "field": "Trip_Project_Sponsorship__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transaction_Allocation__c",
+   "to": "LWI_Transactions__c",
+   "field": "LWI_Transactions__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "LWI_Transaction_Allocation__c",
+   "to": "Trip_Fundings__c",
+   "field": "Trip_Fundings__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transaction_Allocation__c",
+   "to": "Trip_Team_Members__c",
+   "field": "Trip_Team_Members__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "LWI_Transaction_Processing__c",
+   "to": "LWI_Recurring__c",
+   "field": "LWI_Recurring__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "myWater_User__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "myWater_User__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "myWater_User__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Geographic_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "myWater_User__c",
+   "to": "User",
+   "field": "User__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "New_Geographic_Area__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Parent_Geographic_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "NEW_Water_System__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "NEW_Water_System__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Primary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "NEW_Water_System__c",
+   "to": "Community__c",
+   "field": "Primary_Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "NEW_Water_System__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Region__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "NEW_Water_System__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Secondary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Operations_Maintenance__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Operations_Maintenance__c",
+   "to": "gfsurveys__Survey__c",
+   "field": "Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Operations_Maintenance__c",
+   "to": "Account",
+   "field": "Implementor__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Operations_Maintenance__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Region__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Operations_Maintenance__c",
+   "to": "gfsurveys__Submission__c",
+   "field": "Submission__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Operations_Maintenance__c",
+   "to": "NEW_Water_System__c",
+   "field": "Water_System__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Campaign",
+   "field": "Appeal_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Account",
+   "field": "Constituent_Bank__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Account",
+   "field": "DAF_Donation_Vehicle__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Event_Guest__c",
+   "field": "Event_Guest__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Event_Registration__c",
+   "field": "Event_Registration__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Event_Table_Group__c",
+   "field": "Event_Table_Group__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Campaign",
+   "field": "Fund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Grant_Funder__c",
+   "field": "Grant_Funder__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Grant__c",
+   "field": "Grant_Record__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "npo02__Household__c",
+   "field": "kell01__Household__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "kell01__Fund__c",
+   "field": "kell01__Primary_Fund__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "LWI_Giving_Intent__c",
+   "field": "LWI_Giving_Intent__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "LWI_Recurring__c",
+   "field": "LWI_Recurring__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Grant__c",
+   "field": "Migrated_Grant_Record__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "npe03__Recurring_Donation__c",
+   "field": "npe03__Recurring_Donation__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "npsp__Batch__c",
+   "field": "npsp__Batch__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Contact",
+   "field": "npsp__Honoree_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Account",
+   "field": "npsp__Matching_Gift_Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Opportunity",
+   "field": "npsp__Matching_Gift__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Contact",
+   "field": "npsp__Notification_Recipient_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Opportunity",
+   "field": "npsp__Previous_Grant_Opportunity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Contact",
+   "field": "npsp__Primary_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Campaign",
+   "field": "Package_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Program",
+   "field": "Programs__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Legacy_Giving__c",
+   "field": "Related_Legacy_Giving_Record__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Campaign",
+   "field": "stayclassy__Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "stayclassy__Cash_Ledger__c",
+   "field": "stayclassy__Cash_Ledger__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "stayclassy__Classy_API_Request__c",
+   "field": "stayclassy__Classy_API_Request__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Campaign",
+   "field": "stayclassy__Fundraising_Page__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Campaign",
+   "field": "stayclassy__Fundraising_Team__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Contact",
+   "field": "stayclassy__sf_contact_id__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "stayclassy__sc_designation__c",
+   "field": "stayclassy__sf_designation_id__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "stayclassy__sc_recurring_profile__c",
+   "field": "stayclassy__sf_recurring_id__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Campaign",
+   "field": "Subfund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Contact",
+   "field": "Table_Group_Admin_Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Trip_Project_Sponsorship__c",
+   "field": "Trip_Project_Sponsorship__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Trip_Team_Members__c",
+   "field": "Trip_Team_Members__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Opportunity",
+   "to": "Opportunity",
+   "field": "Underlying_Grant__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "OpportunityContactRole",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "org_org_relationship__c",
+   "to": "Account",
+   "field": "Organization_1__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "org_org_relationship__c",
+   "to": "Account",
+   "field": "Organization_2__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "org_org_relationship__c",
+   "to": "org_org_relationship__c",
+   "field": "Reciprocal_Relationship__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Plan_Item__c",
+   "to": "Country_Plan__c",
+   "field": "Country_Plan__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Plan_Item__c",
+   "to": "Account",
+   "field": "Implementer__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "gfsurveys__Survey__c",
+   "field": "Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "Account",
+   "field": "Implementer__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Primary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "Community__c",
+   "field": "Primary_Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "Account",
+   "field": "Primary_Engagment__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "Account",
+   "field": "Primary_Participating_Institution__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "Project__c",
+   "field": "Primary_Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "Program__c",
+   "field": "Program__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Region__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Secondary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program_Activity__c",
+   "to": "gfsurveys__Submission__c",
+   "field": "Submission__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program__c",
+   "to": "Account",
+   "field": "Implementing_Office__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Program__c",
+   "to": "Opportunity",
+   "field": "Parent_Grant__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project_Activity_Association__c",
+   "to": "Program_Activity__c",
+   "field": "Program_Activity__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Project_Activity_Association__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Project__c",
+   "to": "Catalog__c",
+   "field": "Catalog__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Form_Response__c",
+   "field": "Combined_Water_Project_Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Form_Response__c",
+   "field": "Community_Interview_Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Community__c",
+   "field": "Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Account",
+   "field": "Implementer__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Account",
+   "field": "Management_Institution__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Form_Response__c",
+   "field": "Post_Water_Quality_Test_Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Form_Response__c",
+   "field": "Post_Water_Yield_Test_Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Form_Response__c",
+   "field": "Preliminary_Site_Inspection_Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Primary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Program__c",
+   "field": "Program__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Region__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "New_Geographic_Area__c",
+   "field": "Secondary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Form_Response__c",
+   "field": "Shock_Chlorination_Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "NEW_Water_System__c",
+   "field": "Water_System__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Project__c",
+   "to": "Form_Response__c",
+   "field": "Water_Users_Form__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Related_Opportunity__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Related_Opportunity__c",
+   "to": "IDW_Revenue_Goal__c",
+   "field": "Revenue_Goal__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Related_Tag__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Related_Tag__c",
+   "to": "npe5__Affiliation__c",
+   "field": "Affiliation__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Related_Tag__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Related_Tag__c",
+   "to": "Tag__c",
+   "field": "Tag__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Report_Commitment__c",
+   "to": "Commitment__c",
+   "field": "Commitment__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Report_Commitment__c",
+   "to": "Donor_Report__c",
+   "field": "Donor_Report__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Salesforce_Help_Request__c",
+   "to": "User",
+   "field": "Assigned_to_lookup__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Salesforce_Help_Request__c",
+   "to": "Help_Request_Ticket__c",
+   "field": "Help_Request_Ticket__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Salesforce_Help_Request__c",
+   "to": "User",
+   "field": "Request_Submitter__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Special_Request__c",
+   "to": "Commitment__c",
+   "field": "Commitment__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Special_Request__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Special_Request__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Special_Request__c",
+   "to": "User",
+   "field": "Reviewer__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Survey_Response__c",
+   "to": "Survey_Version__c",
+   "field": "Survey_Version__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Survey_Response__c",
+   "to": "Survey__c",
+   "field": "Survey__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Survey_Response__c",
+   "to": "Work_Item__c",
+   "field": "Work_Item__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Survey_Version__c",
+   "to": "Survey__c",
+   "field": "Survey__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Third_Party_Data__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Third_Party_Data__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Trip__c",
+   "field": "Approved_Trip__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Trip__c",
+   "field": "Trip_Date_1st_Preference__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Trip__c",
+   "field": "Trip_Date_2nd_Preference__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Trip__c",
+   "field": "Trip_Date_3rd_Preference__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Geographic_Area__c",
+   "field": "Trip_Destination_1st_Preference__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Geographic_Area__c",
+   "field": "Trip_Destination_2nd_Preference__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Geographic_Area__c",
+   "field": "Trip_Destination_3rd_Preference__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Trip_Project_Sponsorship__c",
+   "field": "Trip_Project_Sponsorship__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Trip_Team_Members__c",
+   "field": "Trip_Team_Member__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trips_Booking_Request__c",
+   "to": "Trip_Team__c",
+   "field": "Trip_Team__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "Contact",
+   "field": "Donor_Individual__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "Account",
+   "field": "Donor_Organization__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "npe01__OppPayment__c",
+   "field": "Payment__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "Contact",
+   "field": "Recipient_Trip_Team_Member__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "Account",
+   "field": "Trip_Team_Directly_Funded__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "Account",
+   "field": "Trip_Team_Indirectly_Funded__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "npe5__Affiliation__c",
+   "field": "Trip_Team_Member__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundingd__c",
+   "to": "Trip__c",
+   "field": "Trip__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundings__c",
+   "to": "Opportunity",
+   "field": "Opportunity__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip_Fundings__c",
+   "to": "Trip_Project_Sponsorship__c",
+   "field": "Trip_Project_Sponsorship__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Fundings__c",
+   "to": "Trip_Team_Members__c",
+   "field": "Trip_Team_Members__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Member_Documents__c",
+   "to": "Trip_Team_Members__c",
+   "field": "Trip_Team_Member__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip_Project_Sponsorship__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Project_Sponsorship__c",
+   "to": "Catalog__c",
+   "field": "Catalog__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Project_Sponsorship__c",
+   "to": "Campaign",
+   "field": "Fund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Project_Sponsorship__c",
+   "to": "Campaign",
+   "field": "Primary_Campaign_Sponsorship__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Project_Sponsorship__c",
+   "to": "Project__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Project_Sponsorship__c",
+   "to": "Campaign",
+   "field": "Subfund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Project_Sponsorship__c",
+   "to": "Trip_Team__c",
+   "field": "Trip_Team__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip_Project_Sponsorship__c",
+   "to": "Trip__c",
+   "field": "Trip__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Survey__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Survey__c",
+   "to": "Trip_Team_Members__c",
+   "field": "Trip_Team_Members__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip_Survey__c",
+   "to": "Trip_Team__c",
+   "field": "Trip_Team__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Survey__c",
+   "to": "Trip__c",
+   "field": "Trip__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip_Team_Members__c",
+   "to": "Contact",
+   "field": "Contact__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Team_Members__c",
+   "to": "Trip_Team__c",
+   "field": "Trip_Team__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Team_Members__c",
+   "to": "Trip__c",
+   "field": "Trip__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip_Team__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip_Team__c",
+   "to": "Trip__c",
+   "field": "Trip__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip__c",
+   "to": "Geographic_Area__c",
+   "field": "Community_Served__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip__c",
+   "to": "Geographic_Area__c",
+   "field": "Country__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Trip__c",
+   "to": "Campaign",
+   "field": "Fund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip__c",
+   "to": "User",
+   "field": "LWI_Coordinator__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip__c",
+   "to": "Campaign",
+   "field": "Primary_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip__c",
+   "to": "Work_Item__c",
+   "field": "Project__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip__c",
+   "to": "Campaign",
+   "field": "Subfund_Campaign__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Trip__c",
+   "to": "Geographic_Area__c",
+   "field": "WPA__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Geographic_Area__c",
+   "field": "Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Geographic_Area__c",
+   "field": "Country__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Geographic_Area__c",
+   "field": "Primary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Geographic_Area__c",
+   "field": "Region__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Geographic_Area__c",
+   "field": "Secondary_Area__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Survey_Version__c",
+   "field": "Survey_Version__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Survey__c",
+   "field": "Survey__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Water_System__c",
+   "field": "Water_System__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Work_Item__c",
+   "field": "Work_Item__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Unprocessed_Survey_Data__c",
+   "to": "Geographic_Area__c",
+   "field": "WPA__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Water_System__c",
+   "to": "Geographic_Area__c",
+   "field": "Base_Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Westfall_Gold__c",
+   "to": "Account",
+   "field": "Account__c",
+   "type": "MasterDetail"
+  },
+  {
+   "from": "Work_Item__c",
+   "to": "Country_Plan__c",
+   "field": "Country_Plan__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Work_Item__c",
+   "to": "Fundraising_Package__c",
+   "field": "Fundraising_Package__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Work_Item__c",
+   "to": "Account",
+   "field": "Implementer__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Work_Item__c",
+   "to": "Plan_Item__c",
+   "field": "Plan_Item__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Work_Item__c",
+   "to": "Geographic_Area__c",
+   "field": "Target_Community__c",
+   "type": "Lookup"
+  },
+  {
+   "from": "Work_Item__c",
+   "to": "Water_System__c",
+   "field": "Water_System__c",
+   "type": "Lookup"
+  }
+ ]
+}

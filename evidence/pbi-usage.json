@@ -1,0 +1,1925 @@
+{
+ "provenance": {
+  "generated": "2026-08-26T14:37:29.789Z",
+  "source": {
+   "repo": "living-water-international/pbi-dashboards-production",
+   "revision": "8933e902f4ccfab21cb029fa291595a1558aca75"
+  },
+  "tool": "extract/pbi-measures.js",
+  "note": "Model metadata and DAX only. No data values."
+ },
+ "visualsScanned": 312,
+ "refCount": 235,
+ "usage": [
+  {
+   "ref": "Min(TimeStamp.TimeStamp)",
+   "dashboards": 3,
+   "totalRefs": 8,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2,
+    "Programs": 4
+   }
+  },
+  {
+   "ref": "Account.Account_level6",
+   "dashboards": 2,
+   "totalRefs": 12,
+   "byDashboard": {
+    "Country": 7,
+    "Headquarters": 5
+   }
+  },
+  {
+   "ref": "Account.Account_level5",
+   "dashboards": 2,
+   "totalRefs": 11,
+   "byDashboard": {
+    "Country": 6,
+    "Headquarters": 5
+   }
+  },
+  {
+   "ref": "Date Table.Fiscal Month Name",
+   "dashboards": 2,
+   "totalRefs": 9,
+   "byDashboard": {
+    "Country": 6,
+    "Headquarters": 3
+   }
+  },
+  {
+   "ref": "Account.Account_level7",
+   "dashboards": 2,
+   "totalRefs": 8,
+   "byDashboard": {
+    "Country": 6,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Account.Account_level8",
+   "dashboards": 2,
+   "totalRefs": 7,
+   "byDashboard": {
+    "Country": 5,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Variance.AB Full year",
+   "dashboards": 2,
+   "totalRefs": 6,
+   "byDashboard": {
+    "Country": 3,
+    "Headquarters": 3
+   }
+  },
+  {
+   "ref": "Variance.AB YTD",
+   "dashboards": 2,
+   "totalRefs": 6,
+   "byDashboard": {
+    "Country": 3,
+    "Headquarters": 3
+   }
+  },
+  {
+   "ref": "DepartmentDimension.Level 3",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "DepartmentDimension.Level 5",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "DepartmentDimension.Level 6",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "DepartmentDimension.Level 7",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "DepartmentDimension.Level 8",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Min(Timestamp.Timestamp)",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Date Table.Fiscal Year",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Filters.Fiscal Filter",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Filters.Department Filter",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Total Calcs.Total",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 3,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Variance.Actual YTD",
+   "dashboards": 2,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 2,
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Scenario.Scenario_level2",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Scenario.Scenario_level3",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Scenario.Scenario_level4",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Filters.Scenario Filter",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Variance.Actual YTD HQ",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Variance.Variance CY",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Variance.Actual YTD PY",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Variance.Variance PY",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Variance.Actual YTD Field",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Min(Date Table.Fiscal Month Name)",
+   "dashboards": 2,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 1,
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Account Segment.Segment",
+   "dashboards": 1,
+   "totalRefs": 7,
+   "byDashboard": {
+    "Revenue": 7
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.donorCountSF",
+   "dashboards": 1,
+   "totalRefs": 6,
+   "byDashboard": {
+    "Revenue": 6
+   }
+  },
+  {
+   "ref": "Account.Name",
+   "dashboards": 1,
+   "totalRefs": 6,
+   "byDashboard": {
+    "Revenue": 6
+   }
+  },
+  {
+   "ref": "Account Goals.Goal_Owner__c",
+   "dashboards": 1,
+   "totalRefs": 5,
+   "byDashboard": {
+    "Revenue": 5
+   }
+  },
+  {
+   "ref": "Class.Class_level3",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 4
+   }
+  },
+  {
+   "ref": "Class.Class_level4",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Country": 4
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.Owner_WonAmount",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Revenue": 4
+   }
+  },
+  {
+   "ref": "massActual.Fiscal_Year__c",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Revenue": 4
+   }
+  },
+  {
+   "ref": "massActual.FiscalQuarter",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Revenue": 4
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.massActual_Philanthropy",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Revenue": 4
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.accountGoal_donorCount",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Revenue": 4
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.accountGoalCount",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Revenue": 4
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.accountGoalFY",
+   "dashboards": 1,
+   "totalRefs": 4,
+   "byDashboard": {
+    "Revenue": 4
+   }
+  },
+  {
+   "ref": "Account.Account_level7_alias",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Headquarters": 3
+   }
+  },
+  {
+   "ref": "Date Table.Month_Name",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Programs": 3
+   }
+  },
+  {
+   "ref": "Disconnected Table and Measures.Output",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Programs": 3
+   }
+  },
+  {
+   "ref": "Date Table.Month",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.activeDonor",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.everyDrop_Count",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.revenueGoalActual",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "Date Table.CalendarYear",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "Date Table.CalendarMonth",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "Calcs_church.churchCount",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "ChurchGivingByYear.Billing State",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "ChurchGivingByYear.Fiscal Year",
+   "dashboards": 1,
+   "totalRefs": 3,
+   "byDashboard": {
+    "Revenue": 3
+   }
+  },
+  {
+   "ref": "Y Total Calcs.Outputs",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Country": 2
+   }
+  },
+  {
+   "ref": "DepartmentDimension.Level 1",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "DepartmentDimension.Level 2",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "DepartmentDimension.Level 4",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Headquarters": 2
+   }
+  },
+  {
+   "ref": "Output Measures.Department Filter",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Department_dim.Country",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Disconnected Table and Measures.Measure selection Budget",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Disconnected Table and Measures.Measure selection Actuals",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Disconnected Table and Measures.Measure selection Variance",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Date Table.Fiscalyear(plus1)",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Department_dim.Region Hierarchy.Region",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Department_dim.Region Hierarchy.Country",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Department_dim.Region Hierarchy.Department",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Period.MonthYTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Output Measures.Measure selection Actuals",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Output Measures.Measure selection Budget",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Programs": 2
+   }
+  },
+  {
+   "ref": "Calcs_budget.Revenue_cumulBudget",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Account.KPI_revenueSource",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.newDonor",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.currentYearDonor",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.Owner_AmtToGoal",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.donorRetention",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.Owner_%Goal",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.Owner_smallEvents",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Owner Goals.Goal_Owner__c",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "calcs_trips.Current FY Trip Member (Active)",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Trip.Country_Name_formula__c",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptYTD_LWT",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.LWT_actualYTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.Mass_actualYTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptYTD_Mass",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDept_PGRclosedMonth",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.PGR_CYactual",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.Assigned_actualMTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.budgetSourceYTD_CFB",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.actualMTD_CFB",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.actualYTD_Individual",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.budgetSourceYTD_Individual",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.Revenue_actualMTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_variance.remainingCurrentMonth_forecast",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.actualMTD_Individual",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptPrevMonth_PGR",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.PGR_actualPrevMonth",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.Revenue_actualYTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.FYforecastDept_remaining",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.Assigned_actualYTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptYTD_Assigned",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.LWT_actualMTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_actual.Mass_actualMTD",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "ChurchGivingByYear.Account Owner",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "ChurchGivingByYear.Billing City",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Calcs_church.totalChurchGiving",
+   "dashboards": 1,
+   "totalRefs": 2,
+   "byDashboard": {
+    "Revenue": 2
+   }
+  },
+  {
+   "ref": "Budget.WATER Cost per Project AB L1 (Total)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.HOLISTIC Cost per Project AB L1 (Total)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.Cost per Project AB L2",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Indicator.FOR LIFE Projects AB (Latrines)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Indicator.FOR LIFE Projects AB (Handwashing)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.WATER Cost per User AB (Total)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.Cost per User AB L1 HOLISTIC",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.Cost per User AB L2",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.WATER Projects AB (Small)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.WATER Projects AB (Medium)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.WATER Projects AB (Large)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.WATER Users AB (Small)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.WATER Users AB (Medium)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Budget.WATER Users AB (Large)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Indicator.CCM Level 1 %",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Filters.Class Filter",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Class.Class_level2",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Country": 1
+   }
+  },
+  {
+   "ref": "Account.Account_level8_alias",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Headquarters": 1
+   }
+  },
+  {
+   "ref": "Disconnected Table and Measures.Budget Cummul",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Disconnected Table and Measures.Measure selection actual LY",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Output Category.Output Category",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Output Class.Output Class",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Disconnected Table and Measures.Measure selection budget(full year)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Disconnected Table.Measure selection Budget",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Disconnected Table.Measure selection",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Disconnected Table.Measure selection Variance",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Vena Budget Measures.Total water users(full year)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Vena Budget Measures.Water_Users (Total) budget",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Measures(Indicators).Water_Users (Total)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Vena Measures.Water25_Projects (Total) budget FY",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Vena Measures.Water25_Projects (Total) budget",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Salesforce Measures.Water25_Projects (Total)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Programs": 1
+   }
+  },
+  {
+   "ref": "Calcs_actual.cumulActual_Mass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Every Drop.Primary_Campaign__r.Name",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Every Drop.Status__c",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.averageRevenue_Mass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.everyDrop_Installments",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.everyDrop_avgAmount",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.revenueGoalPacing_currentMonth",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.revenueGoalActual_currentMonth",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.activeYTD%",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.revenueGoalPacing_thruCurrentMonth",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.revenueGoalActual_thruCurrentMonth",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.accountGoalVar_thruCurrentMonth",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.accountCurrentYear_philanthropy",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.accountCurrentYear_tripFees",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.Selection_goalOwner",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.revenueGoalPacing_nextMonth",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Small Events.Name",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.Owner_smallEventAccounts",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.Owner_smallEventRevenue",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.averageRevenue",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.accountGoalClosedMonth",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.revenueGoalActual_ClosedMonth",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_KPIs.accountGoalVarYTD",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.ALL Avg Trippers per Trip",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Trip.FiscalYear",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Date Table.FiscalYear",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.Trips Complete Cumul Last Point",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.Trips Complete Cumulative",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Trip Team Members.bucketAge",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Trip Team Members.FiscalYear",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Trip Team Members.First_LWI_Trip__c",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.Trip Member (Active)",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.NPS Cumul",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.NPS Promoters",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.NPS Passives",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.NPS Detractors",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.NPS Cumul Last Point",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Trip Team Members.Trip_to_Donor_Conversion__c",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.Tripper to Donor",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.T2D Cumul %",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.T2D Cumul % Last Point",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Trip Team Members.Gender__c",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.preTrip Cumul",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.inCountry Cumul",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_trips.Current FY Trips Complete",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.FYforecastDept_LWT",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.cumulForecastDept",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_actual.Revenue_cumulActual",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceYTD_forecastMass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_dates.yearDaysPaced",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_dates.daysInYear_remaining",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.FYforecastDept_PGR",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptCurrentMonth_valueAssigned",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptMTD_Assigned",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceMTD_forecastAssigned",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_actual.actualYTD_Church/FB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceYTD_CFB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.budgetSourceCurrentMonth_formatChurchFB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.remainingCurrentMonth_ChurchFB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceYTD_Individual",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.FYbudgetSource_Individual",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptCurrentMonth_format",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.budgetSourceCurrentMonth_formatIndividual",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.remainingCurrentMonth_Individual",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceYTD_forecastLWT",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_dates.monthDaysPaced",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_dates.daysInMonth_remaining",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.FYforecastDept_Mass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.budgetSource_currentMonth_CFB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.budgetSourceMTD_CFB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceMTD_CFB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceYTD_forecastAssigned",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.FYforecastDept",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptCurrentMonth_formatAssigned",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.remainingCurrentMonth_forecastAssigned",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptCurrentMonth_formatLWT",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.remainingCurrentMonth_forecastLWT",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceYTD_forecastPGR",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptCurrentMonth_valueLWT",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptMTD_LWT",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceMTD_forecastLWT",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptCurrentMonth_valueMass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptMTD_Mass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceMTD_forecastMass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.FYforecastDept_Assigned",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.variancePrevMonth_forecastPGR",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.budgetSource_currentMonth_Individual",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.budgetSourceMTD_Individual",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.varianceMTD_Individual",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "calcs_forecastDept.forecastDeptCurrentMonth_formatMass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_variance.remainingCurrentMonth_forecastMass",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_budgetSource.FYbudgetSource_CFB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_actual.actualYTD_CFB",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "ChurchGivingByYear.Giving Band",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "ChurchGivingByYear.Giving Type",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "Calcs_church.medianChurchGiving",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  },
+  {
+   "ref": "ChurchGivingByYear.Church Name",
+   "dashboards": 1,
+   "totalRefs": 1,
+   "byDashboard": {
+    "Revenue": 1
+   }
+  }
+ ]
+}

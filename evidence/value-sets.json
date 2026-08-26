@@ -1,0 +1,26 @@
+{
+ "provenance": {
+  "generated": "2026-08-26T14:36:03.601Z",
+  "source": {
+   "repo": "living-water-international/salesforce-production-main",
+   "revision": "facd04c9c2889991085f250e503f51a277761529"
+  },
+  "tool": "extract/sfdx-objects.js",
+  "note": "Metadata only. No record-level data."
+ },
+ "count": 1,
+ "valueSets": [
+  {
+   "name": "Donor_Lifecycle",
+   "label": "Donor Lifecycle",
+   "values": [
+    "Identification",
+    "Qualification",
+    "Cultivation",
+    "Solicitation",
+    "Stewardship",
+    "Disqualified"
+   ]
+  }
+ ]
+}

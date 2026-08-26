@@ -1,0 +1,1055 @@
+{
+ "provenance": {
+  "generated": "2026-08-26T14:36:03.601Z",
+  "source": {
+   "repo": "living-water-international/salesforce-production-main",
+   "revision": "facd04c9c2889991085f250e503f51a277761529"
+  },
+  "tool": "extract/sfdx-objects.js",
+  "note": "Metadata only. No record-level data."
+ },
+ "count": 119,
+ "entities": [
+  {
+   "apiName": "Account",
+   "fieldCount": 524,
+   "recordTypes": [
+    "Country_Office",
+    "HH_Account",
+    "Local_Institution",
+    "Organization",
+    "stayclassy__Classy"
+   ],
+   "inboundRefs": 58,
+   "outboundRefs": 20
+  },
+  {
+   "apiName": "AccountPlan",
+   "fieldCount": 19,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "AccountPlanObjective",
+   "fieldCount": 7,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "AccountPlanObjectiveMeasure",
+   "fieldCount": 6,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "AccountPlanObjMeasRela",
+   "fieldCount": 2,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Account_Assignment__c",
+   "label": "Account Assignment",
+   "fieldCount": 7,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "ActionPlan",
+   "fieldCount": 14,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "ActionPlanItemDependency",
+   "fieldCount": 0,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "ActionPlanTmplItmAssessmentInd",
+   "fieldCount": 0,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Activity_Engagement__c",
+   "label": "Activity Engagement",
+   "fieldCount": 2,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Admin_Note__c",
+   "label": "Admin Note",
+   "fieldCount": 3,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Airport__c",
+   "label": "Airport",
+   "fieldCount": 2,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Associated_Institutions__c",
+   "label": "Associated Institutions",
+   "fieldCount": 2,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Board_Giving__c",
+   "label": "Board Giving",
+   "fieldCount": 4,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Board_Term__c",
+   "label": "Board Term",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Campaign",
+   "fieldCount": 153,
+   "recordTypes": [
+    "Appeal_Campaign",
+    "Budget_Campaign",
+    "Classy",
+    "Default",
+    "Fund_Campaign",
+    "GW_Volunteers__Volunteers_Campaign",
+    "Major_Donor_Private_Party",
+    "Old_Campaign",
+    "Package",
+    "Segmentation_Campaign",
+    "stayclassy__Classy",
+    "Subfund_Campaign"
+   ],
+   "inboundRefs": 40,
+   "outboundRefs": 8
+  },
+  {
+   "apiName": "CampaignMember",
+   "fieldCount": 67,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Case",
+   "fieldCount": 38,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Catalog_Bundle__c",
+   "label": "Catalog Bundle",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Catalog_Connector__c",
+   "label": "Catalog Connector",
+   "fieldCount": 4,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 4
+  },
+  {
+   "apiName": "Catalog__c",
+   "label": "Catalog",
+   "fieldCount": 45,
+   "recordTypes": [
+    "Activity",
+    "Program",
+    "Project"
+   ],
+   "inboundRefs": 4,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Church_Engagement__c",
+   "label": "Church Engagement",
+   "fieldCount": 46,
+   "recordTypes": [
+    "In_Country_Church",
+    "US_Church"
+   ],
+   "inboundRefs": 0,
+   "outboundRefs": 6
+  },
+  {
+   "apiName": "Cloudinary_API_Setting__mdt",
+   "label": "Cloudinary API Setting",
+   "fieldCount": 3,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Commitment_Detail__c",
+   "label": "Commitment Detail",
+   "fieldCount": 10,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Commitment__c",
+   "label": "Commitment",
+   "fieldCount": 44,
+   "recordTypes": [
+    "Commitment",
+    "Reservation"
+   ],
+   "inboundRefs": 4,
+   "outboundRefs": 10
+  },
+  {
+   "apiName": "Community_Served__c",
+   "label": "Community Served",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Community__c",
+   "label": "Community",
+   "fieldCount": 51,
+   "recordTypes": [],
+   "inboundRefs": 7,
+   "outboundRefs": 5
+  },
+  {
+   "apiName": "Constituent_Solicitor__c",
+   "label": "Solicitor",
+   "fieldCount": 15,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 4
+  },
+  {
+   "apiName": "Contact",
+   "fieldCount": 461,
+   "recordTypes": [
+    "stayclassy__stayclassy"
+   ],
+   "inboundRefs": 42,
+   "outboundRefs": 12
+  },
+  {
+   "apiName": "Contact_Email__c",
+   "label": "Contact Email",
+   "fieldCount": 6,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Country_Plan__c",
+   "label": "Country Plan",
+   "fieldCount": 7,
+   "recordTypes": [],
+   "inboundRefs": 3,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Credentials_Share__c",
+   "label": "Credentials Share",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Donor_Report_Receipient__c",
+   "label": "Donor Report Receipient",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Donor_Report__c",
+   "label": "Donor Report",
+   "fieldCount": 20,
+   "recordTypes": [
+    "Consolidated",
+    "Single",
+    "WPA"
+   ],
+   "inboundRefs": 2,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Earned_Revenue__c",
+   "label": "Earned Revenue",
+   "fieldCount": 3,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Event_Expenses__c",
+   "label": "Event Expense",
+   "fieldCount": 9,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Event_Guest__c",
+   "label": "Event Guest",
+   "fieldCount": 20,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Event_Registration__c",
+   "label": "Event Registration",
+   "fieldCount": 55,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 9
+  },
+  {
+   "apiName": "Event_Table_Group__c",
+   "label": "Event Table/Group",
+   "fieldCount": 40,
+   "recordTypes": [],
+   "inboundRefs": 5,
+   "outboundRefs": 6
+  },
+  {
+   "apiName": "Event_Table__c",
+   "label": "Event Table",
+   "fieldCount": 9,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Form_Response__c",
+   "label": "Form Response",
+   "fieldCount": 453,
+   "recordTypes": [
+    "CCM_Activity",
+    "Community",
+    "Handwashing_Project",
+    "O_M",
+    "Sanitation_Project",
+    "S_H_Activity",
+    "Water_Project"
+   ],
+   "inboundRefs": 7,
+   "outboundRefs": 5
+  },
+  {
+   "apiName": "Form_Submission__c",
+   "label": "Form Submission",
+   "fieldCount": 61,
+   "recordTypes": [
+    "Booking_Request_Form",
+    "Contact_Us_Form",
+    "Short_Trip_Post_Survey",
+    "Trip_Registration_Form"
+   ],
+   "inboundRefs": 0,
+   "outboundRefs": 5
+  },
+  {
+   "apiName": "Frequent_Flyer_Number__c",
+   "label": "Frequent Flyer Number",
+   "fieldCount": 4,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Fundraising_Package__c",
+   "label": "Fundraising Package",
+   "fieldCount": 10,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Geographic_Area__c",
+   "label": "Kell Geographic Area",
+   "fieldCount": 32,
+   "recordTypes": [
+    "Community",
+    "Kell_Country",
+    "Kell_Primary_Area",
+    "Kell_Secondary_Area",
+    "Region",
+    "WPA_Program_Area"
+   ],
+   "inboundRefs": 24,
+   "outboundRefs": 6
+  },
+  {
+   "apiName": "Gift_Solicitor__c",
+   "label": "Gift Solicitor",
+   "fieldCount": 2,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Grant_Approval__c",
+   "label": "Grant Approval",
+   "fieldCount": 1,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Grant_Funder__c",
+   "label": "Grant Funder",
+   "fieldCount": 21,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 5
+  },
+  {
+   "apiName": "Grant_Output__c",
+   "label": "Grant Output",
+   "fieldCount": 21,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Grant_Program__c",
+   "label": "Grant Program",
+   "fieldCount": 6,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Grant__c",
+   "label": "Grant",
+   "fieldCount": 81,
+   "recordTypes": [
+    "PGR_Grant"
+   ],
+   "inboundRefs": 6,
+   "outboundRefs": 5
+  },
+  {
+   "apiName": "Guest_List_Entry__c",
+   "label": "Guest List Entry",
+   "fieldCount": 16,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 4
+  },
+  {
+   "apiName": "Help_Request_Ticket__c",
+   "label": "Help Request Ticket",
+   "fieldCount": 12,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Hotel_Confirmation_Number__c",
+   "label": "Hotel Confirmation",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "IDW_Revenue_Goal__c",
+   "label": "Revenue Goal",
+   "fieldCount": 97,
+   "recordTypes": [],
+   "inboundRefs": 3,
+   "outboundRefs": 5
+  },
+  {
+   "apiName": "Kell_Special_Request__c",
+   "label": "Kell Special Request",
+   "fieldCount": 0,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Lead",
+   "fieldCount": 131,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 5
+  },
+  {
+   "apiName": "Legacy_Giving__c",
+   "label": "Legacy Giving",
+   "fieldCount": 7,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "LWI_Engagement_Plan_Task_Template__c",
+   "label": "LWI Engagement Plan Task Template",
+   "fieldCount": 9,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "LWI_Engagement_Plan_Template__c",
+   "label": "LWI Engagement Plan Template",
+   "fieldCount": 2,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "LWI_Engagement_Plan__c",
+   "label": "LWI Engagement Plan",
+   "fieldCount": 14,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 6
+  },
+  {
+   "apiName": "LWI_Follower__c",
+   "label": "LWI Follower",
+   "fieldCount": 8,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "LWI_Giving_Intent_Fundings__c",
+   "label": "LWI Giving Intent Funding",
+   "fieldCount": 6,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "LWI_Giving_Intent__c",
+   "label": "LWI Giving Intent",
+   "fieldCount": 39,
+   "recordTypes": [],
+   "inboundRefs": 4,
+   "outboundRefs": 8
+  },
+  {
+   "apiName": "LWI_Media__c",
+   "label": "LWI Media",
+   "fieldCount": 15,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "LWI_Moments__c",
+   "label": "LWI Moment",
+   "fieldCount": 32,
+   "recordTypes": [],
+   "inboundRefs": 3,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "LWI_Notification__c",
+   "label": "LWI Notification",
+   "fieldCount": 21,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "LWI_Reactions__c",
+   "label": "LWI Reaction",
+   "fieldCount": 7,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "LWI_Recurring_Transaction__c",
+   "label": "LWI Recurring Transaction",
+   "fieldCount": 16,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "LWI_Recurring__c",
+   "label": "LWI Recurring",
+   "fieldCount": 89,
+   "recordTypes": [],
+   "inboundRefs": 4,
+   "outboundRefs": 11
+  },
+  {
+   "apiName": "LWI_Statements__c",
+   "label": "LWI Statement",
+   "fieldCount": 29,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "LWI_Transactions__c",
+   "label": "LWI Transactions",
+   "fieldCount": 83,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 13
+  },
+  {
+   "apiName": "LWI_Transaction_Allocation__c",
+   "label": "LWI Transaction Allocation",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "LWI_Transaction_Processing__c",
+   "label": "LWI Transactions Processing",
+   "fieldCount": 12,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "myWater_User__c",
+   "label": "myWater User",
+   "fieldCount": 45,
+   "recordTypes": [
+    "myWater_User"
+   ],
+   "inboundRefs": 8,
+   "outboundRefs": 4
+  },
+  {
+   "apiName": "New_Geographic_Area__c",
+   "label": "Geographic Area",
+   "fieldCount": 11,
+   "recordTypes": [
+    "Country",
+    "Primary_Area",
+    "Region",
+    "Secondary_Area"
+   ],
+   "inboundRefs": 23,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "NEW_Water_System__c",
+   "label": "Water System",
+   "fieldCount": 45,
+   "recordTypes": [],
+   "inboundRefs": 3,
+   "outboundRefs": 5
+  },
+  {
+   "apiName": "npsp__General_Accounting_Unit__c",
+   "fieldCount": 1,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Operations_Maintenance__c",
+   "label": "Operations &amp; Maintenance",
+   "fieldCount": 111,
+   "recordTypes": [
+    "Functionality_Check",
+    "Maintenance_Project"
+   ],
+   "inboundRefs": 0,
+   "outboundRefs": 6
+  },
+  {
+   "apiName": "Opportunity",
+   "fieldCount": 409,
+   "recordTypes": [
+    "Donation",
+    "Earned_Revenue",
+    "Grant",
+    "InKindGift",
+    "MajorGift",
+    "MatchingDonation",
+    "Membership",
+    "Non_Donation",
+    "Pledge",
+    "Registration_Fee",
+    "stayclassy__Default",
+    "stayclassy__stayclassy",
+    "Table_Invoice",
+    "Trip_Payment_Sponsorship"
+   ],
+   "inboundRefs": 17,
+   "outboundRefs": 39
+  },
+  {
+   "apiName": "OpportunityContactRole",
+   "fieldCount": 19,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "org_org_relationship__c",
+   "label": "Org:Org Relationship",
+   "fieldCount": 9,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Plan_Item__c",
+   "label": "Plan Item",
+   "fieldCount": 10,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Program_Activity__c",
+   "label": "Program Activity",
+   "fieldCount": 183,
+   "recordTypes": [
+    "Church_Community_Mobilization",
+    "Gospel_Proclamation",
+    "Sanitation_Hygiene"
+   ],
+   "inboundRefs": 6,
+   "outboundRefs": 12
+  },
+  {
+   "apiName": "Program__c",
+   "label": "Program",
+   "fieldCount": 23,
+   "recordTypes": [],
+   "inboundRefs": 4,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Project_Activity_Association__c",
+   "label": "Project Activity Association",
+   "fieldCount": 7,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Project__c",
+   "label": "Project",
+   "fieldCount": 120,
+   "recordTypes": [
+    "Handwashing",
+    "Sanitation",
+    "Water"
+   ],
+   "inboundRefs": 12,
+   "outboundRefs": 17
+  },
+  {
+   "apiName": "Related_Opportunity__c",
+   "label": "Related Opportunity",
+   "fieldCount": 18,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Related_Tag__c",
+   "label": "Related Tag",
+   "fieldCount": 4,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 4
+  },
+  {
+   "apiName": "Report_Commitment__c",
+   "label": "Report Commitment",
+   "fieldCount": 2,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "RevGoalMetadata__mdt",
+   "label": "RevGoalMetadata",
+   "fieldCount": 4,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "RevGoalSetting__c",
+   "label": "RGCustomSetting",
+   "fieldCount": 4,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "RevGoals__e",
+   "label": "RevGoal",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Salesforce_Help_Request__c",
+   "label": "Salesforce Help Request",
+   "fieldCount": 24,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Special_Request__c",
+   "label": "Special Request",
+   "fieldCount": 28,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 4
+  },
+  {
+   "apiName": "Survey_Response_Mapping__c",
+   "label": "Survey Response Mapping",
+   "fieldCount": 7,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Survey_Response__c",
+   "label": "Survey Response",
+   "fieldCount": 4,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Survey_Version__c",
+   "label": "Survey Version",
+   "fieldCount": 10,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Survey__c",
+   "label": "Survey",
+   "fieldCount": 5,
+   "recordTypes": [],
+   "inboundRefs": 3,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Tag__c",
+   "label": "Tag",
+   "fieldCount": 2,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Testing__mdt",
+   "label": "Testing",
+   "fieldCount": 0,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Test_PE__e",
+   "label": "Test PE",
+   "fieldCount": 1,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Third_Party_Data__c",
+   "label": "Third-Party Data",
+   "fieldCount": 13,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Trips_Booking_Request__c",
+   "label": "Booking Request",
+   "fieldCount": 54,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 12
+  },
+  {
+   "apiName": "Trip_Fundingd__c",
+   "label": "Trip Funding - OLD",
+   "fieldCount": 15,
+   "recordTypes": [
+    "Trip_Team_Funding",
+    "Trip_Team_Member_Funding"
+   ],
+   "inboundRefs": 0,
+   "outboundRefs": 9
+  },
+  {
+   "apiName": "Trip_Fundings__c",
+   "label": "Trip Fundings",
+   "fieldCount": 10,
+   "recordTypes": [
+    "Member_Funding",
+    "Project_Sponsorship"
+   ],
+   "inboundRefs": 1,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Trip_Member_Documents__c",
+   "label": "Trip Member Document",
+   "fieldCount": 4,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Trip_Project_Sponsorship__c",
+   "label": "Trip Project Sponsorship",
+   "fieldCount": 27,
+   "recordTypes": [],
+   "inboundRefs": 4,
+   "outboundRefs": 8
+  },
+  {
+   "apiName": "Trip_Survey__c",
+   "label": "Trip Survey",
+   "fieldCount": 36,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 4
+  },
+  {
+   "apiName": "Trip_Team_Members__c",
+   "label": "Trip Team Members",
+   "fieldCount": 148,
+   "recordTypes": [
+    "Group_Member",
+    "Individual_Member",
+    "Vision_Trip_Member"
+   ],
+   "inboundRefs": 6,
+   "outboundRefs": 3
+  },
+  {
+   "apiName": "Trip_Team_Settings__c",
+   "label": "Trip Team Settings",
+   "fieldCount": 1,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Trip_Team__c",
+   "label": "Trip Team",
+   "fieldCount": 29,
+   "recordTypes": [
+    "Trip",
+    "Vision_Trip"
+   ],
+   "inboundRefs": 4,
+   "outboundRefs": 2
+  },
+  {
+   "apiName": "Trip__c",
+   "label": "Trip",
+   "fieldCount": 31,
+   "recordTypes": [
+    "Trip",
+    "Vision_Trip"
+   ],
+   "inboundRefs": 12,
+   "outboundRefs": 8
+  },
+  {
+   "apiName": "Unprocessed_Survey_Data__c",
+   "label": "Unprocessed Survey Data",
+   "fieldCount": 38,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 10
+  },
+  {
+   "apiName": "User",
+   "fieldCount": 72,
+   "recordTypes": [],
+   "inboundRefs": 24,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Water_System__c",
+   "label": "Kell Water System",
+   "fieldCount": 12,
+   "recordTypes": [],
+   "inboundRefs": 2,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Westfall_Gold__c",
+   "label": "Westfall Gold",
+   "fieldCount": 9,
+   "recordTypes": [],
+   "inboundRefs": 1,
+   "outboundRefs": 1
+  },
+  {
+   "apiName": "Work_Item_Dep__c",
+   "label": "Work Item DEP",
+   "fieldCount": 1,
+   "recordTypes": [],
+   "inboundRefs": 0,
+   "outboundRefs": 0
+  },
+  {
+   "apiName": "Work_Item__c",
+   "label": "Work Item",
+   "fieldCount": 27,
+   "recordTypes": [],
+   "inboundRefs": 3,
+   "outboundRefs": 6
+  }
+ ]
+}
