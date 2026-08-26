@@ -20,6 +20,9 @@ h2 { font-size: 1.05rem; margin: 2.2rem 0 .8rem; color: var(--soft);
 h4 { margin: 1.1rem 0 .3rem; font-size: .78rem; text-transform: uppercase;
   letter-spacing: .07em; color: var(--faint); }
 .tagline { color: var(--soft); margin: 0 0 .6rem; }
+.nav-line { margin: 0 0 .6rem; }
+.nav-link { color: var(--accent); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.nav-link:hover { text-decoration: underline; }
 .coverage { font-size: .85rem; color: var(--faint); margin: 0; }
 .card { background: var(--surface); border: 1px solid var(--rule);
   border-radius: 6px; margin-bottom: .6rem; }
@@ -56,3 +59,37 @@ li { margin-bottom: .45rem; }
 .frozen { font-size: .8rem; color: var(--faint); font-style: italic; }
 .colophon { margin-top: 3rem; font-size: .78rem; color: var(--faint);
   border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+/* inline ruling panel */
+.rule-panel { margin-top: 1.1rem; padding: .9rem 1rem 1rem; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--ground); }
+.rule-panel h4 { margin-top: 0; }
+.rule-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: .5rem; }
+.rule-panel label { display: flex; flex-direction: column; gap: .25rem;
+  font-size: .78rem; font-weight: 600; color: var(--soft); }
+.rule-panel select, .rule-panel textarea { font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 5px;
+  padding: .4rem .5rem; }
+.rp-rationale-label { margin-top: .7rem; width: 100%; }
+.rp-rationale { width: 100%; resize: vertical; }
+.rp-req { color: var(--warn); font-weight: 600; }
+.rp-submit { border: none; cursor: pointer; font: inherit; }
+.rp-msg { font-size: .8rem; color: var(--soft); }
+
+/* session bar + pending rulings */
+.session-bar { display: flex; align-items: end; gap: 1rem; flex-wrap: wrap;
+  margin: 1rem 0 .4rem; padding: .8rem 1rem; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--surface); }
+.sb-name { display: flex; flex-direction: column; gap: .25rem;
+  font-size: .74rem; font-weight: 600; color: var(--soft); }
+.sb-name-input { font: inherit; color: var(--ink); background: var(--ground);
+  border: 1px solid var(--rule); border-radius: 5px; padding: .35rem .5rem; width: 14rem; }
+.sb-count { font-size: .85rem; color: var(--soft); flex: 1; }
+.sb-export:disabled { opacity: .45; cursor: default; }
+.sb-clear { background: none; border: none; color: var(--faint); font: inherit;
+  font-size: .8rem; cursor: pointer; text-decoration: underline; }
+.sb-clear:disabled { opacity: .4; cursor: default; text-decoration: none; }
+.rulings .pending { opacity: .85; }
+.rulings .pending .src { font-style: italic; }
+.rp-undo { background: none; border: none; color: var(--warn); font: inherit;
+  font-size: .75rem; cursor: pointer; text-decoration: underline; margin-left: .4rem; }

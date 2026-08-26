@@ -1,0 +1,902 @@
+{
+ "provenance": {
+  "generated": "2026-08-26T16:07:40.719Z",
+  "source": {
+   "org": "prod (00D2E000001FEkYUAW)",
+   "access": "read-only aggregates"
+  },
+  "tool": "extract/re-field-scan.js",
+  "note": "Aggregate counts only. Population of Raiser's Edge legacy fields."
+ },
+ "familySize": 120,
+ "objects": [
+  {
+   "object": "Account",
+   "total": 175869,
+   "fields": [
+    {
+     "field": "Information_Title__c",
+     "label": "Information Title",
+     "type": "TextArea",
+     "populated": 118935,
+     "pct": 67.6
+    },
+    {
+     "field": "Mail__c",
+     "label": "Mail",
+     "type": "Checkbox",
+     "populated": 84469,
+     "pct": 48
+    },
+    {
+     "field": "Constituent_Source__c",
+     "label": "Constituent Source",
+     "type": "Picklist",
+     "populated": 11622,
+     "pct": 6.6
+    },
+    {
+     "field": "No_Mail__c",
+     "label": "Do Not Mail",
+     "type": "Checkbox",
+     "populated": 10100,
+     "pct": 5.7
+    },
+    {
+     "field": "No_Solicitation__c",
+     "label": "No Solicitation (Deprecated)",
+     "type": "Checkbox",
+     "populated": 7994,
+     "pct": 4.5
+    },
+    {
+     "field": "Account_Office__c",
+     "label": "Account Office",
+     "type": "Phone",
+     "populated": 6858,
+     "pct": 3.9
+    },
+    {
+     "field": "Also_Known_As__c",
+     "label": "Also Known As",
+     "type": "TextArea",
+     "populated": 1358,
+     "pct": 0.8
+    },
+    {
+     "field": "Account_Email_Business__c",
+     "label": "Account Email Business",
+     "type": "Email",
+     "populated": 782,
+     "pct": 0.4
+    },
+    {
+     "field": "Account_Alternate_Email__c",
+     "label": "Account Alternate Email",
+     "type": "Email",
+     "populated": 269,
+     "pct": 0.2
+    },
+    {
+     "field": "Account_Mobile_Phone__c",
+     "label": "Account Mobile Phone",
+     "type": "Phone",
+     "populated": 362,
+     "pct": 0.2
+    },
+    {
+     "field": "E_Mail_Only__c",
+     "label": "E-Mail Only",
+     "type": "Checkbox",
+     "populated": 269,
+     "pct": 0.2
+    },
+    {
+     "field": "Gala__c",
+     "label": "Gala",
+     "type": "Checkbox",
+     "populated": 300,
+     "pct": 0.2
+    },
+    {
+     "field": "Peer_2_Peer_Fundraiser__c",
+     "label": "Peer 2 Peer Fundraiser",
+     "type": "Picklist",
+     "populated": 291,
+     "pct": 0.2
+    },
+    {
+     "field": "Account_DBA__c",
+     "label": "Account DBA",
+     "type": "TextArea",
+     "populated": 98,
+     "pct": 0.1
+    },
+    {
+     "field": "Previously_Known_As__c",
+     "label": "Previously Known As",
+     "type": "TextArea",
+     "populated": 196,
+     "pct": 0.1
+    },
+    {
+     "field": "Year_End_Mailer_Only__c",
+     "label": "Year End Mailer Only",
+     "type": "Checkbox",
+     "populated": 111,
+     "pct": 0.1
+    },
+    {
+     "field": "Account_Cell_International__c",
+     "label": "Account Cell International",
+     "type": "Phone",
+     "populated": 1,
+     "pct": 0
+    },
+    {
+     "field": "Account_Cell_Spouse__c",
+     "label": "Account Cell Spouse",
+     "type": "Phone",
+     "populated": 1,
+     "pct": 0
+    },
+    {
+     "field": "Account_Direct_Line__c",
+     "label": "Account Direct Line",
+     "type": "Phone",
+     "populated": 80,
+     "pct": 0
+    },
+    {
+     "field": "Account_International_Phone__c",
+     "label": "Account International Phone",
+     "type": "Phone",
+     "populated": 13,
+     "pct": 0
+    }
+   ]
+  },
+  {
+   "object": "Campaign",
+   "total": 14775,
+   "fields": [
+    {
+     "field": "RE_Campaign_ID__c",
+     "label": "RE Campaign ID",
+     "type": "TextArea",
+     "populated": 11785,
+     "pct": 79.8
+    },
+    {
+     "field": "Event_Type__c",
+     "label": "Event Type",
+     "type": "Picklist",
+     "populated": 217,
+     "pct": 1.5
+    },
+    {
+     "field": "Capacity__c",
+     "label": "Capacity",
+     "type": "Number",
+     "populated": 194,
+     "pct": 1.3
+    },
+    {
+     "field": "Event_Category__c",
+     "label": "Event Category",
+     "type": "Picklist",
+     "populated": 199,
+     "pct": 1.3
+    },
+    {
+     "field": "Legacy_Number_Invited__c",
+     "label": "Legacy Number Invited",
+     "type": "Number",
+     "populated": 194,
+     "pct": 1.3
+    },
+    {
+     "field": "re_special_event_eventid_c__c",
+     "label": "RE Special Event EventID",
+     "type": "TextArea",
+     "populated": 194,
+     "pct": 1.3
+    },
+    {
+     "field": "Group__c",
+     "label": "Group",
+     "type": "TextArea",
+     "populated": 180,
+     "pct": 1.2
+    },
+    {
+     "field": "Venue_Contact__c",
+     "label": "Venue Contact",
+     "type": "TextArea",
+     "populated": 11,
+     "pct": 0.1
+    },
+    {
+     "field": "Raiser_s_Edge_JOB_Id__c",
+     "label": "Raiser&apos;s Edge JOB Id",
+     "type": "TextArea",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Venue_Notes__c",
+     "label": "Venue Notes",
+     "type": "TextArea",
+     "populated": 2,
+     "pct": 0
+    },
+    {
+     "field": "Venue_Phone__c",
+     "label": "Venue Phone",
+     "type": "Phone",
+     "populated": 5,
+     "pct": 0
+    }
+   ]
+  },
+  {
+   "object": "CampaignMember",
+   "total": 197446,
+   "fields": [
+    {
+     "field": "Attended__c",
+     "label": "Attended",
+     "type": "Checkbox",
+     "populated": 13086,
+     "pct": 6.6
+    },
+    {
+     "field": "Comments__c",
+     "label": "Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM CampaignMember WHERE Comments__c != null\" --target-org prod --json",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM CampaignMember WHERE Comments__c != null\" --target-org prod --json"
+    },
+    {
+     "field": "Invitation__c",
+     "label": "Invitation",
+     "type": "Picklist",
+     "populated": 40595,
+     "pct": 20.6
+    },
+    {
+     "field": "Participant_Type__c",
+     "label": "Participant Type",
+     "type": "Picklist",
+     "populated": 40595,
+     "pct": 20.6
+    },
+    {
+     "field": "Registration__c",
+     "label": "RE Registration",
+     "type": "Picklist",
+     "populated": 40595,
+     "pct": 20.6
+    },
+    {
+     "field": "RE_Created_By__c",
+     "label": "RE Created By",
+     "type": "TextArea",
+     "populated": 40595,
+     "pct": 20.6
+    },
+    {
+     "field": "RE_Participant_ID__c",
+     "label": "RE Participant ID",
+     "type": "TextArea",
+     "populated": 40595,
+     "pct": 20.6
+    },
+    {
+     "field": "Participation_Type__c",
+     "label": "Participation Type",
+     "type": "Picklist",
+     "populated": 39913,
+     "pct": 20.2
+    },
+    {
+     "field": "Registration_Date__c",
+     "label": "Registration Date",
+     "type": "Date",
+     "populated": 30039,
+     "pct": 15.2
+    },
+    {
+     "field": "Legacy_Event_Level__c",
+     "label": "Legacy Event Level",
+     "type": "TextArea",
+     "populated": 26086,
+     "pct": 13.2
+    },
+    {
+     "field": "Legacy_Receipt_Amount__c",
+     "label": "Legacy Receipt Amount",
+     "type": "Currency",
+     "populated": 26086,
+     "pct": 13.2
+    },
+    {
+     "field": "Legacy_Total_Gift_Amount__c",
+     "label": "Legacy Total Gift Amount",
+     "type": "Currency",
+     "populated": 26086,
+     "pct": 13.2
+    },
+    {
+     "field": "RE_Participant_Status__c",
+     "label": "RE Participant Status",
+     "type": "Picklist",
+     "populated": 25013,
+     "pct": 12.7
+    },
+    {
+     "field": "RE_Response_Date__c",
+     "label": "RE Response Date",
+     "type": "Date",
+     "populated": 24252,
+     "pct": 12.3
+    },
+    {
+     "field": "Invitation_Response__c",
+     "label": "Invitation Response",
+     "type": "Picklist",
+     "populated": 11751,
+     "pct": 6
+    },
+    {
+     "field": "RE_Invite_Date__c",
+     "label": "RE Invite Date",
+     "type": "Date",
+     "populated": 2517,
+     "pct": 1.3
+    },
+    {
+     "field": "Sponsor__c",
+     "label": "Sponsor",
+     "type": "TextArea",
+     "populated": 2359,
+     "pct": 1.2
+    },
+    {
+     "field": "Response_Date__c",
+     "label": "Response Date",
+     "type": "Date",
+     "populated": 929,
+     "pct": 0.5
+    },
+    {
+     "field": "Guest_Of__c",
+     "label": "Guest Of",
+     "type": "TextArea",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Is_Coordinator__c",
+     "label": "Is Coordinator",
+     "type": "Checkbox",
+     "populated": 84,
+     "pct": 0
+    },
+    {
+     "field": "Is_Instructor__c",
+     "label": "Is Instructor",
+     "type": "Checkbox",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Is_Speaker__c",
+     "label": "Is Speaker",
+     "type": "Checkbox",
+     "populated": 33,
+     "pct": 0
+    },
+    {
+     "field": "Is_Vendor__c",
+     "label": "Is Vendor",
+     "type": "Checkbox",
+     "populated": 32,
+     "pct": 0
+    },
+    {
+     "field": "Is_Volunteer__c",
+     "label": "Is Volunteer",
+     "type": "Checkbox",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Notes__c",
+     "label": "Notes",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM CampaignMember WHERE Notes__c != null\" --target-org prod --json",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM CampaignMember WHERE Notes__c != null\" --target-org prod --json"
+    },
+    {
+     "field": "Participation_Status__c",
+     "label": "Participation Status",
+     "type": "Picklist",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "RE_Amount_Paid__c",
+     "label": "RE Amount Paid",
+     "type": "Currency",
+     "populated": 57,
+     "pct": 0
+    },
+    {
+     "field": "RE_Discount_Amount__c",
+     "label": "RE Discount Amount",
+     "type": "Currency",
+     "populated": 2,
+     "pct": 0
+    },
+    {
+     "field": "RE_Paid_Amount__c",
+     "label": "RE Paid Amount",
+     "type": "Currency",
+     "populated": 0,
+     "pct": 0
+    }
+   ]
+  },
+  {
+   "object": "Constituent_Solicitor__c",
+   "total": 0,
+   "fields": [
+    {
+     "field": "Amount__c",
+     "label": "Goal",
+     "type": "Currency",
+     "populated": 0,
+     "pct": 0
+    }
+   ]
+  },
+  {
+   "object": "Contact",
+   "total": 186790,
+   "fields": [
+    {
+     "field": "Individual__c",
+     "label": "Individual",
+     "type": "Checkbox",
+     "populated": 119401,
+     "pct": 63.9
+    },
+    {
+     "field": "Emergency__c",
+     "label": "Emergency",
+     "type": "Phone",
+     "populated": 11068,
+     "pct": 5.9
+    },
+    {
+     "field": "MT_Full_Legal_Name__c",
+     "label": "MT Full Legal Name",
+     "type": "TextArea",
+     "populated": 10456,
+     "pct": 5.6
+    },
+    {
+     "field": "Email_Only__c",
+     "label": "Email Only",
+     "type": "Checkbox",
+     "populated": 2952,
+     "pct": 1.6
+    },
+    {
+     "field": "Cell_Spouse__c",
+     "label": "Cell Spouse",
+     "type": "Phone",
+     "populated": 2273,
+     "pct": 1.2
+    },
+    {
+     "field": "Email_Spouse__c",
+     "label": "Email Spouse",
+     "type": "Email",
+     "populated": 2275,
+     "pct": 1.2
+    },
+    {
+     "field": "Website__c",
+     "label": "Website",
+     "type": "Url",
+     "populated": 1889,
+     "pct": 1
+    },
+    {
+     "field": "Network_for_Good__c",
+     "label": "Network for Good",
+     "type": "MultiselectPicklist",
+     "populated": 1013,
+     "pct": 0.5
+    },
+    {
+     "field": "Gala_Email_Spouse__c",
+     "label": "Gala Email Spouse",
+     "type": "Email",
+     "populated": 144,
+     "pct": 0.1
+    },
+    {
+     "field": "International__c",
+     "label": "International",
+     "type": "Phone",
+     "populated": 141,
+     "pct": 0.1
+    },
+    {
+     "field": "Office_Spouse__c",
+     "label": "Office Spouse",
+     "type": "Phone",
+     "populated": 217,
+     "pct": 0.1
+    },
+    {
+     "field": "Previously_Known_As__c",
+     "label": "Previously Known As",
+     "type": "TextArea",
+     "populated": 161,
+     "pct": 0.1
+    },
+    {
+     "field": "Account_Email_Business__c",
+     "label": "Account Email Business",
+     "type": "Email",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Account_Office__c",
+     "label": "Account Office",
+     "type": "Phone",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Cell_International__c",
+     "label": "Cell International",
+     "type": "Phone",
+     "populated": 4,
+     "pct": 0
+    },
+    {
+     "field": "Current_Board_Member__c",
+     "label": "Current Board Member (Depreciated)",
+     "type": "Checkbox",
+     "populated": 10,
+     "pct": 0
+    },
+    {
+     "field": "DBA__c",
+     "label": "DBA",
+     "type": "TextArea",
+     "populated": 71,
+     "pct": 0
+    },
+    {
+     "field": "Email_Board__c",
+     "label": "Email Board",
+     "type": "Email",
+     "populated": 25,
+     "pct": 0
+    },
+    {
+     "field": "Email_Business_Spouse__c",
+     "label": "Email Business Spouse",
+     "type": "Email",
+     "populated": 25,
+     "pct": 0
+    },
+    {
+     "field": "Legal_Name__c",
+     "label": "Legal Name",
+     "type": "TextArea",
+     "populated": 36,
+     "pct": 0
+    },
+    {
+     "field": "Married_Name__c",
+     "label": "Married Name",
+     "type": "TextArea",
+     "populated": 75,
+     "pct": 0
+    }
+   ]
+  },
+  {
+   "object": "Event_Expenses__c",
+   "total": 78,
+   "fields": [
+    {
+     "field": "Amount_Paid__c",
+     "label": "Amount Paid",
+     "type": "Currency",
+     "populated": 78,
+     "pct": 100
+    },
+    {
+     "field": "Budgeted_Amount__c",
+     "label": "Budgeted Amount",
+     "type": "Currency",
+     "populated": 78,
+     "pct": 100
+    },
+    {
+     "field": "Campaign__c",
+     "label": "Campaign",
+     "type": "MasterDetail",
+     "populated": 78,
+     "pct": 100
+    },
+    {
+     "field": "Comments__c",
+     "label": "Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Event_Expenses__c WHERE Comments__c != null\" --target-org prod --json",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Event_Expenses__c WHERE Comments__c != null\" --target-org prod --json"
+    },
+    {
+     "field": "Expense_Amount__c",
+     "label": "Expense Amount",
+     "type": "Currency",
+     "populated": 78,
+     "pct": 100
+    },
+    {
+     "field": "Expense_Type__c",
+     "label": "Expense Type",
+     "type": "Picklist",
+     "populated": 78,
+     "pct": 100
+    },
+    {
+     "field": "RE_ID__c",
+     "label": "RE ID",
+     "type": "TextArea",
+     "populated": 78,
+     "pct": 100
+    },
+    {
+     "field": "Vendor__c",
+     "label": "Vendor",
+     "type": "Lookup",
+     "populated": 11,
+     "pct": 14.1
+    },
+    {
+     "field": "Expense_Date__c",
+     "label": "Expense Date",
+     "type": "Date",
+     "populated": 8,
+     "pct": 10.3
+    }
+   ]
+  },
+  {
+   "object": "Opportunity",
+   "total": 452507,
+   "fields": [
+    {
+     "field": "Crowdrise_Fundraising_Source_Comments__c",
+     "label": "Crowdrise Fundraising Source Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Crowdrise_Fundraising_Source_Comments__c != null\" --target-o",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Crowdrise_Fundraising_Source_Comments__c != null\" --target-o"
+    },
+    {
+     "field": "Crowdrise_Fundraising_Source__c",
+     "label": "Crowdrise Fundraising Source",
+     "type": "TextArea",
+     "populated": 257,
+     "pct": 0.1
+    },
+    {
+     "field": "Facebook_Fundraising_Source_Comments__c",
+     "label": "Facebook Fundraising Source Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Facebook_Fundraising_Source_Comments__c != null\" --target-or",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Facebook_Fundraising_Source_Comments__c != null\" --target-or"
+    },
+    {
+     "field": "Facebook_Fundraising_Source__c",
+     "label": "Facebook Fundraising Source",
+     "type": "TextArea",
+     "populated": 2534,
+     "pct": 0.6
+    },
+    {
+     "field": "Fundraising_Events_Activities_Comments__c",
+     "label": "Fundraising Events Activities Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Fundraising_Events_Activities_Comments__c != null\" --target-",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Fundraising_Events_Activities_Comments__c != null\" --target-"
+    },
+    {
+     "field": "RE_Package_IDs__c",
+     "label": "RE Package IDs",
+     "type": "Text",
+     "populated": 283846,
+     "pct": 62.7
+    },
+    {
+     "field": "Fundraising_Events_Activities__c",
+     "label": "Fundraising Events Activities",
+     "type": "Picklist",
+     "populated": 28764,
+     "pct": 6.4
+    },
+    {
+     "field": "Gift_Match_Challenge_Comments__c",
+     "label": "Gift Match Challenge Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Gift_Match_Challenge_Comments__c != null\" --target-org prod ",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Gift_Match_Challenge_Comments__c != null\" --target-org prod "
+    },
+    {
+     "field": "Give_Well_Comments__c",
+     "label": "Give Well Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Give_Well_Comments__c != null\" --target-org prod --json",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Give_Well_Comments__c != null\" --target-org prod --json"
+    },
+    {
+     "field": "RE_Campaign_IDs__c",
+     "label": "RE Campaign IDs",
+     "type": "Text",
+     "populated": 401438,
+     "pct": 88.7
+    },
+    {
+     "field": "RE_Appeal_IDs__c",
+     "label": "RE Appeal IDs",
+     "type": "Text",
+     "populated": 394819,
+     "pct": 87.3
+    },
+    {
+     "field": "RE_Applied_Amount__c",
+     "label": "RE Applied Amount",
+     "type": "Currency",
+     "populated": 57972,
+     "pct": 12.8
+    },
+    {
+     "field": "Offline_Donations_Give_Well__c",
+     "label": "Offline Donations Give Well",
+     "type": "Checkbox",
+     "populated": 5653,
+     "pct": 1.2
+    },
+    {
+     "field": "Peer_2_Peer_Advocate_Comments__c",
+     "label": "Peer 2 Peer Advocate Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Peer_2_Peer_Advocate_Comments__c != null\" --target-org prod ",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Peer_2_Peer_Advocate_Comments__c != null\" --target-org prod "
+    },
+    {
+     "field": "Web_Donation__c",
+     "label": "Web Donation",
+     "type": "Checkbox",
+     "populated": 146207,
+     "pct": 32.3
+    },
+    {
+     "field": "Source_Comments__c",
+     "label": "Source Comments",
+     "type": "Text",
+     "populated": 49121,
+     "pct": 10.9
+    },
+    {
+     "field": "Peer_2_Peer_Advocate__c",
+     "label": "Peer 2 Peer Advocate",
+     "type": "TextArea",
+     "populated": 34,
+     "pct": 0
+    },
+    {
+     "field": "Peer_2_Peer_TLW_Advocate_Comments__c",
+     "label": "Peer 2 Peer TLW Advocate Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Peer_2_Peer_TLW_Advocate_Comments__c != null\" --target-org p",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Peer_2_Peer_TLW_Advocate_Comments__c != null\" --target-org p"
+    },
+    {
+     "field": "RE_Participant_Gift_ID__c",
+     "label": "RE Participant Gift ID",
+     "type": "TextArea",
+     "populated": 57972,
+     "pct": 12.8
+    },
+    {
+     "field": "Peer_2_Peer_TLW_Advocate__c",
+     "label": "Peer 2 Peer TLW Advocate",
+     "type": "TextArea",
+     "populated": 387,
+     "pct": 0.1
+    },
+    {
+     "field": "Project_Name_Comments__c",
+     "label": "Project Name Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Project_Name_Comments__c != null\" --target-org prod --json",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Project_Name_Comments__c != null\" --target-org prod --json"
+    },
+    {
+     "field": "Source__c",
+     "label": "Source",
+     "type": "Picklist",
+     "populated": 49333,
+     "pct": 10.9
+    },
+    {
+     "field": "Project_Name__c",
+     "label": "Project Name",
+     "type": "Picklist",
+     "populated": 462,
+     "pct": 0.1
+    },
+    {
+     "field": "Region_Partner_Affiliate_Contact_Comment__c",
+     "label": "Region Partner Affiliate Contact Comment",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Region_Partner_Affiliate_Contact_Comment__c != null\" --targe",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Region_Partner_Affiliate_Contact_Comment__c != null\" --targe"
+    },
+    {
+     "field": "Region_Partner_or_Affiliate_Contact__c",
+     "label": "Region Partner or Affiliate Contact",
+     "type": "Picklist",
+     "populated": 596,
+     "pct": 0.1
+    },
+    {
+     "field": "Stock_Sold__c",
+     "label": "Stock Sold",
+     "type": "Checkbox",
+     "populated": 0,
+     "pct": 0
+    },
+    {
+     "field": "Web_Donation_Comments__c",
+     "label": "Web Donation Comments",
+     "type": "LongTextArea",
+     "populated": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Web_Donation_Comments__c != null\" --target-org prod --json",
+     "pct": "err: Command failed: \"C:\\Users\\Daniel Ducharme\\AppData\\Local\\Programs\\nodejs\\sf.cmd\" data query --query \"SELECT COUNT(Id) FROM Opportunity WHERE Web_Donation_Comments__c != null\" --target-org prod --json"
+    }
+   ]
+  },
+  {
+   "object": "org_org_relationship__c",
+   "total": 685,
+   "fields": [
+    {
+     "field": "Organization_1_Type__c",
+     "label": "Organization 1 Type",
+     "type": "TextArea",
+     "populated": 591,
+     "pct": 86.3
+    },
+    {
+     "field": "Organization_2_Type__c",
+     "label": "Organization 2 Type",
+     "type": "TextArea",
+     "populated": 591,
+     "pct": 86.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "cards": [
+  {
+   "id": "FLD-010",
+   "type": "field",
+   "title": "Contact/Lead parallel picklists — vendor-aligned, not ours",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Marketing"],
+   "summary": "Three identical picklist pairs exist across Contact and Lead — and all three are managed-package fields (Volunteers for Salesforce x2, NPSP x1). The packages keep them aligned deliberately so values survive lead conversion. This card classifies them as vendor-owned so they stop resurfacing as org drift.",
+   "evidence": [
+    { "claim": "Identical value sets (Jaccard 1.0): Contact.GW_Volunteers__Volunteer_Availability__c ~ Lead same-name; Contact.GW_Volunteers__Volunteer_Skills__c ~ Lead same-name; Contact.npe01__PreferredPhone__c ~ Lead.npe01__Preferred_Phone__c", "src": "evidence/collisions.json (nearDupPicklists)" },
+    { "claim": "All three pairs carry managed-package namespaces (GW_Volunteers, npe01) — the vendor owns the definitions and the lead-convert mapping", "src": "evidence/fields.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Classify: vendor-managed parallel fields, intentionally identical, excluded from consolidation review. Any org-built picklist added to BOTH Contact and Lead in future follows FLD-009 (global value set).", "ref": "n/a" }
+   ],
+   "proposal": "Ratify the classification. No system change; the win is that this pattern stops being rediscovered as a defect.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-011",
+   "type": "field",
+   "title": "Form Submission's mirrored phone-type picklist — dissolved by retirement",
+   "status": "open",
+   "invitedTeams": ["Marketing", "Donor Services"],
+   "summary": "Form_Submission__c.Respondent_Phone_Type__c is a hand-copied duplicate of NPSP's preferred-phone picklist, colliding with both Contact and Lead. But Form_Submission__c holds zero records and is already on the retirement list (FLD-002) — so the cheapest resolution of this conflict is to confirm that retirement.",
+   "evidence": [
+    { "claim": "Form_Submission__c.Respondent_Phone_Type__c is value-identical (Jaccard 1.0) to Contact.npe01__PreferredPhone__c and Lead.npe01__Preferred_Phone__c", "src": "evidence/collisions.json (nearDupPicklists)" },
+    { "claim": "Form_Submission__c holds 0 records live (2026-08-26) and is on FLD-002's retirement list", "src": "evidence/org-usage.json + card FLD-002" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "If FLD-002's retirement of Form_Submission__c is ratified, this conflict dissolves with it. If the object is retained for a planned use, its phone-type field adopts a shared value set per FLD-009 instead of a private copy.", "ref": "card FLD-002" }
+   ],
+   "proposal": "Conditional ruling: dissolve-by-retirement, with the FLD-009 fallback only if FLD-002 keeps the object alive. This card exists so the conflict's resolution is recorded rather than implied.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-012",
+   "type": "field",
+   "title": "Match_Type__c exists twice — Grant and Opportunity, same values, two owners",
+   "status": "open",
+   "invitedTeams": ["Grants", "Philanthropy", "Finance"],
+   "summary": "Grant__c.Match_Type__c and Opportunity.Match_Type__c carry identical value sets as two independent inline picklists. Matching-gift vocabulary is exactly the kind of shared business language that drifts when copied — and this is org-built, so unlike FLD-010 it IS ours to fix. First live test of the FLD-009 convention.",
+   "evidence": [
+    { "claim": "Grant__c.Match_Type__c ~ Opportunity.Match_Type__c: identical 4-value picklists (Jaccard 1.0), independently defined inline", "src": "evidence/collisions.json (nearDupPicklists)" },
+    { "claim": "Both objects are org-built (no managed namespace) — consolidation is within our control", "src": "evidence/fields.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Promote the shared vocabulary to a global value set (Match_Type), repoint both fields at it, and record which team owns changes to the values.", "ref": "card FLD-009 convention" }
+   ],
+   "proposal": "Ratify the promotion and name the owning team for match-type vocabulary (likely Grants, since grant matching is where the definitions bite). Implementation is a small metadata change, sandbox-first.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-013",
+   "type": "field",
+   "title": "Tribute notification preference — duplicated across the two transaction models",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Finance"],
+   "summary": "LWI_Transactions__c.Tribute_Notification_Preference__c is a value-identical private copy of NPSP's Opportunity-side npsp__Notification_Preference__c. This is CON-008's 'money modeled twice' problem at field grain: the same donor preference can be recorded in two places with no rule about which one is real.",
+   "evidence": [
+    { "claim": "LWI_Transactions__c.Tribute_Notification_Preference__c ~ Opportunity.npsp__Notification_Preference__c: identical 4-value picklists (Jaccard 1.0)", "src": "evidence/collisions.json (nearDupPicklists)" },
+    { "claim": "The parent conflict — LWI transaction family vs NPSP Opportunity+Payment — is carded as CON-008 and awaiting a system-of-record ruling per money type", "src": "card CON-008" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Whichever path CON-008 names as system of record for tribute gifts also owns the notification preference; the other field becomes read-only mirrored or is retired.", "ref": "card CON-008" }
+   ],
+   "proposal": "Rule this as a dependent of CON-008 rather than independently — recording the dependency is the ruling. If CON-008 stalls, this card is the concrete, donor-facing example of why it matters (a tribute notification preference that disagrees with itself).",
+   "rulings": []
+  },
+  {
+   "id": "CON-014",
+   "type": "concept",
+   "title": "Commitment — one word, two models of money promised",
+   "status": "open",
+   "invitedTeams": ["Grants", "Philanthropy", "Finance", "Donor Services"],
+   "summary": "'Commitment' spans 23 fields and two distinct machines: the giving sense (recurring gifts — carded as CON-007, mapping to Nonprofit Cloud's Gift Commitment) and a separate funding-pipeline sense — the Catalog -> Commitment -> Donor_Report chain, where a Commitment is a funder's pledge against a catalog offering. These are different promises with different lifecycles, and the bare word hides that.",
+   "evidence": [
+    { "claim": "23 'commitment' fields across the model: Commitment__c (with Commitment_Stage__c, Commitment_Fully_Paid__c), Commitment_Detail__c, Catalog__c (Minimum_Commitment__c, Commitment_Amount__c), Opportunity (Total_Commitment_Amount__c, Count_Unpaid_Commitments__c, npsp__CommitmentId__c), plus Donor_Report__c, Special_Request__c, Report_Commitment__c lookups", "src": "evidence/collisions.json (terms.commitment)" },
+    { "claim": "The Catalog -> Commitment -> Donor_Report chain forms a coherent funding-pipeline structure no object name announces (planner finding, from edges alone)", "src": "docs/explorer/DESIGN.md + evidence/edges.json" },
+    { "claim": "Report_Commitment__c holds 0 records and is already proposed for retirement in CON-007", "src": "evidence/org-usage.json + card CON-007" }
+   ],
+   "candidates": [
+    { "source": "NPC", "definition": "Giving sense: 'Gift Commitment' (per CON-007, a donor's recurring promise). Pipeline sense: qualify as 'Funding Commitment' — a funder's pledge against a catalog offering, with its own stage lifecycle. Opportunity.Total_Commitment_Amount__c and npsp__CommitmentId__c are documented as belonging to the giving sense.", "ref": "Salesforce NPC fundraising model + card CON-007" }
+   ],
+   "proposal": "Ratify the two-sense reservation (Gift Commitment vs Funding Commitment) and assign each of the 23 fields to one sense in the follow-on documentation pass. This card and CON-007 are siblings, not duplicates: CON-007 names the giving vocabulary; this card stops the pipeline machine from borrowing its word.",
+   "rulings": []
+  }
+ ]
+}

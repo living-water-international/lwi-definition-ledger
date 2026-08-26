@@ -1,0 +1,107 @@
+{
+ "cards": [
+  {
+   "id": "FLD-007",
+   "type": "field",
+   "title": "Retire the 51 dead Raiser's Edge fields",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Finance", "Philanthropy"],
+   "summary": "The commissioned population scan (FLD-005) is done: of 120 fields documented only as 'RE Field' / 'From RE', 51 are under 1% populated six-plus years after the migration. Dead provenance fields are noise in every layout, report picker, and export they appear in.",
+   "evidence": [
+    { "claim": "Dead (<1% populated, live scan 2026-08-26): Account 14 of 20, Contact 14 of 21, CampaignMember 11 of 29, Opportunity 7 of 27, Campaign 4 of 11, Constituent_Solicitor__c 1 of 1 — full per-field table in the scan output", "src": "evidence/re-field-scan.json" },
+    { "claim": "Constituent_Solicitor__c the object holds 0 records entirely (already carded in FLD-002)", "src": "evidence/org-usage.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Retire after a dependency check (reports, flows, TaroWorks mappings) per field in a sandbox; export field values to archive storage first if Finance requires retention.", "ref": "n/a" }
+   ],
+   "proposal": "Retire all 51, dependency-checked, in one planned pass. Ruling here approves the batch; the dependency check may pull individual fields back out, and that exception list returns to this card as an amendment.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-008",
+   "type": "field",
+   "title": "Define the 69 live Raiser's Edge fields",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Finance", "Philanthropy", "Marketing"],
+   "summary": "The other side of the scan: 69 'RE Field' fields ARE in active use — 20 on Opportunity, 18 on CampaignMember, 7 each on Contact and Campaign — and their only documentation is that they came from Raiser's Edge. Live data with no definition is a quieter problem than dead fields, and a worse one.",
+   "evidence": [
+    { "claim": "Live (>=1% populated, scan 2026-08-26): Opportunity 20, CampaignMember 18, Campaign 7, Contact 7, Account 6, Event_Expenses__c 9, org_org_relationship__c 2 — with per-field percentages in the scan", "src": "evidence/re-field-scan.json" },
+    { "claim": "Caveat the scan surfaces: percentage thresholds mislead on tiny tables — Event_Expenses__c (78 records) and org_org_relationship__c (685) show 'live' fields but are themselves candidate legacy objects; evaluate at object level, not field level", "src": "evidence/re-field-scan.json + evidence/org-usage.json" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Each owning team writes a one-line real definition per field (what it means TODAY, not where it came from), replacing the 'RE Field' help text. Highest-population fields first.", "ref": "n/a" }
+   ],
+   "proposal": "Ratify the backfill obligation and the ordering (by population, descending). This card closes when the top-20 by population have real help text deployed; the tail becomes round three.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-009",
+   "type": "field",
+   "title": "One global value set in the entire org — adopt shared value sets for shared vocabularies",
+   "status": "open",
+   "invitedTeams": ["Programs", "Donor Services", "Marketing"],
+   "summary": "Across 4,708 fields, exactly ONE global value set exists (Donor_Lifecycle). Every other picklist is defined inline on its field — which is precisely why 95 near-duplicate picklists exist: the same vocabulary was retyped and drifted. New shared vocabularies should be born as global value sets.",
+   "evidence": [
+    { "claim": "Global value sets in the org: 1 (Donor_Lifecycle). Inline picklist definitions: everywhere else", "src": "evidence/value-sets.json" },
+    { "claim": "95 near-duplicate picklist pairs at Jaccard >= 0.6 — the drift this pattern produces, measured", "src": "evidence/collisions.json (nearDupPicklists)" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Convention going forward: any picklist vocabulary used by more than one field becomes a global value set. Existing TaroWorks-mapped picklists are exempt until the mWater migration (per FLD-003).", "ref": "n/a" }
+   ],
+   "proposal": "Ratify the convention. This is a rule about future fields, so it costs nothing to adopt and compounds forever; retrofitting existing picklists is explicitly out of scope.",
+   "rulings": []
+  },
+  {
+   "id": "CON-012",
+   "type": "concept",
+   "title": "Person — one human, four objects",
+   "status": "open",
+   "invitedTeams": ["Donor Services", "Marketing", "Programs"],
+   "summary": "A single human being can exist as a Contact (186,790), a Lead (3,122), a myWater_User__c app account (1,979), and the subject of Form_Response__c records (58,643) — with no declared identity spine connecting them. Every 'how many people do we reach' number silently depends on which objects got counted.",
+   "evidence": [
+    { "claim": "Live counts 2026-08-26: Contact 186,790; Lead 3,122; myWater_User__c 1,979 (45 fields, 8 inbound refs); Form_Response__c 58,643", "src": "evidence/org-usage.json + evidence/entities.json" },
+    { "claim": "The myWater app reaches Salesforce only through Firebase Functions — its user identity is minted outside Salesforce entirely", "src": "workspace CLAUDE.md (myWater architecture)" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "Contact is the canonical Person; Lead is a pre-Person state; myWater_User__c and form responses must carry a resolvable link to a Contact (or an explicit 'unmatched' state). A crosswalk field inventory is the follow-on.", "ref": "n/a" },
+    { "source": "NPC", "definition": "Salesforce Data 360's Party / Unified Individual model is the vendor answer if identity resolution is ever funded — noting it is consumption-billed (~$500 per million rows resolved).", "ref": "Data 360 Party model" }
+   ],
+   "proposal": "Ratify Contact-as-canonical now (cheap, true today); treat Data 360 identity resolution as a separately-costed future decision, not an implication of this ruling.",
+   "rulings": []
+  },
+  {
+   "id": "CON-013",
+   "type": "concept",
+   "title": "Fund — five objects, one overloaded word",
+   "status": "open",
+   "invitedTeams": ["Finance", "Grants", "Philanthropy"],
+   "summary": "'Fund' appears in 118 fields and five objects — spanning a Campaign lookup on gifts (Fund_Campaign__c), grant funders (Grant_Funder__c), trip funding records, giving-intent funding, and fundraising packages. Meanwhile the org is actively migrating Campaigns-as-Funds to NPSP GAU/Allocations, which adds a sixth meaning: the accounting designation.",
+   "evidence": [
+    { "claim": "118 fields across 5 objects carry 'fund': Fundraising_Package__c, Grant_Funder__c, LWI_Giving_Intent_Fundings__c, Trip_Fundings__c, Trip_Fundingd__c", "src": "evidence/collisions.json (terms.fund)" },
+    { "claim": "An active migration ('Migrate Campaigns as Funds to GAU/Allocations', due 2026-06-30, in progress) is moving the accounting sense of Fund onto npsp__General_Accounting_Unit__c — which currently has 0 relationship edges in the mirror", "src": "Asana project 1210228682305901 + evidence/entities.json" }
+   ],
+   "candidates": [
+    { "source": "NPC", "definition": "Reserve 'Fund/Designation' for the GAU-backed accounting sense (where the money is restricted to). 'Funder' = the grant-making organization. 'Funding' (trips, giving intents) = a payment-source relationship, always compound-named.", "ref": "NPSP GAU/Allocation model" }
+   ],
+   "proposal": "Ratify the three-way reservation before the GAU migration completes — the migration is about to make 'Fund' mean the accounting sense in every report, and the other four objects' names should stop competing with it.",
+   "rulings": []
+  },
+  {
+   "id": "MET-005",
+   "type": "metric",
+   "title": "Fiscal year — parameters, never literals",
+   "status": "open",
+   "invitedTeams": ["Finance"],
+   "summary": "Fiscal-period handling is inconsistent across the reporting stack: the revenue dataflow carries a hardcoded 'FY25' literal (a known defect), the four dashboards each handle FY rollover differently (one parameter, one TMDL expression, two auto-roll), and the annual FY switch is a multi-file manual hunt (DR-237, overdue).",
+   "evidence": [
+    { "claim": "Known FY25 hardcode in the revenue dataflow, logged in its own README defect list", "src": "pbi-dashboards-production: dataflows/README.md" },
+    { "claim": "DR-237 (FY26→FY27 rollover) documents three different master switches plus leaked hardcodes at Account.tmdl:582/583 and pgrActual_3yr.tmdl:88", "src": "Asana DR-237 (task 1216123627109684)" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "One rule: every model and dataflow reads the current fiscal year from exactly one named parameter (CurrentFY); fiscal-year literals in DAX, M, or filters are defects by definition. Rollover = change N parameters, N = number of models, nothing else.", "ref": "n/a" }
+   ],
+   "proposal": "Finance ratifies the rule; DR-237's rollover work implements it as it touches each file. The extract pipeline can then lint for FY literals on every sync — drift detection for free.",
+   "rulings": []
+  }
+ ]
+}

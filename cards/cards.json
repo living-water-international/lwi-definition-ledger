@@ -725,6 +725,429 @@
    ],
    "proposal": "Programs and Grants ratify the borrowed vocabulary and map Program_Activity__c / Project__c / Form_Response__c onto it. This is also the definition layer the mWater migration will need — better to settle it before that migration designs its schema.",
    "rulings": []
+  },
+  {
+   "id": "TST-001",
+   "type": "concept",
+   "title": "TEST: simple accept path",
+   "status": "open",
+   "invitedTeams": [
+    "Finance"
+   ],
+   "summary": "TEST CARD — will be deleted before pilot. Rehearses the happy path: pick a team, choose Accept (no rationale needed), submit, confirm in the Form.",
+   "evidence": [
+    {
+     "claim": "This is a test claim with a fake source path",
+     "src": "test/not-a-real-path.xml"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "A test definition to accept.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Accept this card to test the accept path.",
+   "rulings": []
+  },
+  {
+   "id": "TST-002",
+   "type": "field",
+   "title": "TEST: rationale enforcement path",
+   "status": "open",
+   "invitedTeams": [
+    "Programs"
+   ],
+   "summary": "TEST CARD — will be deleted before pilot. Rehearses validation: choose Reject or Amend WITHOUT a rationale first (the card should block you), then add one and submit.",
+   "evidence": [
+    {
+     "claim": "Try submitting Reject with an empty rationale — the card must refuse",
+     "src": "test/not-a-real-path.xml"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "A test definition to reject with a reason.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Reject this card, providing a one-line rationale, to test enforcement.",
+   "rulings": []
+  },
+  {
+   "id": "TST-003",
+   "type": "metric",
+   "title": "TEST: two teams, divergent rulings (context split)",
+   "status": "open",
+   "invitedTeams": [
+    "Finance",
+    "Marketing"
+   ],
+   "summary": "TEST CARD — will be deleted before pilot. Rehearses the split: submit one ruling as Finance (Accept) and a second as Marketing (Amend, with rationale). After sync, both should appear side by side on this card.",
+   "evidence": [
+    {
+     "claim": "Two rulings from two teams on one card is a legitimate outcome — verify both render",
+     "src": "test/not-a-real-path.xml"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "A test definition two teams disagree about.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Submit two different rulings from two teams, then run the sync and confirm both display.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-007",
+   "type": "field",
+   "title": "Retire the 51 dead Raiser's Edge fields",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Finance",
+    "Philanthropy"
+   ],
+   "summary": "The commissioned population scan (FLD-005) is done: of 120 fields documented only as 'RE Field' / 'From RE', 51 are under 1% populated six-plus years after the migration. Dead provenance fields are noise in every layout, report picker, and export they appear in.",
+   "evidence": [
+    {
+     "claim": "Dead (<1% populated, live scan 2026-08-26): Account 14 of 20, Contact 14 of 21, CampaignMember 11 of 29, Opportunity 7 of 27, Campaign 4 of 11, Constituent_Solicitor__c 1 of 1 — full per-field table in the scan output",
+     "src": "evidence/re-field-scan.json"
+    },
+    {
+     "claim": "Constituent_Solicitor__c the object holds 0 records entirely (already carded in FLD-002)",
+     "src": "evidence/org-usage.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Retire after a dependency check (reports, flows, TaroWorks mappings) per field in a sandbox; export field values to archive storage first if Finance requires retention.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Retire all 51, dependency-checked, in one planned pass. Ruling here approves the batch; the dependency check may pull individual fields back out, and that exception list returns to this card as an amendment.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-008",
+   "type": "field",
+   "title": "Define the 69 live Raiser's Edge fields",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Finance",
+    "Philanthropy",
+    "Marketing"
+   ],
+   "summary": "The other side of the scan: 69 'RE Field' fields ARE in active use — 20 on Opportunity, 18 on CampaignMember, 7 each on Contact and Campaign — and their only documentation is that they came from Raiser's Edge. Live data with no definition is a quieter problem than dead fields, and a worse one.",
+   "evidence": [
+    {
+     "claim": "Live (>=1% populated, scan 2026-08-26): Opportunity 20, CampaignMember 18, Campaign 7, Contact 7, Account 6, Event_Expenses__c 9, org_org_relationship__c 2 — with per-field percentages in the scan",
+     "src": "evidence/re-field-scan.json"
+    },
+    {
+     "claim": "Caveat the scan surfaces: percentage thresholds mislead on tiny tables — Event_Expenses__c (78 records) and org_org_relationship__c (685) show 'live' fields but are themselves candidate legacy objects; evaluate at object level, not field level",
+     "src": "evidence/re-field-scan.json + evidence/org-usage.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Each owning team writes a one-line real definition per field (what it means TODAY, not where it came from), replacing the 'RE Field' help text. Highest-population fields first.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Ratify the backfill obligation and the ordering (by population, descending). This card closes when the top-20 by population have real help text deployed; the tail becomes round three.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-009",
+   "type": "field",
+   "title": "One global value set in the entire org — adopt shared value sets for shared vocabularies",
+   "status": "open",
+   "invitedTeams": [
+    "Programs",
+    "Donor Services",
+    "Marketing"
+   ],
+   "summary": "Across 4,708 fields, exactly ONE global value set exists (Donor_Lifecycle). Every other picklist is defined inline on its field — which is precisely why 95 near-duplicate picklists exist: the same vocabulary was retyped and drifted. New shared vocabularies should be born as global value sets.",
+   "evidence": [
+    {
+     "claim": "Global value sets in the org: 1 (Donor_Lifecycle). Inline picklist definitions: everywhere else",
+     "src": "evidence/value-sets.json"
+    },
+    {
+     "claim": "95 near-duplicate picklist pairs at Jaccard >= 0.6 — the drift this pattern produces, measured",
+     "src": "evidence/collisions.json (nearDupPicklists)"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Convention going forward: any picklist vocabulary used by more than one field becomes a global value set. Existing TaroWorks-mapped picklists are exempt until the mWater migration (per FLD-003).",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Ratify the convention. This is a rule about future fields, so it costs nothing to adopt and compounds forever; retrofitting existing picklists is explicitly out of scope.",
+   "rulings": []
+  },
+  {
+   "id": "CON-012",
+   "type": "concept",
+   "title": "Person — one human, four objects",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Marketing",
+    "Programs"
+   ],
+   "summary": "A single human being can exist as a Contact (186,790), a Lead (3,122), a myWater_User__c app account (1,979), and the subject of Form_Response__c records (58,643) — with no declared identity spine connecting them. Every 'how many people do we reach' number silently depends on which objects got counted.",
+   "evidence": [
+    {
+     "claim": "Live counts 2026-08-26: Contact 186,790; Lead 3,122; myWater_User__c 1,979 (45 fields, 8 inbound refs); Form_Response__c 58,643",
+     "src": "evidence/org-usage.json + evidence/entities.json"
+    },
+    {
+     "claim": "The myWater app reaches Salesforce only through Firebase Functions — its user identity is minted outside Salesforce entirely",
+     "src": "workspace CLAUDE.md (myWater architecture)"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Contact is the canonical Person; Lead is a pre-Person state; myWater_User__c and form responses must carry a resolvable link to a Contact (or an explicit 'unmatched' state). A crosswalk field inventory is the follow-on.",
+     "ref": "n/a"
+    },
+    {
+     "source": "NPC",
+     "definition": "Salesforce Data 360's Party / Unified Individual model is the vendor answer if identity resolution is ever funded — noting it is consumption-billed (~$500 per million rows resolved).",
+     "ref": "Data 360 Party model"
+    }
+   ],
+   "proposal": "Ratify Contact-as-canonical now (cheap, true today); treat Data 360 identity resolution as a separately-costed future decision, not an implication of this ruling.",
+   "rulings": []
+  },
+  {
+   "id": "CON-013",
+   "type": "concept",
+   "title": "Fund — five objects, one overloaded word",
+   "status": "open",
+   "invitedTeams": [
+    "Finance",
+    "Grants",
+    "Philanthropy"
+   ],
+   "summary": "'Fund' appears in 118 fields and five objects — spanning a Campaign lookup on gifts (Fund_Campaign__c), grant funders (Grant_Funder__c), trip funding records, giving-intent funding, and fundraising packages. Meanwhile the org is actively migrating Campaigns-as-Funds to NPSP GAU/Allocations, which adds a sixth meaning: the accounting designation.",
+   "evidence": [
+    {
+     "claim": "118 fields across 5 objects carry 'fund': Fundraising_Package__c, Grant_Funder__c, LWI_Giving_Intent_Fundings__c, Trip_Fundings__c, Trip_Fundingd__c",
+     "src": "evidence/collisions.json (terms.fund)"
+    },
+    {
+     "claim": "An active migration ('Migrate Campaigns as Funds to GAU/Allocations', due 2026-06-30, in progress) is moving the accounting sense of Fund onto npsp__General_Accounting_Unit__c — which currently has 0 relationship edges in the mirror",
+     "src": "Asana project 1210228682305901 + evidence/entities.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "NPC",
+     "definition": "Reserve 'Fund/Designation' for the GAU-backed accounting sense (where the money is restricted to). 'Funder' = the grant-making organization. 'Funding' (trips, giving intents) = a payment-source relationship, always compound-named.",
+     "ref": "NPSP GAU/Allocation model"
+    }
+   ],
+   "proposal": "Ratify the three-way reservation before the GAU migration completes — the migration is about to make 'Fund' mean the accounting sense in every report, and the other four objects' names should stop competing with it.",
+   "rulings": []
+  },
+  {
+   "id": "MET-005",
+   "type": "metric",
+   "title": "Fiscal year — parameters, never literals",
+   "status": "open",
+   "invitedTeams": [
+    "Finance"
+   ],
+   "summary": "Fiscal-period handling is inconsistent across the reporting stack: the revenue dataflow carries a hardcoded 'FY25' literal (a known defect), the four dashboards each handle FY rollover differently (one parameter, one TMDL expression, two auto-roll), and the annual FY switch is a multi-file manual hunt (DR-237, overdue).",
+   "evidence": [
+    {
+     "claim": "Known FY25 hardcode in the revenue dataflow, logged in its own README defect list",
+     "src": "pbi-dashboards-production: dataflows/README.md"
+    },
+    {
+     "claim": "DR-237 (FY26→FY27 rollover) documents three different master switches plus leaked hardcodes at Account.tmdl:582/583 and pgrActual_3yr.tmdl:88",
+     "src": "Asana DR-237 (task 1216123627109684)"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "One rule: every model and dataflow reads the current fiscal year from exactly one named parameter (CurrentFY); fiscal-year literals in DAX, M, or filters are defects by definition. Rollover = change N parameters, N = number of models, nothing else.",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Finance ratifies the rule; DR-237's rollover work implements it as it touches each file. The extract pipeline can then lint for FY literals on every sync — drift detection for free.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-010",
+   "type": "field",
+   "title": "Contact/Lead parallel picklists — vendor-aligned, not ours",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Marketing"
+   ],
+   "summary": "Three identical picklist pairs exist across Contact and Lead — and all three are managed-package fields (Volunteers for Salesforce x2, NPSP x1). The packages keep them aligned deliberately so values survive lead conversion. This card classifies them as vendor-owned so they stop resurfacing as org drift.",
+   "evidence": [
+    {
+     "claim": "Identical value sets (Jaccard 1.0): Contact.GW_Volunteers__Volunteer_Availability__c ~ Lead same-name; Contact.GW_Volunteers__Volunteer_Skills__c ~ Lead same-name; Contact.npe01__PreferredPhone__c ~ Lead.npe01__Preferred_Phone__c",
+     "src": "evidence/collisions.json (nearDupPicklists)"
+    },
+    {
+     "claim": "All three pairs carry managed-package namespaces (GW_Volunteers, npe01) — the vendor owns the definitions and the lead-convert mapping",
+     "src": "evidence/fields.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Classify: vendor-managed parallel fields, intentionally identical, excluded from consolidation review. Any org-built picklist added to BOTH Contact and Lead in future follows FLD-009 (global value set).",
+     "ref": "n/a"
+    }
+   ],
+   "proposal": "Ratify the classification. No system change; the win is that this pattern stops being rediscovered as a defect.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-011",
+   "type": "field",
+   "title": "Form Submission's mirrored phone-type picklist — dissolved by retirement",
+   "status": "open",
+   "invitedTeams": [
+    "Marketing",
+    "Donor Services"
+   ],
+   "summary": "Form_Submission__c.Respondent_Phone_Type__c is a hand-copied duplicate of NPSP's preferred-phone picklist, colliding with both Contact and Lead. But Form_Submission__c holds zero records and is already on the retirement list (FLD-002) — so the cheapest resolution of this conflict is to confirm that retirement.",
+   "evidence": [
+    {
+     "claim": "Form_Submission__c.Respondent_Phone_Type__c is value-identical (Jaccard 1.0) to Contact.npe01__PreferredPhone__c and Lead.npe01__Preferred_Phone__c",
+     "src": "evidence/collisions.json (nearDupPicklists)"
+    },
+    {
+     "claim": "Form_Submission__c holds 0 records live (2026-08-26) and is on FLD-002's retirement list",
+     "src": "evidence/org-usage.json + card FLD-002"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "If FLD-002's retirement of Form_Submission__c is ratified, this conflict dissolves with it. If the object is retained for a planned use, its phone-type field adopts a shared value set per FLD-009 instead of a private copy.",
+     "ref": "card FLD-002"
+    }
+   ],
+   "proposal": "Conditional ruling: dissolve-by-retirement, with the FLD-009 fallback only if FLD-002 keeps the object alive. This card exists so the conflict's resolution is recorded rather than implied.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-012",
+   "type": "field",
+   "title": "Match_Type__c exists twice — Grant and Opportunity, same values, two owners",
+   "status": "open",
+   "invitedTeams": [
+    "Grants",
+    "Philanthropy",
+    "Finance"
+   ],
+   "summary": "Grant__c.Match_Type__c and Opportunity.Match_Type__c carry identical value sets as two independent inline picklists. Matching-gift vocabulary is exactly the kind of shared business language that drifts when copied — and this is org-built, so unlike FLD-010 it IS ours to fix. First live test of the FLD-009 convention.",
+   "evidence": [
+    {
+     "claim": "Grant__c.Match_Type__c ~ Opportunity.Match_Type__c: identical 4-value picklists (Jaccard 1.0), independently defined inline",
+     "src": "evidence/collisions.json (nearDupPicklists)"
+    },
+    {
+     "claim": "Both objects are org-built (no managed namespace) — consolidation is within our control",
+     "src": "evidence/fields.json"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Promote the shared vocabulary to a global value set (Match_Type), repoint both fields at it, and record which team owns changes to the values.",
+     "ref": "card FLD-009 convention"
+    }
+   ],
+   "proposal": "Ratify the promotion and name the owning team for match-type vocabulary (likely Grants, since grant matching is where the definitions bite). Implementation is a small metadata change, sandbox-first.",
+   "rulings": []
+  },
+  {
+   "id": "FLD-013",
+   "type": "field",
+   "title": "Tribute notification preference — duplicated across the two transaction models",
+   "status": "open",
+   "invitedTeams": [
+    "Donor Services",
+    "Finance"
+   ],
+   "summary": "LWI_Transactions__c.Tribute_Notification_Preference__c is a value-identical private copy of NPSP's Opportunity-side npsp__Notification_Preference__c. This is CON-008's 'money modeled twice' problem at field grain: the same donor preference can be recorded in two places with no rule about which one is real.",
+   "evidence": [
+    {
+     "claim": "LWI_Transactions__c.Tribute_Notification_Preference__c ~ Opportunity.npsp__Notification_Preference__c: identical 4-value picklists (Jaccard 1.0)",
+     "src": "evidence/collisions.json (nearDupPicklists)"
+    },
+    {
+     "claim": "The parent conflict — LWI transaction family vs NPSP Opportunity+Payment — is carded as CON-008 and awaiting a system-of-record ruling per money type",
+     "src": "card CON-008"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "internal",
+     "definition": "Whichever path CON-008 names as system of record for tribute gifts also owns the notification preference; the other field becomes read-only mirrored or is retired.",
+     "ref": "card CON-008"
+    }
+   ],
+   "proposal": "Rule this as a dependent of CON-008 rather than independently — recording the dependency is the ruling. If CON-008 stalls, this card is the concrete, donor-facing example of why it matters (a tribute notification preference that disagrees with itself).",
+   "rulings": []
+  },
+  {
+   "id": "CON-014",
+   "type": "concept",
+   "title": "Commitment — one word, two models of money promised",
+   "status": "open",
+   "invitedTeams": [
+    "Grants",
+    "Philanthropy",
+    "Finance",
+    "Donor Services"
+   ],
+   "summary": "'Commitment' spans 23 fields and two distinct machines: the giving sense (recurring gifts — carded as CON-007, mapping to Nonprofit Cloud's Gift Commitment) and a separate funding-pipeline sense — the Catalog -> Commitment -> Donor_Report chain, where a Commitment is a funder's pledge against a catalog offering. These are different promises with different lifecycles, and the bare word hides that.",
+   "evidence": [
+    {
+     "claim": "23 'commitment' fields across the model: Commitment__c (with Commitment_Stage__c, Commitment_Fully_Paid__c), Commitment_Detail__c, Catalog__c (Minimum_Commitment__c, Commitment_Amount__c), Opportunity (Total_Commitment_Amount__c, Count_Unpaid_Commitments__c, npsp__CommitmentId__c), plus Donor_Report__c, Special_Request__c, Report_Commitment__c lookups",
+     "src": "evidence/collisions.json (terms.commitment)"
+    },
+    {
+     "claim": "The Catalog -> Commitment -> Donor_Report chain forms a coherent funding-pipeline structure no object name announces (planner finding, from edges alone)",
+     "src": "docs/explorer/DESIGN.md + evidence/edges.json"
+    },
+    {
+     "claim": "Report_Commitment__c holds 0 records and is already proposed for retirement in CON-007",
+     "src": "evidence/org-usage.json + card CON-007"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "NPC",
+     "definition": "Giving sense: 'Gift Commitment' (per CON-007, a donor's recurring promise). Pipeline sense: qualify as 'Funding Commitment' — a funder's pledge against a catalog offering, with its own stage lifecycle. Opportunity.Total_Commitment_Amount__c and npsp__CommitmentId__c are documented as belonging to the giving sense.",
+     "ref": "Salesforce NPC fundraising model + card CON-007"
+    }
+   ],
+   "proposal": "Ratify the two-sense reservation (Gift Commitment vs Funding Commitment) and assign each of the 23 fields to one sense in the follow-on documentation pass. This card and CON-007 are siblings, not duplicates: CON-007 names the giving vocabulary; this card stops the pipeline machine from borrowing its word.",
+   "rulings": []
   }
  ]
 }

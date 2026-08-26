@@ -1,0 +1,52 @@
+{
+ "cards": [
+  {
+   "id": "TST-001",
+   "type": "concept",
+   "title": "TEST: simple accept path",
+   "status": "open",
+   "invitedTeams": ["Finance"],
+   "summary": "TEST CARD — will be deleted before pilot. Rehearses the happy path: pick a team, choose Accept (no rationale needed), submit, confirm in the Form.",
+   "evidence": [
+    { "claim": "This is a test claim with a fake source path", "src": "test/not-a-real-path.xml" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "A test definition to accept.", "ref": "n/a" }
+   ],
+   "proposal": "Accept this card to test the accept path.",
+   "rulings": []
+  },
+  {
+   "id": "TST-002",
+   "type": "field",
+   "title": "TEST: rationale enforcement path",
+   "status": "open",
+   "invitedTeams": ["Programs"],
+   "summary": "TEST CARD — will be deleted before pilot. Rehearses validation: choose Reject or Amend WITHOUT a rationale first (the card should block you), then add one and submit.",
+   "evidence": [
+    { "claim": "Try submitting Reject with an empty rationale — the card must refuse", "src": "test/not-a-real-path.xml" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "A test definition to reject with a reason.", "ref": "n/a" }
+   ],
+   "proposal": "Reject this card, providing a one-line rationale, to test enforcement.",
+   "rulings": []
+  },
+  {
+   "id": "TST-003",
+   "type": "metric",
+   "title": "TEST: two teams, divergent rulings (context split)",
+   "status": "open",
+   "invitedTeams": ["Finance", "Marketing"],
+   "summary": "TEST CARD — will be deleted before pilot. Rehearses the split: submit one ruling as Finance (Accept) and a second as Marketing (Amend, with rationale). After sync, both should appear side by side on this card.",
+   "evidence": [
+    { "claim": "Two rulings from two teams on one card is a legitimate outcome — verify both render", "src": "test/not-a-real-path.xml" }
+   ],
+   "candidates": [
+    { "source": "internal", "definition": "A test definition two teams disagree about.", "ref": "n/a" }
+   ],
+   "proposal": "Submit two different rulings from two teams, then run the sync and confirm both display.",
+   "rulings": []
+  }
+ ]
+}
