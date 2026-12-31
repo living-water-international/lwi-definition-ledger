@@ -29,11 +29,15 @@ frameworks. See `docs/INIT.md` for the full initiation brief.
 
 - `extract/` — Node scripts that READ the sibling clones and emit evidence
 - `evidence/` — generated JSON (committed), stamped with source SHAs
-- `site/` — Vite + TypeScript app, deployed to GitHub Pages via Actions
-- `decisions/` — rulings JSON synced back from Microsoft Forms; the git
-  history of this directory is the audit trail
-- `sync/` — Form-responses → `decisions/*.json`
+- `site/` — Vite + TypeScript app, deployed to GitHub Pages via Actions.
+  Two pages: the ledger (`index.html`) and the data-model explorer
+  (`explorer.html`, built from `site/src/explorer-graph.json`)
+- `decisions/` — `rulings.json`, imported from rulings files exported by the
+  site; the git history of this directory is the audit trail
+- `sync/` — `import-rulings.js`: exported rulings file → `decisions/rulings.json`
 - `docs/INIT.md` — the initiation brief (mission, card model, governance)
+- `docs/explorer/` — the explorer's contract (`CONTRACT.md`, whose invariants
+  `extract/build-graph.js` asserts), design, and the open rework plans
 
 ## Context sources (sibling clones in `~/code`)
 
@@ -59,7 +63,22 @@ facilitator closes cards; closed cards freeze and later changes SUPERSEDE.
 
 ## Write path
 
-Ruling capture is a **pluggable adapter** (forms-url | mailto | POST).
-Round one: Microsoft Forms with org-only sign-in, card ID passed via URL
-parameter. Sync is manual in round one; do not build live infrastructure
-without an explicit decision.
+Ruling capture is **local-only by design**. Microsoft Forms was the round-one
+plan in `docs/INIT.md`; it was dropped on 2026-08-26 and should not be brought
+back without an explicit decision.
+
+1. A reviewer records a ruling on a card. It is saved in that browser's
+   `localStorage` (`site/src/ruling-store.ts`).
+2. The reviewer exports with **Download rulings file** (JSON) and sends the file
+   to the facilitator.
+3. The facilitator runs `node sync/import-rulings.js <file.json>`, which appends
+   to `decisions/rulings.json`. It is idempotent by `responseId`, so re-importing
+   the same file adds nothing.
+4. Commit and push; the site redeploys with the rulings shown.
+
+Nothing is sent to a server, so a ruling that is never exported exists only in
+that reviewer's browser. Do not build live infrastructure without an explicit
+decision.
+
+`TST-*` cards are rehearsal cards. Purge them, and any rulings on them, before a
+real review round.
